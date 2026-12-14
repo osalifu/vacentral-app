@@ -1,13 +1,24 @@
-# VA Central Assembly — Watch page
+# VA Central Assembly — church app pages
 
-A custom video page for the church app. It reads the church's YouTube channel every 30 minutes,
-sorts videos into English services, Twi services, Conventions and Clips, and goes LIVE by itself
-during service times.
+Custom pages for the church's ChMeetings app, rebuilt automatically every 30 minutes and
+published at https://osalifu.github.io/vacentral-app/
 
-- `template.html` — the page design and features
-- `build.py` — reads the YouTube feed and writes `index.html` + `videos.json`
-- `.github/workflows/update.yml` — runs `build.py` every 30 minutes and publishes to GitHub Pages
+| Page | What it does | Where its content comes from |
+|---|---|---|
+| `/watch/` | Live services, every sermon since 2020, clips viewer, search, preachers, sermon notes | YouTube channel (RSS feed + `data/archive.json`) |
+| `/season/` | Christmas → 31st Night → New Year; switches by date | `data/season.json` |
+| `/news/` | Announcements that expire on their own + this week's schedule | Google Sheet "VA Central app – Announcements (edit me)" |
+| `/verse/` | Verse of the day (KJV) with Twi link, verse picture, streak | `data/verses.json` |
+| `/weekly/` | Weekly WhatsApp picture + message | `config.json` + announcements + latest sermon |
 
-Service times and special programs (e.g. 31st Night) are set near the top of the script in `template.html` (`WEEKLY`, `SPECIAL`).
+## Everyday editing
+- **Announcements:** edit the Google Sheet. Rows show between their "Show from" and "Show until" dates.
+- **Service times / special programs:** `config.json` (`weekly`, `special`).
+- **Seasonal pages:** `data/season.json`. A pastor's message shows only when `"approved": true`.
 
-![preview](preview/preview-watch-page.png)
+## Scripts
+- `scripts/build_all.py` — builds every page into `_site/` (`--offline` uses saved data).
+- `scripts/recaps.py` — sermon notes with Claude (needs the `ANTHROPIC_API_KEY` repository secret).
+- `scripts/seed_archive.py`, `scripts/make_verses.py` — one-off data setup.
+
+![preview](preview/preview-all-tools.png)

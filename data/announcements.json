@@ -1,0 +1,29 @@
+[
+ {
+  "title": "31st Night",
+  "details": "Cross into 2027 with us. Thursday, December 31, 8:00 PM to Friday, January 1, 2:00 AM at 8002 Haute Court, Springfield VA 22150. Also live in the app.",
+  "from": "2026-12-14",
+  "until": "2027-01-01",
+  "link": "https://osalifu.github.io/vacentral-app/watch/",
+  "button": "Watch live",
+  "pinned": true
+ },
+ {
+  "title": "Christmas Sunday services",
+  "details": "Join us on Sundays, December 20 and 27: International (English) service at 9:30 AM and Twi service at 11:30 AM.",
+  "from": "2026-12-14",
+  "until": "2026-12-27",
+  "link": "",
+  "button": "Learn more",
+  "pinned": false
+ },
+ {
+  "title": "Weekly teleconference meetings",
+  "details": "Monday Prayer 7 PM, International Bible Study 9 PM, Women's Movement Tuesday 8 PM, Twi Bible Study Wednesday 8 PM, Men's Movement Thursday 8 PM. Dial 951-799-9913.",
+  "from": "2026-12-14",
+  "until": "2027-12-31",
+  "link": "tel:9517999913",
+  "button": "Call in",
+  "pinned": false
+ }
+]

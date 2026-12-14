@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verse of the day · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.aur{position:absolute;inset:0 0 auto;height:620px;pointer-events:none;overflow:hidden}
+.aur i{position:absolute;border-radius:50%;filter:blur(70px)}
+.day{display:flex;align-items:center;justify-content:space-between;margin:6px 16px 0}
+.day b{font-size:15px}.day span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.nav{width:42px;height:42px;border-radius:14px;background:var(--glass);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.nav:disabled{opacity:.3}
+.vcard{position:relative;margin:16px 16px 0;padding:34px 24px 26px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.45);animation:up .5s both}
+.q{position:absolute;top:-6px;left:18px;font-family:Georgia,serif;font-size:110px;line-height:1;color:var(--gold);opacity:.35}
+.txt{font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.5;letter-spacing:-.005em}
+.ref{margin-top:18px;font-size:13px;letter-spacing:.14em;font-weight:850;color:var(--gold)}
+.ver{font-size:12px;color:var(--mute);margin-top:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 16px 0}
+.acts .wide{grid-column:1/-1}
+.btn svg{flex:none}
+.pray{margin:16px 16px 0;padding:16px 18px;border-radius:20px;background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.28);font-size:15px;line-height:1.5;color:#F3E6C0}
+.pray b{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
+.streak{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.streak i{width:30px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
+.streak i.on{background:var(--gold)}
+.streak-l{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="aur"><i style="width:380px;height:380px;left:-120px;top:-120px;background:#9B5CFF;opacity:.5"></i><i style="width:360px;height:360px;right:-140px;top:120px;background:#F59E0B;opacity:.35"></i></div>
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Verse of the day</b></div></div>
+  <div class="day"><button class="nav" id="prev" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div style="text-align:center"><b id="dlabel"></b><span id="dsub"></span></div>
+    <button class="nav" id="next" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="vcard" id="vcard"><div class="q">“</div><div class="txt" id="txt"></div><div class="ref" id="ref"></div><div class="ver">King James Version</div></div>
+  <div class="acts">
+    <a class="btn primary" id="twi" target="_blank" rel="noopener">Read in Twi</a>
+    <a class="btn" id="chap" target="_blank" rel="noopener">Full chapter</a>
+    <button class="btn" id="img"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Verse picture</button>
+    <button class="btn" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share</button>
+    <a class="btn wide" href="" id="prayer" target="_blank" rel="noopener">Need prayer? Send a request</a>
+  </div>
+  <div class="pray"><b>TODAY'S PRAYER</b><span id="pr"></span></div>
+  <div class="streak" id="streak"></div><div class="streak-l" id="streakl"></div>
+  <div class="foot">A new verse every day at midnight</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const VERSES = /*__VERSES__*/null || [];
+const PRAYERS = ["Lord, let this word take root in my heart today.","Father, help me to trust You in everything I face today.","Holy Spirit, guide my steps and guard my words today.",
+  "Lord, make me a blessing to someone today.","Jesus, thank You for Your faithfulness. Strengthen me today.","Father, give me peace where there is worry, and faith where there is fear.",
+  "Lord, open my eyes to see Your goodness today."];
+const dayNo = ms => Math.floor(ms / 864e5);
+const today = dayNo(wallNow());
+let offset = 0;
+function show(){
+  const n = today + offset, v = VERSES[((n % VERSES.length) + VERSES.length) % VERSES.length];
+  const d = new Date(n * 864e5);
+  $("dlabel").textContent = offset === 0 ? "Today" : offset === -1 ? "Yesterday" : d.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long"});
+  $("dsub").textContent = d.toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"});
+  $("txt").textContent = v.text; $("ref").textContent = v.ref.toUpperCase();
+  const chap = v.usfm.split(".").slice(0,2).join(".");
+  $("twi").href = CFG.links.bible_twi.replace("{ref}", v.usfm);
+  $("chap").href = CFG.links.bible_kjv.replace("{ref}", chap);
+  $("pr").textContent = PRAYERS[((n % PRAYERS.length) + PRAYERS.length) % PRAYERS.length];
+  $("prev").disabled = offset <= -6; $("next").disabled = offset >= 0;
+  const c = $("vcard"); c.style.animation = "none"; c.offsetHeight; c.style.animation = "";
+  return v;
+}
+let cur = show();
+$("prev").onclick = () => { offset--; cur = show(); };
+$("next").onclick = () => { offset++; cur = show(); };
+$("prayer").href = CFG.links.prayer;
+$("share").onclick = () => shareIt({title:"Verse of the day", text:`“${cur.text}” — ${cur.ref} (KJV)\n\nVerse of the day from VA Central Assembly`, url: CFG.site_url + "/verse/"});
+
+// reading streak, kept on this phone only
+(function(){
+  let days = []; try { days = JSON.parse(localStorage.getItem("vs.days")) || []; } catch(e){}
+  if (!days.includes(today)) days.push(today);
+  days = days.filter(d => d > today - 30); try { localStorage.setItem("vs.days", JSON.stringify(days)); } catch(e){}
+  let streak = 0; while (days.includes(today - streak)) streak++;
+  $("streak").innerHTML = Array.from({length:7}, (_,i) => `<i class="${days.includes(today-6+i)?"on":""}"></i>`).join("");
+  $("streakl").textContent = streak > 1 ? `🔥 ${streak}-day streak — keep going!` : "Come back tomorrow to start a streak";
+})();
+
+// verse picture (1080x1350) made on the phone, ready for WhatsApp status or Instagram
+function wrap(ctx, text, maxW){
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words){ const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  lines.push(line); return lines;
+}
+$("img").onclick = async () => {
+  const W0 = 1080, H0 = 1350, cv = document.createElement("canvas"); cv.width = W0; cv.height = H0;
+  const x = cv.getContext("2d");
+  const g = x.createLinearGradient(0,0,W0,H0); g.addColorStop(0,"#1B1446"); g.addColorStop(.55,"#0B1F4D"); g.addColorStop(1,"#070B18");
+  x.fillStyle = g; x.fillRect(0,0,W0,H0);
+  const glow = (cx,cy,r,c) => { const rg = x.createRadialGradient(cx,cy,0,cx,cy,r); rg.addColorStop(0,c); rg.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(0,0,W0,H0); };
+  glow(150,120,620,"rgba(155,92,255,.45)"); glow(980,1150,640,"rgba(245,158,11,.30)");
+  x.fillStyle = "rgba(245,197,66,.35)"; x.font = "bold 260px Georgia"; x.fillText("“", 70, 330);
+  let size = 64, lines;
+  do { x.font = `${size}px Georgia`; lines = wrap(x, cur.text, W0 - 200); size -= 2; } while (lines.length * size * 1.45 > 760 && size > 34);
+  const lh = (size + 2) * 1.45, top = (H0 - lines.length * lh) / 2 - 40;
+  x.fillStyle = "#F5F7FF"; x.textAlign = "left";
+  lines.forEach((l,i) => x.fillText(l, 100, top + i * lh + size));
+  x.fillStyle = "#F5C542"; x.font = "bold 40px -apple-system, Helvetica, Arial"; x.fillText(cur.ref.toUpperCase() + "  ·  KJV", 100, top + lines.length * lh + 70);
+  x.fillStyle = "rgba(255,255,255,.75)"; x.font = "600 30px -apple-system, Helvetica, Arial"; x.fillText("VA CENTRAL ASSEMBLY", 100, H0 - 90);
+  x.fillStyle = "rgba(255,255,255,.45)"; x.font = "28px -apple-system, Helvetica, Arial"; x.fillText("Verse of the day", 100, H0 - 50);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  const file = new File([blob], "verse-of-the-day.png", {type:"image/png"});
+  try { if (navigator.canShare && navigator.canShare({files:[file]})) return await navigator.share({files:[file], title:"Verse of the day"}); } catch(e){ return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast("Picture saved");
+};
+</script>
+</body>
+</html>

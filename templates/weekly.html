@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>This week · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.head{padding:4px 18px}
+.head h1{margin:6px 0 0;font-size:32px;font-weight:900;letter-spacing:-.03em}
+.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.pic{margin:16px 16px 0;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid var(--line)}
+.pic img{width:100%;display:block}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 16px 0}
+.acts .wide{grid-column:1/-1}
+.wa{background:#25D366;border-color:#25D366;color:#062B14}
+pre{white-space:pre-wrap;font:14px/1.5 -apple-system,Helvetica,Arial;color:#D3D9EC;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>This week</b></div></div>
+  <div class="head"><div class="kicker" id="rng"></div><h1>Share this week</h1><p>A fresh picture and message are made automatically every week. Forward them to your WhatsApp groups.</p></div>
+  <div class="pic"><img src="this-week.png" alt="This week at VA Central Assembly" id="pic"></div>
+  <div class="acts">
+    <button class="btn wa wide" id="shareImg">Share picture to WhatsApp</button>
+    <button class="btn" id="copy">Copy message</button>
+    <a class="btn" id="waText" target="_blank" rel="noopener">Send as text</a>
+    <a class="btn wide" href="this-week.png" download="va-central-this-week.png">Download picture</a>
+  </div>
+  <div class="card"><h3>Message text</h3><pre id="txt"></pre></div>
+  <div class="foot">Made automatically from the church calendar and announcements</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const P = /*__PLAN__*/null;
+$("rng").textContent = P.range.toUpperCase();
+$("txt").textContent = P.text;
+$("waText").href = "https://wa.me/?text=" + encodeURIComponent(P.text);
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(P.text); toast("Message copied"); } catch(e){ toast("Press and hold the text to copy"); } };
+$("shareImg").onclick = async () => {
+  try {
+    const blob = await (await fetch("this-week.png", {cache:"no-store"})).blob();
+    const file = new File([blob], "va-central-this-week.png", {type:"image/png"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) return await navigator.share({files:[file], text:P.text});
+  } catch(e){ if (e.name === "AbortError") return; }
+  location.href = "https://wa.me/?text=" + encodeURIComponent(P.text);
+};
+</script>
+</body>
+</html>

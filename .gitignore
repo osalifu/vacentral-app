@@ -1,4 +1,4 @@
-preview/frame.html
+preview/*.html
 _site/
 __pycache__/
 .DS_Store

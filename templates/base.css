@@ -1,0 +1,22 @@
+:root{--bg:#070B18;--bg2:#0E1530;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.10);--txt:#F5F7FF;--mute:#9AA6C4;--gold:#F5C542;--gold2:#FF9F1C;--red:#FF2D55;--blue:#4F7CFF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:600px;margin:0 auto;padding-bottom:48px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;position:relative;z-index:2}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#1A1200;font-size:15px;box-shadow:0 6px 18px rgba(245,197,66,.35)}
+.brand b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand span{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.card{margin:16px 16px 0;padding:18px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.card h3{margin:0 0 12px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:750;font-size:15px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:#fff;color:#0A0F22;border-color:#fff}
+.btns{display:grid;gap:10px;margin:16px 16px 0}
+.foot{text-align:center;color:var(--mute);font-size:12px;margin-top:22px;padding:0 20px}
+section,.card{animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:60;padding:12px 18px;border-radius:14px;background:rgba(20,26,48,.94);backdrop-filter:blur(12px);border:1px solid var(--line);font-size:14px;font-weight:650;transition:all .3s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}

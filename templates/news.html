@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>News · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.head{padding:8px 18px 4px}
+.head h1{margin:6px 0 0;font-size:34px;font-weight:900;letter-spacing:-.03em}
+.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);left:-140px;top:-160px;background:#4F7CFF;opacity:.45;pointer-events:none}
+.n{position:relative}
+.n.pin{background:linear-gradient(135deg,rgba(245,197,66,.20),rgba(255,159,28,.08));border-color:rgba(245,197,66,.4)}
+.n .pinb{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:850;letter-spacing:.12em;color:#1A1200;background:var(--gold);padding:4px 9px;border-radius:8px;margin-bottom:10px}
+.n h2{margin:0;font-size:20px;line-height:1.25;font-weight:800}
+.n p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#D3D9EC}
+.n .meta{margin-top:10px;font-size:12px;color:var(--mute);font-weight:600}
+.n .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.n .btn{padding:10px 14px;font-size:14px}
+.week h3{display:flex;align-items:baseline}
+.week h3 small{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
+.day{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border:0}
+.day .dt{width:46px;flex:none;text-align:center;border-radius:12px;padding:6px 0;background:rgba(255,255,255,.06)}
+.day .dt span{display:block;font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--mute)}
+.day .dt b{font-size:19px}
+.day.today .dt{background:var(--gold);color:#1A1200}.day.today .dt span{color:#5A4300}
+.ev{font-size:14px;line-height:1.5}.ev b{font-weight:750}.ev em{font-style:normal;color:var(--mute)}
+.empty{color:var(--mute);margin:16px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>News</b></div></div>
+  <div class="head"><div class="kicker">WHAT'S HAPPENING</div><h1>News &amp; announcements</h1><p id="sub"></p></div>
+  <div id="list"></div>
+  <div class="card week" id="week"></div>
+  <div class="foot">Updated automatically · old announcements disappear by themselves</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const NEWS = /*__NEWS__*/null || [];
+const fmtD = s => new Date(W(s)).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"});
+function render(){
+  const d = todayISO();
+  const live = NEWS.filter(n => (!n.from || n.from <= d) && (!n.until || d <= n.until))
+                   .sort((a,b) => (b.pinned - a.pinned) || (b.from||"").localeCompare(a.from||""));
+  $("sub").textContent = live.length ? `${live.length} current announcement${live.length>1?"s":""}` : "";
+  $("list").innerHTML = live.length ? live.map((n,i) => {
+    const ext = /^https?:/.test(n.link);
+    return `<div class="card n ${n.pinned?"pin":""}" style="animation-delay:${i*60}ms">
+      ${n.pinned?'<div class="pinb">★ IMPORTANT</div>':""}<h2>${esc(n.title)}</h2>${n.details?`<p>${esc(n.details)}</p>`:""}
+      ${n.until?`<div class="meta">Until ${fmtD(n.until)}</div>`:""}
+      <div class="acts">${n.link?`<a class="btn primary" href="${esc(n.link)}" ${ext?'target="_blank" rel="noopener"':""}>${esc(n.button)}</a>`:""}
+      <button class="btn" data-share="${i}">Share</button></div></div>`; }).join("")
+    : `<p class="empty">No announcements right now. Check back soon.</p>`;
+  document.querySelectorAll("[data-share]").forEach(b => b.onclick = () => { const n = live[+b.dataset.share];
+    shareIt({title:n.title, text:`${n.title} — ${n.details} (VA Central Assembly)`, url: /^https?:/.test(n.link) ? n.link : CFG.site_url + "/news/"}); });
+  // this week, Monday to Sunday
+  const now = new Date(wallNow()), dow = (now.getUTCDay()+6)%7, mon = new Date(now.getTime() - dow*864e5);
+  const fmtT = s => { const [h,m] = s.split(":").map(Number); return `${(h%12)||12}${m?":"+String(m).padStart(2,"0"):""} ${h<12?"AM":"PM"}`; };
+  let rows = "";
+  for (let i=0;i<7;i++){
+    const day = new Date(mon.getTime()+i*864e5), iso = day.toISOString().slice(0,10), wd = day.getUTCDay();
+    const evs = CFG.weekly.filter(w=>w.day===wd).map(w=>({t:w.start,n:w.name,w:w.where}))
+      .concat(CFG.special.filter(s=>s.start.slice(0,10)===iso).map(s=>({t:s.start.slice(11,16),n:"★ "+s.name,w:s.where})))
+      .sort((a,b)=>a.t.localeCompare(b.t));
+    if (!evs.length) continue;
+    rows += `<div class="day ${iso===todayISO()?"today":""}"><div class="dt"><span>${day.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short"}).toUpperCase()}</span><b>${day.getUTCDate()}</b></div>
+      <div>${evs.map(e=>`<div class="ev"><b>${fmtT(e.t)}</b> · ${esc(e.n)} <em>${esc(e.w)}</em></div>`).join("")}</div></div>`;
+  }
+  $("week").innerHTML = `<h3>This week<small>Teleconference: <a href="tel:${CFG.teleconference.replace(/\D/g,"")}">${CFG.teleconference}</a></small></h3>${rows}`;
+}
+render();
+</script>
+</body>
+</html>

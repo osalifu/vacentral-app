@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>This season · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+body{background:var(--sbg,#070B18);transition:background .6s}
+.sky{position:absolute;inset:0 0 auto;height:640px;overflow:hidden;pointer-events:none}
+.sky .g1,.sky .g2{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
+.sky .g1{width:420px;height:420px;left:-120px;top:-80px;background:var(--glow)}
+.sky .g2{width:380px;height:380px;right:-140px;top:160px;background:var(--second);opacity:.55}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite ease-in-out}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.snow i{animation:fall linear infinite;top:-10px;opacity:.8}
+@keyframes fall{to{transform:translateY(680px) translateX(30px)}}
+.hero{position:relative;z-index:1;padding:26px 22px 10px;text-align:center}
+.emblem{width:96px;height:96px;margin:6px auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.25);box-shadow:0 0 60px var(--accent)}
+.hero h1{margin:10px 0 6px;font-size:46px;line-height:1;font-weight:900;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#FFE9B0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:18px;color:#E6E9F5;opacity:.9}
+.verse{margin:22px 16px 0;padding:20px 20px 18px;border-radius:22px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5;font-style:italic;position:relative;z-index:1}
+.verse small{display:block;margin-top:10px;font-family:-apple-system,Helvetica,Arial;font-style:normal;font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--accent)}
+.t{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.t:last-of-type{border:0}
+.t .d{min-width:96px;font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.t b{display:block;font-size:15px}.t span{font-size:13px;color:var(--mute)}
+.t .h{margin-left:auto;font-weight:800;white-space:nowrap}
+.note{margin-top:10px;font-size:13px;color:var(--mute)}
+.li{display:flex;gap:14px;padding:12px 0}
+.li .ic{width:46px;height:46px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.li b{display:block;font-size:16px;margin-bottom:3px}.li p{margin:0;font-size:14px;line-height:1.45;color:#C9D1E8}
+.msg p{font-size:16px;line-height:1.65;margin:0 0 14px;color:#E8ECF8}
+.msg .sig{font-weight:800;color:var(--accent);margin-top:6px}
+.tiles{display:flex;gap:8px}
+.tile{flex:1;padding:14px 0;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--line);text-align:center}
+.tile b{display:block;font-size:32px;font-weight:900;font-variant-numeric:tabular-nums}
+.tile span{font-size:10px;letter-spacing:.14em;color:var(--mute);font-weight:700}
+.livenow{display:block;text-align:center;padding:16px;border-radius:16px;background:var(--red);font-weight:800;font-size:17px;box-shadow:0 0 40px rgba(255,45,85,.5)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1A1200}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="sky" id="sky"><div class="g1"></div><div class="g2"></div></div>
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>This season</b></div></div>
+  <div id="page"></div>
+  <div class="foot">Changes automatically with the season</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const SEASON = /*__SEASON__*/null || {phases:[]};
+const ICON = {
+  star:'<svg width="48" height="48" viewBox="0 0 24 24" fill="#FFD966"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>',
+  spark:'<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFD966" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l3.5 3.5M15.5 15.5 19 19M5 19l3.5-3.5M15.5 8.5 19 5"/></svg>',
+  sun:'<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFD966" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#FFD966"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>',
+  phone:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>',
+  users:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>',
+  gift:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7S10.5 3 8 3a2 2 0 0 0 0 4h4zm0 0s1.5-4 4-4a2 2 0 0 1 0 4h-4z"/></svg>',
+  book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg>',
+  pen:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M16 3l5 5L8 21H3v-5z"/></svg>',
+};
+function pick(){
+  const now = wallNow();
+  return SEASON.phases.find(p => now >= W(p.from) && now < W(p.until));
+}
+function block(b){
+  if (b.type==="message"){
+    if (!b.approved || !b.paragraphs.length) return "";
+    return `<div class="card msg"><h3>${esc(b.title)}</h3>${b.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}<div class="sig">— ${esc(b.from_line)}</div></div>`;
+  }
+  if (b.type==="times") return `<div class="card"><h3>${esc(b.title)}</h3>${b.items.map(i=>`<div class="t"><div class="d">${esc(i.when)}</div><div><b>${esc(i.what)}</b></div><div class="h">${esc(i.time)}</div></div>`).join("")}${b.note?`<div class="note">${esc(b.note)}</div>`:""}</div>`;
+  if (b.type==="list") return `<div class="card"><h3>${esc(b.title)}</h3>${b.items.map(i=>`<div class="li"><div class="ic">${ICON[i.icon]||""}</div><div><b>${esc(i.title)}</b><p>${esc(i.text)}</p></div></div>`).join("")}</div>`;
+  if (b.type==="countdown") return `<div class="card" id="cd" data-to="${b.to}"><h3>${esc(b.title)}</h3><div class="tiles"><div class="tile"><b id="d">0</b><span>DAYS</span></div><div class="tile"><b id="h">0</b><span>HRS</span></div><div class="tile"><b id="m">0</b><span>MIN</span></div><div class="tile"><b id="s">00</b><span>SEC</span></div></div></div>
+    <div class="card" id="cdlive" style="display:none;padding:10px"><a class="livenow" href="${esc(b.live_href)}">● ${esc(b.live_text)} — watch</a></div>`;
+  if (b.type==="buttons") return `<div class="btns">${b.items.map((i,n)=>{
+      const cls = "btn" + (i.style==="primary"?" primary":"");
+      if (i.ics) return `<button class="${cls}" data-ics='${esc(JSON.stringify(i.ics))}'>${esc(i.label)}</button>`;
+      const href = i.link ? link(i.link) : i.href, ext = /^https?:/.test(href);
+      return `<a class="${cls}" href="${esc(href)}" ${ext?'target="_blank" rel="noopener"':""}>${esc(i.label)}</a>`; }).join("")}</div>`;
+  return "";
+}
+function sky(phase){
+  const s = $("sky");
+  const n = phase.id==="christmas" ? 40 : 60;
+  for (let i=0;i<n;i++){
+    const d = document.createElement("i");
+    d.style.left = Math.random()*100 + "%";
+    if (phase.id==="christmas"){ s.classList.add("snow"); d.style.animationDuration = (6+Math.random()*8)+"s"; d.style.animationDelay = (-Math.random()*10)+"s"; d.style.width = d.style.height = (2+Math.random()*3)+"px"; }
+    else { d.style.top = Math.random()*100 + "%"; d.style.animationDelay = (Math.random()*3)+"s"; }
+    s.appendChild(d);
+  }
+}
+const phase = pick();
+if (!phase){ location.replace(SEASON.fallback || "../news/"); }
+else {
+  const t = phase.theme, r = document.documentElement.style;
+  r.setProperty("--sbg", t.bg); r.setProperty("--accent", t.accent); r.setProperty("--glow", t.glow); r.setProperty("--second", t.second);
+  document.body.style.background = `linear-gradient(180deg, ${t.bg} 0%, #070B18 75%)`;
+  const h = phase.hero;
+  $("page").innerHTML = `<div class="hero"><div class="emblem">${ICON[h.icon]||""}</div><div class="kicker" style="color:var(--accent)">${esc(h.kicker)}</div><h1>${esc(h.title)}</h1><div class="sub">${esc(h.sub)}</div></div>
+    ${h.verse?`<div class="verse">“${esc(h.verse)}”<small>${esc(h.verse_ref)}</small></div>`:""}
+    ${phase.blocks.map(block).join("")}`;
+  document.title = `${h.title} · VA Central Assembly`;
+  sky(phase);
+  document.querySelectorAll("[data-ics]").forEach(b => b.onclick = () => { const x = JSON.parse(b.dataset.ics); ics(x.start, x.end, x.title, null, CFG.site_url + "/watch/"); });
+  const cd = $("cd");
+  if (cd){
+    const to = W(cd.dataset.to);
+    const tick = () => { const s = Math.floor((to - wallNow())/1000);
+      if (s <= 0){ cd.style.display="none"; $("cdlive").style.display="block"; return; }
+      $("d").textContent = Math.floor(s/86400); $("h").textContent = Math.floor(s%86400/3600); $("m").textContent = Math.floor(s%3600/60); $("s").textContent = String(s%60).padStart(2,"0"); };
+    tick(); setInterval(tick, 1000);
+  }
+}
+</script>
+</body>
+</html>

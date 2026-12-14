@@ -136,6 +136,16 @@ section h3 small{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut
 .close{position:absolute;top:16px;left:16px;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center}
 .hint{position:absolute;top:28px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;font-weight:800;color:rgba(255,255,255,.75);z-index:2;pointer-events:none}
 
+.sheet{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheetin{width:100%;max-width:600px;max-height:88%;overflow-y:auto;background:#0E1530;border-radius:26px 26px 0 0;padding:22px 20px 34px;border-top:1px solid var(--line);animation:up .35s both}
+.sheetin h2{margin:6px 0 4px;font-size:22px;line-height:1.2}.sheetin .m{color:var(--mute);font-size:14px}
+.sheetin .sum{font-size:16px;line-height:1.55;margin:16px 0 0}
+.sheetin h4{margin:22px 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.sheetin ol,.sheetin ul{margin:0;padding-left:20px;line-height:1.5;font-size:15px}.sheetin li{margin-bottom:8px}
+.refs{display:flex;flex-direction:column;gap:8px}.ref{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.ref b{font-size:15px;margin-right:auto}.ref a{font-size:12px;font-weight:800;padding:5px 10px;border-radius:8px;background:rgba(245,197,66,.16);color:var(--gold)}
+.ai{margin-top:22px;font-size:12px;color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:60;padding:12px 18px;border-radius:14px;background:rgba(20,26,48,.92);backdrop-filter:blur(12px);border:1px solid var(--line);font-size:14px;font-weight:650;transition:all .3s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -174,23 +184,19 @@ section h3 small{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut
   <div class="hint">SWIPE UP FOR MORE</div>
   <div class="feed" id="feed"></div>
 </div>
+<div class="sheet" id="sheet"><div class="sheetin"><button class="close" id="sheetClose" aria-label="Close" style="position:sticky;float:right;left:auto;top:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="sheetBody"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const VIDEOS = /*__VIDEOS__*/[];
-const CHANNEL = "__CHANNEL_ID__";
-const TZ = "America/New_York";
-const GIVE_URL = "https://vaapoc.chmeetings.com";        // swap for the app's Give page link
-const CHECKIN_URL = "https://vaapoc.chmeetings.com";     // swap for the app's Events page link
-
-// Live windows in church (Eastern) time. day 0 = Sunday.
-const WEEKLY = [
-  {day:0, start:"09:30", end:"11:00", name:"First Service", sub:"International (English)"},
-  {day:0, start:"11:30", end:"13:30", name:"Twi Service", sub:"Asante Twi"},
-];
-const SPECIAL = [
-  {start:"2026-12-31T20:00", end:"2027-01-01T02:00", name:"31st Night", sub:"Crossing into 2027 together"},
-];
+const VIDEOS = /*__VIDEOS__*/null || [];
+const RECAPS = /*__RECAPS__*/null || {};
+const CFG = /*__CONFIG__*/null || {links:{}, weekly:[], special:[]};
+const CHANNEL = CFG.channel_id;
+const TZ = CFG.timezone || "America/New_York";
+const GIVE_URL = CFG.links.give, CHECKIN_URL = CFG.links.checkin;
+// Live windows come from config.json (Eastern time). Only streamed ones make the page go live.
+const WEEKLY = CFG.weekly.filter(w => w.stream);
+const SPECIAL = CFG.special.filter(w => w.stream);
 const EARLY = 10*60e3, LATE = 15*60e3;
 
 /* ---------------- helpers ---------------- */
@@ -230,13 +236,14 @@ function state(){
 }
 const fmtTime = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"});
 const fmtDay = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"short",day:"numeric"});
-const pubDate = iso => new Date(iso).toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric"});
+const pubDate = iso => iso ? new Date(iso).toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric", year: (Date.now()-Date.parse(iso) > 300*864e5) ? "numeric" : undefined}) : "";
+const vdate = v => !v.published ? "" : v.approx ? new Date(v.published).getUTCFullYear() + "" : pubDate(v.published);
 const isNew = iso => (Date.now()-Date.parse(iso))/36e5 < 72;
 const shortSpeaker = s => s.replace(/^Snr Min\.?\s*/i,"");
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LABEL = {english:"ENGLISH", twi:"TWI", convention:"CONVENTION", special:"SPECIAL", clip:"CLIP"};
-const meta = v => [shortSpeaker(v.speaker), v.kind!=="clip" && v.tag, pubDate(v.published)].filter(Boolean).join(" · ");
+const meta = v => [shortSpeaker(v.speaker), v.kind!=="clip" && v.tag, vdate(v)].filter(Boolean).join(" · ");
 const I = {
   play:'<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>',
   play18:'<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>',
@@ -245,6 +252,7 @@ const I = {
   share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
   cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>',
+  notes:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   give:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7S10.5 3 8 3a2 2 0 0 0 0 4h4zm0 0s1.5-4 4-4a2 2 0 0 1 0 4h-4z"/></svg>',
 };
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
@@ -317,7 +325,9 @@ function setFeatured(v, playing){
       ${playing ? "" : `<button class="btn primary" id="hplay">${I.playDark}${pr ? "Resume" : "Play"}</button>`}
       <button class="btn ${saved?"saved":""}" id="hsave">${I.heart}<span>${saved?"Saved":"Save"}</span></button>
       <button class="btn" id="hshare">${I.share}Share</button>
+      ${RECAPS[v.id] ? `<button class="btn" id="hnotes">${I.notes}Sermon notes</button>` : ""}
     </div>`;
+  if (RECAPS[v.id]) $("hnotes").onclick = () => openNotes(v);
   if (!playing){
     $("player").className = "player";
     $("player").innerHTML = `<img src="${thumb(v.id)}" alt=""><div class="shade"></div><div class="badge">${pr?"CONTINUE":"LATEST"}</div><button class="bigplay" aria-label="Play">${I.play}</button>${pr?`<div class="prog"><i style="width:${Math.round(pr.t/pr.d*100)}%"></i></div>`:""}`;
@@ -408,7 +418,7 @@ function card(v, opt={}){
   if (v.kind==="clip") return `<button class="card clip" data-clip="${v.id}"><div class="th"><img loading="lazy" src="${thumb(v.id)}" alt=""></div><div class="t">${esc(v.title)}</div></button>`;
   return `<button class="card ${opt.big?"big":""} ${current===v.id?"playing":""}" data-id="${v.id}">
     <div class="th"><img loading="lazy" src="${thumb(v.id)}" alt=""><span class="tag ${v.kind}">${LABEL[v.kind]}</span>${isNew(v.published)&&!pr?'<span class="new">NEW</span>':""}${pr?`<div class="prog"><i style="width:${Math.round(pr.t/pr.d*100)}%"></i></div>`:""}</div>
-    <div class="t">${esc(v.title)}</div><div class="m">${esc(pr ? Math.ceil((pr.d-pr.t)/60)+" min left · "+(shortSpeaker(v.speaker)||pubDate(v.published)) : meta(v))}</div></button>`;
+    <div class="t">${esc(v.title)}</div><div class="m">${esc(pr ? Math.ceil((pr.d-pr.t)/60)+" min left · "+(shortSpeaker(v.speaker)||vdate(v)) : meta(v))}</div></button>`;
 }
 const section = (title, inner, count) => `<section><h3>${title}${count!=null?`<small>${count}</small>`:""}</h3>${inner}</section>`;
 const row = (vs, opt) => `<div class="row">${vs.map(v=>card(v,opt)).join("")}</div>`;
@@ -419,12 +429,12 @@ function preachers(){
     const name = shortSpeaker(v.speaker), key = name.split(" ").pop().toLowerCase();
     (m[key] ||= {name, n:0}); m[key].n++; if (name.length > m[key].name.length) m[key].name = name;
   }
-  return Object.entries(m).map(([key,o])=>({key, ...o})).sort((a,b)=>b.n-a.n);
+  return Object.entries(m).map(([key,o])=>({key, ...o})).sort((a,b)=>b.n-a.n).slice(0,12);
 }
 const GRADS = ["#4F7CFF,#9B5CFF","#F59E0B,#FF4D6D","#10B981,#3B82F6","#FF2D55,#FF9F1C","#06B6D4,#6366F1"];
 const initials = n => n.split(" ").filter(w=>!/^(pastor|elder|rev\.?|deacon|apostle|bishop|snr|min\.?)$/i.test(w)).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 let filter = "all", person = null;
-const CHIPS = [["all","For you"],["english","English"],["twi","Twi"],["convention","Conventions"],["clip","Clips"],["saved","♥ Saved"]];
+const CHIPS = [["all","For you"],["english","English"],["twi","Twi"],["convention","Conventions"],["clip","Clips"],["archive","All sermons"],["saved","♥ Saved"]];
 function renderList(){
   $("chips").innerHTML = CHIPS.map(([k,t])=>`<button class="chip ${filter===k&&!person?"on":""}" data-k="${k}">${t}</button>`).join("");
   const q = $("q").value.trim().toLowerCase();
@@ -442,14 +452,21 @@ function renderList(){
     const cont = Object.entries(store.get("progress",{})).sort((a,b)=>b[1].at-a[1].at).map(([id])=>byId(id)).filter(Boolean);
     if (cont.length) html += section("Continue watching", row(cont));
     html += section("Latest messages", row(services.slice(0,6), {big:1}));
-    if (clips.length) html += section("Clips & highlights", row(clips), clips.length);
+    if (clips.length) html += section("Clips & highlights", row(clips.slice(0,15)), clips.length);
     const conv = VIDEOS.filter(v=>v.kind==="convention"||v.kind==="special");
-    if (conv.length) html += section("Conventions & special programs", row(conv), conv.length);
+    if (conv.length) html += section("Conventions & special programs", row(conv.slice(0,12)), conv.length);
     const ps = preachers();
     if (ps.length) html += section("Preachers", `<div class="people">${ps.map((p,i)=>`<button class="person" data-p="${p.key}"><div class="av" style="background:linear-gradient(135deg,${GRADS[i%GRADS.length]})">${initials(p.name)}</div><b>${esc(p.name)}</b><span>${p.n} message${p.n>1?"s":""}</span></button>`).join("")}</div>`);
     for (const [k,t] of [["english","English services"],["twi","Twi services"]]){
-      const vs = VIDEOS.filter(v=>v.kind===k); if (vs.length) html += section(t, row(vs), vs.length);
+      const vs = VIDEOS.filter(v=>v.kind===k); if (vs.length) html += section(t, row(vs.slice(0,12)), vs.length);
     }
+  } else if (filter==="archive"){
+    const groups = new Map();
+    for (const v of services) { if (!v.published) continue;
+      const recent = Date.now() - Date.parse(v.published) < 365*864e5 && !v.approx;
+      const k = recent ? new Date(v.published).toLocaleDateString("en-US",{timeZone:TZ,month:"long",year:"numeric"}) : new Date(v.published).getUTCFullYear() + "";
+      if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); }
+    html = [...groups].map(([k,vs]) => section(k, row(vs), vs.length)).join("") || section("All sermons", `<p class="empty">Nothing here yet.</p>`);
   } else if (filter==="saved"){
     const vs = store.get("saved",[]).map(byId).filter(Boolean);
     html = section("Saved", vs.length ? grid(vs.filter(v=>v.kind!=="clip")) + grid(vs.filter(v=>v.kind==="clip"),1) : `<p class="empty">Tap ♥ Save on any message to keep it here.</p>`, vs.length);
@@ -467,12 +484,30 @@ function renderList(){
 $("searchBtn").onclick = () => { const o = $("search").classList.toggle("open"); if (o) $("q").focus(); else { $("q").value=""; renderList(); } };
 $("q").oninput = () => renderList();
 
+/* ---------------- sermon notes (AI recap) ---------------- */
+function openNotes(v){
+  const r = RECAPS[v.id], ref = x => x.replace(/\s+/g," ").trim();
+  const usfm = x => { const m = ref(x).match(/^(\d?\s?[A-Za-z]+)\s+(\d+)(?::(\d+))?/); if (!m) return null;
+    const B = {genesis:"GEN",exodus:"EXO",leviticus:"LEV",numbers:"NUM",deuteronomy:"DEU",joshua:"JOS",judges:"JDG",ruth:"RUT","1samuel":"1SA","2samuel":"2SA","1kings":"1KI","2kings":"2KI","1chronicles":"1CH","2chronicles":"2CH",ezra:"EZR",nehemiah:"NEH",esther:"EST",job:"JOB",psalm:"PSA",psalms:"PSA",proverbs:"PRO",ecclesiastes:"ECC",isaiah:"ISA",jeremiah:"JER",lamentations:"LAM",ezekiel:"EZK",daniel:"DAN",hosea:"HOS",joel:"JOL",amos:"AMO",jonah:"JON",micah:"MIC",habakkuk:"HAB",haggai:"HAG",zechariah:"ZEC",malachi:"MAL",matthew:"MAT",mark:"MRK",luke:"LUK",john:"JHN",acts:"ACT",romans:"ROM","1corinthians":"1CO","2corinthians":"2CO",galatians:"GAL",ephesians:"EPH",philippians:"PHP",colossians:"COL","1thessalonians":"1TH","2thessalonians":"2TH","1timothy":"1TI","2timothy":"2TI",titus:"TIT",hebrews:"HEB",james:"JAS","1peter":"1PE","2peter":"2PE","1john":"1JN",revelation:"REV"}[m[1].replace(/\s/g,"").toLowerCase()];
+    return B ? `${B}.${m[2]}${m[3]?"."+m[3]:""}` : null; };
+  const link = (x, ver) => { const u = usfm(x); return u ? CFG.links[ver].replace("{ref}", u) : null; };
+  $("sheetBody").innerHTML = `<div class="kicker">SERMON NOTES</div><h2>${esc(v.title)}</h2><div class="m">${esc(meta(v))}</div>
+    <p class="sum">${esc(r.summary)}</p>
+    ${r.scriptures && r.scriptures.length ? `<h4>Scriptures</h4><div class="refs">${r.scriptures.map(x=>{const k=link(x,"bible_kjv"),t=link(x,"bible_twi");return `<div class="ref"><b>${esc(x)}</b>${k?`<a href="${k}" target="_blank" rel="noopener">KJV</a>`:""}${t?`<a href="${t}" target="_blank" rel="noopener">Twi</a>`:""}</div>`}).join("")}</div>` : ""}
+    ${r.points && r.points.length ? `<h4>Key points</h4><ol>${r.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${r.questions && r.questions.length ? `<h4>For reflection & small groups</h4><ul>${r.questions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    <p class="ai">Summary made automatically from the sermon's captions. Watch the full message for everything the preacher said.</p>`;
+  $("sheet").classList.add("open");
+}
+$("sheetClose").onclick = () => $("sheet").classList.remove("open");
+$("sheet").onclick = e => { if (e.target.id === "sheet") $("sheet").classList.remove("open"); };
+
 /* ---------------- clips viewer ---------------- */
 function openClips(id){
   if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
   const start = Math.max(0, clips.findIndex(c=>c.id===id)), order = [...clips.slice(start), ...clips.slice(0,start)];
   $("feed").innerHTML = order.map(c=>`<div class="slide" data-id="${c.id}"><div class="bgimg" style="background-image:url(${thumb(c.id)})"></div>
-    <div class="v"><img src="${thumb(c.id)}" alt=""><div class="cap">${esc(c.title)}<small>VA Central Assembly · ${pubDate(c.published)}</small></div></div>
+    <div class="v"><img src="${thumb(c.id)}" alt=""><div class="cap">${esc(c.title)}<small>VA Central Assembly · ${vdate(c)}</small></div></div>
     <div class="side"><button data-a="save" aria-label="Save">${I.heart}</button><button data-a="share" aria-label="Share">${I.share}</button></div></div>`).join("");
   $("viewer").classList.add("open"); document.body.style.overflow = "hidden";
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -489,8 +524,10 @@ $("vclose").onclick = () => { $("viewer").classList.remove("open"); $("feed").in
 
 /* ---------------- start ---------------- */
 renderPanel(); renderList();
+if (Q.get("v") && byId(Q.get("v"))) { const dv = byId(Q.get("v")); if (dv.kind==="clip") openClips(dv.id); else { setFeatured(dv,false); current=null; } }
+if (Q.get("notes") && RECAPS[Q.get("notes")]) openNotes(byId(Q.get("notes")));
 if (Q.get("clips") && clips[0]) openClips(clips[0].id);
-$("foot").textContent = `${VIDEOS.length} recent videos · refreshed automatically every 30 minutes`;
+$("foot").textContent = `${VIDEOS.length} videos · refreshed automatically every 30 minutes`;
 setInterval(renderPanel, 1000);
 </script>
 </body>

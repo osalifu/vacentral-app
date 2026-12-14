@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>VA Central Assembly · App tools</title>
+<style>
+/*__BASE_CSS__*/
+.head{padding:4px 18px}.head h1{margin:6px 0 0;font-size:32px;font-weight:900;letter-spacing:-.03em}.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.t{display:flex;gap:14px;align-items:center;margin:12px 16px 0;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.t .i{width:50px;height:50px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px}
+.t b{display:block;font-size:17px}.t span{font-size:13px;color:var(--mute);line-height:1.4}
+.t .go{margin-left:auto;color:var(--mute);font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>App tools</b></div></div>
+  <div class="head"><h1>Church app pages</h1><p id="st"></p></div>
+  <a class="t" href="watch/"><div class="i" style="background:rgba(255,45,85,.2)">▶️</div><div><b>Watch</b><span>Live services, every sermon since 2020, clips, sermon notes</span></div><div class="go">›</div></a>
+  <a class="t" href="season/"><div class="i" style="background:rgba(245,197,66,.2)">✨</div><div><b>This season</b><span>Christmas → 31st Night → New Year, switches by itself</span></div><div class="go">›</div></a>
+  <a class="t" href="news/"><div class="i" style="background:rgba(79,124,255,.2)">📣</div><div><b>News</b><span>Announcements from the Google Sheet + this week's schedule</span></div><div class="go">›</div></a>
+  <a class="t" href="verse/"><div class="i" style="background:rgba(155,92,255,.2)">📖</div><div><b>Verse of the day</b><span>English (KJV) with Twi link, verse pictures, reading streak</span></div><div class="go">›</div></a>
+  <a class="t" href="weekly/"><div class="i" style="background:rgba(37,211,102,.2)">💬</div><div><b>This week (WhatsApp)</b><span>Weekly picture + message, ready to forward</span></div><div class="go">›</div></a>
+  <div class="foot" id="built"></div>
+</div>
+<script>
+/*__BASE_JS__*/
+const S = /*__STATS__*/null;
+$("st").textContent = `${S.videos.toLocaleString()} videos in the library`;
+$("built").textContent = `Last updated ${S.built} · refreshes every 30 minutes`;
+</script>
+</body>
+</html>
