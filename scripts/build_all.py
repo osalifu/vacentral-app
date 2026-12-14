@@ -42,8 +42,11 @@ def render(tpl, out, **data):
     html = (TPL / tpl).read_text()
     html = html.replace("/*__BASE_CSS__*/", (TPL / "base.css").read_text()).replace("/*__BASE_JS__*/", (TPL / "base.js").read_text())
     html = html.replace("/*__EMBED_JS__*/", (TPL / "embed.js").read_text())
-    if tpl not in ("weekly-card.html", "weekly.html", "home.html"):   # premium theme on the member pages (hub keeps the app's navy)
+    if tpl not in ("weekly-card.html", "weekly.html", "home.html"):   # premium theme on the member pages
         html = html.replace("</style>", (TPL / "theme.css").read_text() + "</style>", 1)
+        html = html.replace("</head>", FONTS + "</head>", 1)
+    if tpl == "home.html":   # the Today hub gets its own premium layer
+        html = html.replace("</style>", (TPL / "hub-theme.css").read_text() + "</style>", 1)
         html = html.replace("</head>", FONTS + "</head>", 1)
     data.setdefault("CONFIG", CONFIG)
     for k, v in data.items():

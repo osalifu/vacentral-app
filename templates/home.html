@@ -150,7 +150,7 @@ const VERSES = /*__VERSES__*/null || [];
 const NEWS = /*__NEWS__*/null || [];
 const SEASON = /*__SEASON__*/null || {phases:[]};
 const PLANINFO = /*__PLANINFO__*/null || {};
-if (EMBED) { document.body.classList.add("embed"); document.documentElement.style.background = "transparent"; }
+if (EMBED) { document.body.classList.add("embed"); document.documentElement.style.background = "#0A0F1E"; }
 document.body.classList.add("hub");
 // Phone app: the hub is display-only (taps inside an app card leave the app); the app's own tiles below do the navigating.
 if (EMBED && NATIVE) { document.body.classList.add("static"); document.addEventListener("click", e => { const a = e.target.closest("a"); if (a && !/^tel:/.test(a.getAttribute("href")||"")) e.preventDefault(); }, true); }
@@ -184,8 +184,8 @@ function greet(now){
   $("today").textContent = new Date(now).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"});
   const ph = (SEASON.phases||[]).find(p => now >= W(p.from) && now < W(p.until));
   const xmas = W(new Date(now).getUTCFullYear() + "-12-25T00:00"), days = Math.ceil((xmas - now)/864e5);
-  const chip = ph && ph.id === "christmas" && days > 0 ? `🎄 ${days} day${days>1?"s":""} to Christmas`
-    : ph && ph.id === "crossover" ? "✨ 31st Night" : ph && ph.id === "newyear" ? "🎉 Happy New Year" : "";
+  const chip = ph && ph.id === "christmas" && days > 0 ? `${days} day${days>1?"s":""} to Christmas`
+    : ph && ph.id === "crossover" ? "31st Night" : ph && ph.id === "newyear" ? "Happy New Year" : "";
   if (chip){ $("season").hidden = false; $("season").textContent = chip; $("season").onclick = () => open(CFG.site_url + "/season/"); }
 }
 
@@ -263,10 +263,10 @@ function plan(now){
   const st = JSON.parse(localStorage.getItem("plan.v1") || "null");
   const start = W(PLANINFO.start || "2027-01-01");
   const R = 23, C = 2*Math.PI*R;
-  const ring = p => `<svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="${R}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="27" cy="27" r="${R}" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 27 27)"/><text x="27" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${Math.round(p*100)}%</text></svg>`;
+  const ring = p => `<svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="${R}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="27" cy="27" r="${R}" fill="none" stroke="#D4B46A" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 27 27)"/><text x="27" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="#F3EEE4">${Math.round(p*100)}%</text></svg>`;
   if (st && st.plan){
     const total = (PLANINFO.days||{})[st.plan] || 365, done = (st.done||[]).length;
-    $("plan").innerHTML = `${ring(done/total)}<div><h4>${esc((PLANINFO.names||{})[st.plan]||"Reading plan")}</h4><p>${done} of ${total} days read${st.streak?` · 🔥 ${st.streak}-day streak`:""}</p></div><span class="b w go">Continue</span>`;
+    $("plan").innerHTML = `${ring(done/total)}<div><h4>${esc((PLANINFO.names||{})[st.plan]||"Reading plan")}</h4><p>${done} of ${total} days read${st.streak?` · ${st.streak}-day streak`:""}</p></div><span class="b w go">Continue</span>`;
   } else {
     const days = Math.ceil((start - now)/864e5);
     $("plan").innerHTML = `${ring(0)}<div><h4>Read the Bible together in 2027</h4><p>${days > 0 ? `Starts January 1 · ${days} day${days>1?"s":""} to go` : "Join the church plan today"}</p></div><span class="b w go">Join</span>`;
