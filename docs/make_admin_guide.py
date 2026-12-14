@@ -77,7 +77,8 @@ Your weekly job is to keep the <b>Announcements sheet</b> up to date. Everything
 <tr><td>Watch Live tile</td><td><code>/watch/</code></td></tr>
 <tr><td>Sermons tile</td><td><code>/watch/?tab=archive</code> (opens the full sermon list)</td></tr>
 <tr><td>Bible tile</td><td><code>/verse/</code></td></tr>
-<tr><td>Christmas card "Celebrate Christ's Birth"</td><td><code>/season/</code></td></tr></table>
+<tr><td>Christmas card "Celebrate Christ's Birth"</td><td><code>/season/</code></td></tr>
+<tr><td>"Weekly activities" card (near the bottom of Home)</td><td><code>/news/</code> (a Link card with the same picture; the old Weekly Activities form card is hidden)</td></tr></table>
 <p>The old ChMeetings pages were kept (not deleted), so you can switch any card back.</p>
 <h3>Changing a card's link in ChMeetings</h3>
 <ol><li>ChMeetings &rarr; <b>Member Access &rarr; Builder</b> &rarr; <b>Customize Your App</b>.</li>
@@ -85,7 +86,7 @@ Your weekly job is to keep the <b>Announcements sheet</b> up to date. Everything
 <li>Change <b>Link</b>, click <b>Save</b>, wait a few seconds, then <b>Save</b> the row too.</li>
 <li>Check the order of the Home cards afterwards: saving a row can move it to the top. Drag it back if needed.</li></ol>
 <div class="box tip"><b>Useful extras:</b> <code>/watch/?tab=english</code>, <code>?tab=twi</code>, <code>?tab=convention</code>, <code>?tab=clip</code>
-open the Watch page on that tab. <code>/news/</code> can go on any card or push notification.</div>
+open the Watch page on that tab. <code>/news/</code> can also go in a push notification.</div>
 
 <h2>3. Weekly task: announcements</h2>
 <p>Announcements live in the Google Sheet <b>"VA Central app &ndash; Announcements (edit me)"</b>. One row = one announcement.
