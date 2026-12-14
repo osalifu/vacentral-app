@@ -99,6 +99,71 @@ body.static #rem,body.static #inv,body.static .hero .acts:empty{display:none}
 body.static .chip{pointer-events:none}
 body.static .hero .acts a,body.static .go{display:none}
 </style>
+<style>
+/* ===== compact hub (2026-12-14): greeting, next service, Latest Message only ===== */
+body.embed .top2>div:nth-child(2){display:none!important}
+/* compact greeting: one line */
+body.embed .greet{gap:10px!important;margin:0 0 10px!important;align-items:center!important}
+body.embed .greet .logo{display:none!important}
+body.embed .greet h1{font:600 20px/1.1 "Playfair Display",Georgia,serif!important;margin:0!important}
+body.embed .greet p{font-size:11.5px!important;margin:2px 0 0!important}
+body.embed .greet .chip{padding:5px 10px!important;font-size:11px!important;margin:0 0 0 auto!important}
+body.embed .hero{margin-top:0!important}
+.hero h2{font:600 24px/1.15 "Playfair Display",Georgia,serif!important;letter-spacing:0!important}
+.cd{gap:0!important;margin:14px 0 2px!important;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr!important;align-items:start}
+.cd div{background:none!important;padding:0!important}
+.cd b{font-size:40px!important;font-weight:700!important;letter-spacing:-.02em;line-height:1}
+.cd span{display:block;margin-top:6px;font-size:12px!important;letter-spacing:.02em!important;font-weight:600!important;text-transform:none;color:var(--mute)}
+.cd i{font-style:normal;font-size:30px;color:rgba(255,255,255,.35);line-height:1.1;padding:0 2px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:18px -16px 0;padding:0}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:none;width:100%;scroll-snap-align:center;padding:0 16px;display:flex;flex-direction:column}
+.slide .sh{display:flex;align-items:baseline;margin:0 0 10px}
+.slide .sh h3{margin:0;font:600 22px/1.1 "Playfair Display",Georgia,serif}
+.slide .sh span{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.16em;color:#D4B46A}
+.slide .box{height:318px;border-radius:18px;overflow:hidden;position:relative}
+.vid{background:#000;display:flex;flex-direction:column}
+.vid .pic{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}
+.vid .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+.vid .pl{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;z-index:1;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.vid .pl svg{width:26px;height:26px;margin-left:4px;color:#fff}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .meta{padding:12px 14px;background:linear-gradient(180deg,#0E1630,#0A0F1E);flex:1}
+.vid .meta h4{margin:0 0 6px;font:700 19px/1.2 -apple-system,Inter,Arial,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid .meta p{margin:0;font-size:14px;color:#E6EAF5}.vid .meta small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
+.slide .verse,.slide .news,.slide .plan{height:318px;margin:0;display:flex;flex-direction:column;justify-content:center;border-radius:18px!important;border:1px solid var(--line)!important}
+.slide .verse q{-webkit-line-clamp:7!important;font:500 21px/1.5 "Playfair Display",Georgia,serif!important}
+.slide .verse small{margin-top:14px!important}
+.slide .news{justify-content:flex-start;padding-top:22px!important}
+.slide .news h4{font-size:19px!important}.slide .news p{-webkit-line-clamp:6!important;font-size:15px!important}
+.slide .plan{flex-direction:column;text-align:center;gap:12px}
+.slide .plan .ring{width:96px;height:96px}.slide .plan h4{font-size:19px}
+.cdots{display:flex;justify-content:center;gap:6px;margin:14px 0 2px}.cdots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.25);transition:all .3s}.cdots i.on{width:20px;background:#D4B46A}
+body.embed .ser,body.embed .verse,body.embed .news,body.embed .plan{margin-left:0!important;margin-right:0!important}
+#quickRow{display:none!important}
+/* for now: only the Latest Message card (the other cards stay in the page, hidden) */
+.car .slide.later{display:none!important}
+/* shorter countdown card */
+body.embed .hero{padding:10px 12px 12px!important}
+body.embed .hero h2{font-size:21px!important;margin:3px 0 1px!important}
+body.embed .hero .sub{font-size:12.5px!important}
+body.embed .cd{margin:8px 0 0!important}
+body.embed .cd div{padding:4px 0 5px!important}
+body.embed .cd b{font-size:24px!important}
+body.embed .cd span{margin-top:3px!important;font-size:11px!important}
+body.embed .car{margin-top:12px!important}
+/* shorter Latest Message card */
+.slide .box.vid{height:auto!important}
+.vid .pic{aspect-ratio:2/1!important;background-position:center 30%!important}
+.vid .pl{width:52px!important;height:52px!important}
+.vid .meta{padding:9px 12px 11px!important}
+.vid .meta h4{font-size:15.5px!important;line-height:1.25!important;margin-bottom:3px!important;-webkit-line-clamp:2!important}
+.vid .meta p{font-size:13px!important;display:inline}.vid .meta small{display:inline!important;font-size:12.5px!important}
+.vid .meta small::before{content:" · "}
+.slide .sh{margin-bottom:8px!important}.slide .sh h3{font-size:19px!important}
+body.embed .panel{padding-top:14px!important;padding-bottom:16px!important}
+.car{overflow:hidden}
+</style>
 </head>
 <body>
 <div class="hub">
@@ -115,25 +180,14 @@ body.static .hero .acts a,body.static .go{display:none}
       <div class="strip" id="strip"></div>
     </div>
   </div>
-  <div class="row grid2">
-    <div>
-      <div class="sec"><h3>Latest message</h3><a href="__SITE__/watch/?tab=archive" data-go>All sermons ›</a></div>
-      <a class="ser" id="ser" data-go></a>
-    </div>
-    <div>
-      <div class="sec"><h3>Verse of the day</h3><a href="__SITE__/verse/" data-go>Open ›</a></div>
-      <a class="verse" id="verse" href="__SITE__/verse/" data-go></a>
-    </div>
-  </div>
-  <div class="row grid2" id="more">
-    <div id="newsWrap">
-      <div class="sec"><h3>Announcements</h3><a href="__SITE__/news/" data-go>All news ›</a></div>
-      <a class="news" id="news" href="__SITE__/news/" data-go></a>
-    </div>
-    <div>
-      <div class="sec"><h3>Bible reading plan</h3><a href="__SITE__/plan/" data-go>Open ›</a></div>
-      <a class="plan" id="plan" href="__SITE__/plan/" data-go></a>
-    </div>
+  <div class="row">
+   <div class="car" id="car">
+    <div class="slide"><div class="sh"><h3>Latest Message</h3><span>SERMON</span></div><div class="box vid" id="vid"></div></div>
+    <div class="slide later"><div class="sh"><h3>Verse of the Day</h3><span>KJV</span></div><div class="verse" id="verse"></div></div>
+    <div class="slide later" id="newsWrap"><div class="sh"><h3>Announcements</h3><span>CHURCH NEWS</span></div><div class="news" id="news"></div></div>
+    <div class="slide later"><div class="sh"><h3>Bible Reading Plan</h3><span>2027</span></div><div class="plan" id="plan"></div></div>
+   </div>
+   <div class="cdots" id="cdots"></div>
   </div>
   <div class="row" id="quickRow">
     <div class="sec"><h3>Quick actions</h3></div>
@@ -228,7 +282,7 @@ function hero(now){
   if (!live && next && $("cd")){
     let s = Math.max(0, Math.floor((next.s - now)/1000));
     const parts = [[Math.floor(s/86400),"DAYS"],[Math.floor(s%86400/3600),"HRS"],[Math.floor(s%3600/60),"MIN"],[s%60,"SEC"]];
-    $("cd").innerHTML = parts.map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+    $("cd").innerHTML = parts.map(([v,l],i) => (i?"<i>:</i>":"") + `<div><b>${String(v).padStart(2,"0")}</b><span>${{DAYS:"Days",HRS:"Hours",MIN:"Mins",SEC:"Secs"}[l]}</span></div>`).join("");
   }
 }
 
@@ -244,10 +298,12 @@ function strip(now){
 }
 
 function sermon(){
-  const v = LATEST[0]; if (!v) return $("ser").remove();
-  $("ser").href = `${CFG.site_url}/watch/?v=${v.id}`;
-  $("ser").innerHTML = `<div class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><i>${ic.play.replace("<svg","<svg width=16 height=16")}</i></div>
-    <div><div class="k">${v.recap ? "NEW · WITH NOTES" : "NEW MESSAGE"}</div><h4>${esc(v.title)}</h4><p>${esc([v.speaker, v.date].filter(Boolean).join(" · "))}</p></div>`;
+  const v = LATEST[0]; if (!v) return;
+  const d = v.date ? v.date + ", " + new Date(wallNow()).getUTCFullYear() : "";
+  $("vid").innerHTML = `<div class="pic" id="pic" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"><span class="pl">${ic.play}</span></div>
+    <div class="meta"><h4>${esc(v.title)}</h4><p>${esc(v.speaker||"VA Central Assembly")}</p><small>${esc(d)}</small></div>`;
+  $("pic").addEventListener("click", e => { e.stopPropagation(); stopCar = true;
+    $("pic").outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; });
 }
 
 function verse(now){
@@ -291,9 +347,19 @@ function quick(){
   $("quick").innerHTML = Qk.map(([t, svg, c, u]) => `<a class="q" href="${esc(u)}"><i style="background:${c}33;color:${c}">${svg}</i>${t}</a>`).join("");
 }
 
+let stopCar = false;
+function carousel(){
+  const car = $("car"), sl = [...car.querySelectorAll(".slide:not(.later)")];
+  if (sl.length < 2) return $("cdots").remove();
+  $("cdots").innerHTML = sl.map((_, i) => `<i class="${i?"":"on"}"></i>`).join("");
+  const dots = $("cdots").querySelectorAll("i");
+  car.addEventListener("scroll", () => { const i = Math.round(car.scrollLeft / car.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", i === j)); }, {passive:true});
+  ["touchstart","pointerdown","wheel"].forEach(ev => car.addEventListener(ev, () => stopCar = true, {passive:true}));
+  setInterval(() => { if (stopCar) return; const i = (Math.round(car.scrollLeft / car.clientWidth) + 1) % sl.length; car.scrollTo({left:i * car.clientWidth, behavior:"smooth"}); }, 7000);
+}
 function tick(){ const now = wallNow(); hero(now); }
 const now0 = wallNow();
-greet(now0); hero(now0); strip(now0); sermon(); verse(now0); news(now0); plan(now0); quick();
+greet(now0); hero(now0); strip(now0); sermon(); verse(now0); news(now0); plan(now0); quick(); carousel();
 setInterval(tick, 1000);
 setInterval(() => { const n = wallNow(); greet(n); strip(n); }, 60000);
 </script>
