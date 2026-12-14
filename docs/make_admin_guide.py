@@ -137,6 +137,7 @@ edit, the old site stays up; see section 11.</div>
 <li><b>Home page order now:</b> Welcome Home, Today hub, the tiles, Christmas card, pastor card, Weekly activities. These old cards
 are <b>hidden, not deleted</b> (turn "Visible" back on to restore): the Watch Live banner, "This Week at VA Central", Verse of the Day,
 the YouTube "Uploads" playlist (on the web it opened a ChMeetings login box) and the old Weekly Activities form card.</li>
+<li><b>Look and edge-to-edge pages:</b> every page except the Today hub uses the premium theme in <code>templates/theme.css</code> (midnight navy, ivory, champagne gold, serif headings). On the five app pages the page header image is removed, page Margin is 0 and the page and card Background are dark (#0a0f1e). The card HTML wraps the iframe in <code>&lt;div style="margin:-16px -16px -32px -16px;line-height:0"&gt;</code> so it fills the screen with no padding.</li>
 <li><b>Staying inside the app:</b> our pages are also shown as ChMeetings app pages, each holding one Text/HTML card with a full-screen
 <code>&lt;iframe src="{SITE}/PAGE/?embed=1"&gt;</code>: Watch (page 258171, <code>/watch/</code>), Sermons (258178, <code>/watch/?tab=archive</code>),
 Bible &amp; Devotion (258163, <code>/verse/</code>), News (258357, <code>/news/</code>) and Bible plan (258359, <code>/plan/</code>). The Watch Live, Sermons and
