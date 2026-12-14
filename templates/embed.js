@@ -1,0 +1,45 @@
+/* ---------- inside the ChMeetings app (pages shown in an app card with ?embed=1) ----------
+   Website app: ChMeetings links and our app pages replace the app page (_top), so members stay in the app.
+   Phone app: it sends any link that leaves the box to a separate browser, so our pages and ChMeetings pages
+   load INSIDE the box instead. ?phone=1 previews the phone behaviour. */
+const EMBED = Q.has("embed");
+const UA = navigator.userAgent;
+const NATIVE = Q.has("phone") || /; wv\)/.test(UA) || (/iPhone|iPad|iPod/.test(UA) && !/Safari\//.test(UA));
+const PARENT = (location.ancestorOrigins && location.ancestorOrigins.length ? location.ancestorOrigins[0] : "") || document.referrer || "";
+const WEBAPP = EMBED && !NATIVE && /chmeetings\.com/i.test(PARENT);
+const isChm = h => /^https?:\/\/[^/]*chmeetings\.com/i.test(h);
+const isOwn = h => h.startsWith(CFG.site_url);
+function appPage(h){              // our page -> the ChMeetings app page that shows it
+  const p = h.slice(CFG.site_url.length).replace(/[?&]embed=1/, "").replace(/\?$/, "");
+  const m = CFG.app_pages || {};
+  return m[p] || m[p.split("?")[0]] || "";
+}
+function inFrame(h){              // keep embed (and phone) flags when moving between our pages
+  const u = new URL(h); u.searchParams.set("embed", "1"); if (Q.has("phone")) u.searchParams.set("phone", "1"); return u.href;
+}
+if (EMBED) {
+  document.documentElement.classList.add("embed");
+  if (NATIVE) document.documentElement.classList.add("phone");
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); if (!a || !/^https?:/.test(a.href) || a.hasAttribute("download")) return;
+    const h = a.href;
+    if (WEBAPP) {
+      const ap = isOwn(h) ? appPage(h) : "";
+      if (ap) { e.preventDefault(); top.location.href = ap; return; }
+      a.target = isChm(h) ? "_top" : isOwn(h) ? "_self" : "_blank";
+      if (isOwn(h)) { e.preventDefault(); location.href = inFrame(h); }
+      return;
+    }
+    if (isOwn(h)) { e.preventDefault(); location.href = inFrame(h); return; }   // phone: stay in the box
+    if (isChm(h)) { e.preventDefault(); location.href = h; return; }            // phone: ChMeetings page in the box
+    a.target = "_blank";                                                          // YouTube, Maps, bible.com: their own apps
+  }, true);
+  // "Back" pill after moving between our pages inside the box
+  addEventListener("DOMContentLoaded", () => {
+    if (!document.referrer.startsWith(CFG.site_url) || document.body.classList.contains("hub")) return;
+    const b = document.createElement("button"); b.className = "backpill"; b.textContent = "‹ Back"; b.onclick = () => history.back();
+    document.body.appendChild(b);
+  });
+}
+
+(function(){ const st=document.createElement("style"); st.textContent=".backpill{position:fixed;left:12px;top:12px;z-index:70;padding:8px 14px;border-radius:12px;background:rgba(20,26,48,.9);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);color:#fff;font:750 14px -apple-system,Arial,sans-serif}"; document.head.appendChild(st); })();

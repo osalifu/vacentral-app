@@ -38,6 +38,7 @@ def js(obj):
 def render(tpl, out, **data):
     html = (TPL / tpl).read_text()
     html = html.replace("/*__BASE_CSS__*/", (TPL / "base.css").read_text()).replace("/*__BASE_JS__*/", (TPL / "base.js").read_text())
+    html = html.replace("/*__EMBED_JS__*/", (TPL / "embed.js").read_text())
     data.setdefault("CONFIG", CONFIG)
     for k, v in data.items():
         html = html.replace(f"/*__{k}__*/null", js(v))

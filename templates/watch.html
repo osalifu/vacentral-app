@@ -202,6 +202,7 @@ const EARLY = 10*60e3, LATE = 15*60e3;
 /* ---------------- helpers ---------------- */
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
+/*__EMBED_JS__*/
 const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem("wp."+k)) ?? d; } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem("wp."+k, JSON.stringify(v)); } catch(e){} }

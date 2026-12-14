@@ -92,6 +92,11 @@ body.embed .hub{max-width:560px}
   body:not(.embed) .grid2{grid-template-columns:1fr 1fr}
   body:not(.embed) .quick{grid-template-columns:repeat(8,1fr)}
 }
+body.static .sec a,body.static #quickRow{display:none}
+body.static a{cursor:default}
+body.static a[href^="tel:"]{cursor:pointer}
+body.static #rem{display:none}
+body.static .hero .acts a,body.static .go{display:none}
 </style>
 </head>
 <body>
@@ -129,7 +134,7 @@ body.embed .hub{max-width:560px}
       <a class="plan" id="plan" href="__SITE__/plan/" data-go></a>
     </div>
   </div>
-  <div class="row">
+  <div class="row" id="quickRow">
     <div class="sec"><h3>Quick actions</h3></div>
     <div class="quick" id="quick"></div>
   </div>
@@ -145,15 +150,10 @@ const VERSES = /*__VERSES__*/null || [];
 const NEWS = /*__NEWS__*/null || [];
 const SEASON = /*__SEASON__*/null || {phases:[]};
 const PLANINFO = /*__PLANINFO__*/null || {};
-const EMBED = Q.has("embed");
 if (EMBED) { document.body.classList.add("embed"); document.documentElement.style.background = "transparent"; }
-// Inside the app's frame: ChMeetings pages (Give, Prayer, Check in, Events) replace the app page, so members stay in the app;
-// our own pages open in a new window, because loading them in the small frame would trap them there.
-const PARENT = (location.ancestorOrigins && location.ancestorOrigins.length ? location.ancestorOrigins[0] : "") || document.referrer || "";
-const IN_APP = EMBED && /chmeetings\.com/i.test(PARENT);
-const isChm = h => /^https?:\/\/[^/]*chmeetings\.com/i.test(h);
-const tgt = h => !EMBED ? "" : (isChm(h) && (IN_APP || !PARENT) ? "_top" : "_blank");
-document.addEventListener("click", e => { const a = e.target.closest("a"); if (EMBED && a && /^https?:/.test(a.href)) a.target = tgt(a.href); }, true);
+document.body.classList.add("hub");
+// Phone app: the hub is display-only (taps inside an app card leave the app); the app's own tiles below do the navigating.
+if (EMBED && NATIVE) { document.body.classList.add("static"); document.addEventListener("click", e => { const a = e.target.closest("a"); if (a && !/^tel:/.test(a.getAttribute("href")||"")) e.preventDefault(); }, true); }
 
 const ic = {
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -275,10 +275,10 @@ function plan(now){
 
 function quick(){
   const Qk = [["Watch", ic.tv, "#FF2D55", CFG.site_url + "/watch/"], ["Sermons", ic.head, "#9B5CFF", CFG.site_url + "/watch/?tab=archive"],
-    ["Events", ic.cal, "#2F80ED", EMBED ? link("checkin") : CFG.site_url + "/events/"], ["Give", ic.gift, "#F59E0B", link("give")],
+    ["Events", ic.cal, "#2F80ED", CFG.site_url + "/events/"], ["Give", ic.gift, "#F59E0B", link("give")],
     ["Prayer", ic.heart, "#EC4899", link("prayer")], ["Check in", ic.check, "#10B981", link("checkin")],
     ["Bible plan", ic.book, "#14B8A6", CFG.site_url + "/plan/"], ["News", ic.news, "#F97316", CFG.site_url + "/news/"]];
-  $("quick").innerHTML = Qk.map(([t, svg, c, u]) => `<a class="q" href="${esc(u)}"${EMBED?` target="${tgt(u)}"`:""}><i style="background:${c}33;color:${c}">${svg}</i>${t}</a>`).join("");
+  $("quick").innerHTML = Qk.map(([t, svg, c, u]) => `<a class="q" href="${esc(u)}"><i style="background:${c}33;color:${c}">${svg}</i>${t}</a>`).join("");
 }
 
 function tick(){ const now = wallNow(); hero(now); }

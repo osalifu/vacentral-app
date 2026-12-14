@@ -28,3 +28,5 @@ function ics(start, end, title, where, url){
   toast("Calendar invite ready");
 }
 const link = k => CFG.links[k] || "#";
+
+/*__EMBED_JS__*/
