@@ -95,7 +95,8 @@ body.embed .hub{max-width:560px}
 body.static .sec a,body.static #quickRow{display:none}
 body.static a{cursor:default}
 body.static a[href^="tel:"]{cursor:pointer}
-body.static #rem{display:none}
+body.static #rem,body.static #inv,body.static .hero .acts:empty{display:none}
+body.static .chip{pointer-events:none}
 body.static .hero .acts a,body.static .go{display:none}
 </style>
 </head>
@@ -152,8 +153,9 @@ const SEASON = /*__SEASON__*/null || {phases:[]};
 const PLANINFO = /*__PLANINFO__*/null || {};
 if (EMBED) { document.body.classList.add("embed"); document.documentElement.style.background = "#0A0F1E"; }
 document.body.classList.add("hub");
-// Phone app: the hub is display-only (taps inside an app card leave the app); the app's own tiles below do the navigating.
-if (EMBED && NATIVE) { document.body.classList.add("static"); document.addEventListener("click", e => { const a = e.target.closest("a"); if (a && !/^tel:/.test(a.getAttribute("href")||"")) e.preventDefault(); }, true); }
+// Inside the app (phone and website): the hub is display-only. Taps inside an app card either leave the app or
+// load a page inside the small box, so the app's own tiles below do the navigating.
+if (EMBED) { document.body.classList.add("static"); document.addEventListener("click", e => { const a = e.target.closest("a"); if (a && !/^tel:/.test(a.getAttribute("href")||"")) e.preventDefault(); }, true); }
 
 const ic = {
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -186,7 +188,7 @@ function greet(now){
   const xmas = W(new Date(now).getUTCFullYear() + "-12-25T00:00"), days = Math.ceil((xmas - now)/864e5);
   const chip = ph && ph.id === "christmas" && days > 0 ? `${days} day${days>1?"s":""} to Christmas`
     : ph && ph.id === "crossover" ? "31st Night" : ph && ph.id === "newyear" ? "Happy New Year" : "";
-  if (chip){ $("season").hidden = false; $("season").textContent = chip; $("season").onclick = () => open(CFG.site_url + "/season/"); }
+  if (chip){ $("season").hidden = false; $("season").textContent = chip; if (!EMBED) $("season").onclick = () => open(CFG.site_url + "/season/"); }
 }
 
 let heroKey = "";

@@ -65,3 +65,10 @@ body.embed{background:var(--bg)!important}
 .greet{flex-wrap:wrap}
 .greet>div:not(.logo){flex:1 1 210px}
 .greet .chip{margin:8px 0 0 48px!important}
+
+/* inside the app: edge to edge, no frame around the hub */
+body.embed .hub{max-width:none!important;padding:0!important;margin:0!important}
+body.embed .panel{border:0!important;border-radius:0!important;background:#0A0F1E!important;padding:20px 16px 24px!important}
+body.static .ev,body.static .ser,body.static .verse,body.static .news,body.static .plan{cursor:default}
+body.static .hero{min-height:0!important}
+body.static .hero .acts{display:none!important}
