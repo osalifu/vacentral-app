@@ -1,0 +1,26 @@
+# Every 30 minutes: read the church YouTube feed, rebuild the Watch page, publish it on GitHub Pages.
+name: Update Watch page
+on:
+  schedule: [{cron: "*/30 * * * *"}]
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py
+      - name: Save the new video list (also keeps the schedule active)
+        run: |
+          git config user.name "watch-page-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.json
+          if ! git diff --cached --quiet; then git commit -m "Update videos" && git push; fi
+      - run: mkdir _site && cp index.html _site/ && touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: _site}
+      - id: deploy
+        uses: actions/deploy-pages@v4
