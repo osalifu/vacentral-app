@@ -66,6 +66,10 @@ Your weekly job is to keep the <b>Announcements sheet</b> up to date. Everything
 <tr><td><b>News</b></td><td><code>/news/</code></td><td>Current announcements (pinned first) with share buttons, plus this week's schedule</td><td>Google Sheet</td></tr>
 <tr><td><b>Verse</b></td><td><code>/verse/</code></td><td>Verse of the day (KJV), Twi link, shareable verse picture, prayer, daily streak</td><td><code>data/verses.json</code> (159 verses)</td></tr>
 <tr><td><b>Weekly</b></td><td><code>/weekly/</code></td><td>A ready-made picture and message for the church WhatsApp groups</td><td>Service times + announcements + latest sermon</td></tr>
+<tr><td><b>Today</b></td><td><code>/home/</code></td><td>The live hub: greeting, next service countdown (turns red and says LIVE NOW during services), "Call in" when a phone meeting is on, coming up, latest message, verse, rotating news, reading plan progress, 8 quick actions. <code>?embed=1</code> is the version made for an app card</td><td>Church calendar + everything above (automatic)</td></tr>
+<tr><td><b>Events</b></td><td><code>/events/</code></td><td>Every meeting for the next 5 weeks with filters, "happening now", Call in, Directions, Add to calendar, Details/check-in on ChMeetings</td><td>ChMeetings calendar (automatic)</td></tr>
+<tr><td><b>Bible plan</b></td><td><code>/plan/</code></td><td>2027 reading plans (Whole Bible, or New Testament on weekdays) with an in-app KJV reader, Twi link, streaks, progress ring and year map</td><td>Built in; progress saved on each phone</td></tr>
+<tr><td><b>Feeds</b></td><td><code>/feeds/sermons.xml</code>, <code>news.xml</code>, <code>events.xml</code></td><td>RSS feeds that ChMeetings' "RSS Feed" card can show natively in the app</td><td>Automatic</td></tr>
 <tr><td><b>Hub</b></td><td><code>/</code></td><td>One page that links to all the tools</td><td>&mdash;</td></tr></table>
 <p>Every address starts with <b>{SITE}</b>.</p>
 <img class="shot" src="{PREVIEW}">
@@ -103,9 +107,13 @@ Changes show in the app within 30 minutes.</p>
 <i>Format &rarr; Number &rarr; Plain text</i> and type them again. Expired rows disappear by themselves, so you don't need to delete them.</div>
 <p>The sheet must stay shared as <b>"Anyone with the link: Viewer"</b>. If it is made private, the site keeps showing the last copy it read.</p>
 
-<h2>4. Service times and special events</h2>
-<p>Regular meetings and one-off events are in <code>config.json</code>. They feed the Watch countdown, the News "This week" list
-and the WhatsApp picture.</p>
+<h2>4. Service times, the calendar and special events</h2>
+<div class="box key"><b>Changed December 14, 2026: meeting times now come from the ChMeetings calendar.</b> Add, move or cancel a meeting in
+ChMeetings (Events / Calendar) and, within 30 minutes, the Watch countdown, Today, Events, News "This week" and the WhatsApp picture all follow.
+Nothing to edit here for regular meetings.</div>
+<p><code>config.json</code> is still used for: friendlier names and subtitles (for example "First Service &middot; International (English)" for the
+calendar's "Sunday International Service"), which services are streamed (<code>"stream": true</code>), one-off events that are <b>not</b>
+on the ChMeetings calendar (<code>"special"</code>, such as 31st Night), and the backup schedule if the calendar can't be reached.</p>
 <h3>Editing on the GitHub website (no software needed)</h3>
 <ol><li>Open <b>{REPO}</b> and sign in.</li>
 <li>Click <code>config.json</code>, then the pencil icon (<i>Edit this file</i>).</li>
@@ -122,6 +130,15 @@ edit, the old site stays up; see section 11.</div>
 <p>The same file holds the church's links (<code>links</code>): Give, Check in, Prayer form and the Bible link formats.
 <b>Give</b> still points to the app's main page until the correct online-giving page is chosen.</p>
 
+<h3>New member features (December 14, 2026)</h3>
+<ul><li><b>Today hub</b> can sit on the app's Home page in a <b>Text/HTML</b> card containing
+<code>&lt;iframe src="{SITE}/home/?embed=1" style="width:100%;height:1480px;border:0;display:block"&gt;&lt;/iframe&gt;</code>
+(type it in the card's code view, the &lt;&gt; button). Tested on the web app; check the phone app after placing it.</li>
+<li><b>Sermon journal:</b> on the Watch page, "Take notes" opens a notebook for that sermon with reflection questions. Notes stay on the
+member's phone, can be shared, and are listed under "&#9825; Saved".</li>
+<li><b>Install on phone:</b> the site can be added to a phone's home screen (Share &rarr; Add to Home Screen); it opens on Today and works offline
+for pages already visited.</li>
+<li><b>RSS cards:</b> in the builder, add an "RSS Feed" card with <code>{SITE}/feeds/sermons.xml</code> (or news / events) to show them natively.</li></ul>
 <h2>5. Seasonal pages and the pastor's message</h2>
 <p><code>/season/</code> shows one "phase" at a time, chosen by date. All text is in <code>data/season.json</code>:</p>
 <table><tr><th>Phase</th><th>Shows</th><th>Content</th></tr>
@@ -266,7 +283,7 @@ def main():
     if not pathlib.Path(chrome).exists():
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={OUT}", html.as_uri()], check=True, capture_output=True)
+                    f"--print-to-pdf={OUT}", html.as_uri()], check=False, capture_output=True)  # Chrome sometimes exits 2 after a good print
     html.unlink()
     print("wrote", OUT)
 
