@@ -27,6 +27,15 @@
 .nextch .btn{flex:1}
 .twi{display:none}
 .twi iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:0;background:#fff}
+.twicard{margin:18px 16px 0;padding:22px 18px;border-radius:18px;background:linear-gradient(160deg,rgba(212,180,106,.16),rgba(255,255,255,.03));border:1px solid rgba(212,180,106,.3);text-align:center}
+.twicard small{font-size:11px;letter-spacing:.22em;font-weight:600;color:#D4B46A;text-transform:uppercase}
+.twicard h2{margin:8px 0 6px;font:600 30px/1.15 "Playfair Display",Georgia,serif}
+.twicard p{color:var(--mute);font-size:14px;line-height:1.5;margin:0 0 16px}
+.twicard .btn{display:block;text-align:center;text-decoration:none;background:#D4B46A!important;color:#14100A!important;font-weight:800!important;border:0!important}
+.twi .twicard{display:none}
+html.phone .twi .twicard{display:block}
+html.phone .twi iframe,html.phone #twilink2{display:none}
+.note a{color:#D4B46A}
 .note{font-size:11.5px;color:var(--mute);text-align:center;margin:10px 16px 0;line-height:1.5}
 body.asw .twi{display:block}body.asw .kjv{display:none}
 .loading{color:var(--mute);font-size:14px;margin:30px 16px}
@@ -52,8 +61,14 @@ html.embed body{padding:0!important}
     <div class="nextch"><button class="btn" id="prev2">‹ Previous</button><button class="btn" id="next2">Next chapter ›</button></div>
   </div>
   <div class="twi">
-    <iframe id="twiframe" title="Asante Twi Bible" loading="lazy"></iframe>
-    <div class="note">Asante Twi Bible (ASW) © Bible Society of Ghana, shown from Bible.com.</div>
+    <div class="twicard">
+      <small>Asante Twi Bible · ASW</small>
+      <h2 id="twititle"></h2>
+      <p>The Asante Twi Bible opens in the Bible App (YouVersion) or on Bible.com, right at this chapter.</p>
+      <a class="btn gold" id="twilink" target="_blank" rel="noopener">Read in Asante Twi ›</a>
+    </div>
+    <iframe id="twiframe" title="Asante Twi Bible"></iframe>
+    <div class="note">Asante Twi Bible (ASW) © Bible Society of Ghana, from Bible.com. <a id="twilink2" target="_blank" rel="noopener">Not showing? Open it ›</a></div>
   </div>
   <div class="foot">Read a chapter a day with the church reading plan.</div>
 </div>
@@ -88,7 +103,9 @@ async function show(scroll){
   try { localStorage.setItem("bible.pos", JSON.stringify({v:st.v, b:st.b, c:st.c})); } catch(e){}
   if (st.v === "asw") {
     const src = `https://www.bible.com/bible/1861/${st.b}.${st.c}.ASW`;
-    if ($("twiframe").src !== src) $("twiframe").src = src;
+    $("twititle").textContent = `${book[1]} ${st.c}`;
+    $("twilink").href = $("twilink2").href = src;
+    if (!document.documentElement.classList.contains("phone") && $("twiframe").src !== src) $("twiframe").src = src;
   } else {
     $("title").textContent = `${book[1]} ${st.c}`;
     $("text").innerHTML = '<div class="loading">Loading…</div>';
