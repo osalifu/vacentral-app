@@ -485,7 +485,7 @@ function renderList(){
   $("list").innerHTML = html;
   $("list").querySelectorAll("[data-id]").forEach(b => b.onclick = () => play(b.dataset.id));
   $("list").querySelectorAll("[data-clip]").forEach(b => b.onclick = () => openClips(b.dataset.clip));
-  $("list").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { person = b.dataset.p; renderList(); $("chips").scrollIntoView({behavior:"smooth"}); });
+  $("list").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { person = b.dataset.p; renderList(); toChips(true); });
   $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.k; person = null; $("q").value=""; renderList(); });
 }
 $("searchBtn").onclick = () => { const o = $("search").classList.toggle("open"); if (o) $("q").focus(); else { $("q").value=""; renderList(); } };
@@ -549,7 +549,9 @@ $("vclose").onclick = () => { $("viewer").classList.remove("open"); $("feed").in
 
 /* ---------------- start ---------------- */
 renderPanel(); renderList();
-if (Q.get("tab") && filter!=="all") setTimeout(()=>$("chips").scrollIntoView({block:"start"}), 300);
+// scroll only this page (scrollIntoView would also scroll the app page around it)
+function toChips(smooth){ window.scrollTo({top: $("chips").getBoundingClientRect().top + scrollY - 8, behavior: smooth ? "smooth" : "auto"}); }
+if (Q.get("tab") && filter!=="all") setTimeout(()=>toChips(false), 300);
 if (Q.get("v") && byId(Q.get("v"))) { const dv = byId(Q.get("v")); if (dv.kind==="clip") openClips(dv.id); else { setFeatured(dv,false); current=null; } }
 if (Q.get("notes") && RECAPS[Q.get("notes")]) openNotes(byId(Q.get("notes")));
 if (Q.get("clips") && clips[0]) openClips(clips[0].id);
