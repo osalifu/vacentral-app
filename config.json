@@ -104,6 +104,8 @@
     "/watch/": "https://vaapoc.chmeetings.com/public/pages/258171",
     "/watch/?tab=archive": "https://vaapoc.chmeetings.com/public/pages/258178",
     "/verse/": "https://vaapoc.chmeetings.com/public/pages/258163",
-    "/events/": "https://vaapoc.chmeetings.com/events?chId=D19D7B29DFDB7F59"
+    "/events/": "https://vaapoc.chmeetings.com/events?chId=D19D7B29DFDB7F59",
+    "/news/": "https://vaapoc.chmeetings.com/public/pages/258357",
+    "/plan/": "https://vaapoc.chmeetings.com/public/pages/258359"
   }
 }
