@@ -22,3 +22,6 @@ published at https://osalifu.github.io/vacentral-app/
 - `scripts/seed_archive.py`, `scripts/make_verses.py` — one-off data setup.
 
 ![preview](preview/preview-all-tools.png)
+
+## Admin guide
+See [docs/admin-guide.pdf](docs/admin-guide.pdf) (regenerate with `python3 docs/make_admin_guide.py`).
