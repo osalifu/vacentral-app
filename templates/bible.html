@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Holy Bible · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:4px 16px 0;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.seg button{padding:10px 8px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute)}
+.seg button.on{background:var(--gold,#D4B46A);color:#0A0F1E}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:12px 16px;background:rgba(10,15,30,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.pick{position:relative;flex:1;min-width:0}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;padding:11px 30px 11px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:inherit;font:600 15px/1.2 inherit;text-overflow:ellipsis}
+.pick:after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:1.6px solid #D4B46A;border-bottom:1.6px solid #D4B46A;transform:rotate(45deg);pointer-events:none}
+.pick.ch{flex:0 0 92px}
+.arw{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.arw:disabled{opacity:.3}
+.head2{margin:22px 16px 4px}
+.head2 small{display:block;font-size:11px;letter-spacing:.22em;font-weight:600;color:#D4B46A;text-transform:uppercase}
+.head2 h2{margin:6px 0 0;font:600 30px/1.15 "Playfair Display",Georgia,serif}
+.text{margin:10px 16px 0;font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.75;color:#EDE6D6}
+.text p{margin:0 0 4px}
+.text sup{font:600 11px Inter,-apple-system,Arial,sans-serif;color:#D4B46A;margin-right:5px;vertical-align:5px}
+.text p.hl{background:rgba(212,180,106,.13);border-radius:8px;box-shadow:-8px 0 0 rgba(212,180,106,.13),8px 0 0 rgba(212,180,106,.13)}
+.nextch{display:flex;gap:10px;margin:26px 16px 0}
+.nextch .btn{flex:1}
+.twi{display:none}
+.twi iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:0;background:#fff}
+.note{font-size:11.5px;color:var(--mute);text-align:center;margin:10px 16px 0;line-height:1.5}
+body.asw .twi{display:block}body.asw .kjv{display:none}
+.loading{color:var(--mute);font-size:14px;margin:30px 16px}
+.vod{margin-left:auto;align-self:flex-end;padding:8px 12px;border-radius:999px;border:1px solid rgba(212,180,106,.45);color:#D4B46A;font:600 12px Inter,-apple-system,Arial,sans-serif;white-space:nowrap}
+.wrap{overflow:visible!important;overflow-x:clip!important}
+html.embed .bar{top:50px}
+html.embed body{padding:0!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Holy Bible</b></div><a class="vod" href="__SITE__/verse/">Verse of the day ›</a></div>
+  <div class="seg" role="tablist"><button id="t-kjv" role="tab">King James</button><button id="t-asw" role="tab">Asante Twi</button></div>
+  <div class="bar">
+    <button class="arw" id="prev" aria-label="Previous chapter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="pick"><select id="book" aria-label="Book"></select></div>
+    <div class="pick ch"><select id="chap" aria-label="Chapter"></select></div>
+    <button class="arw" id="next" aria-label="Next chapter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="kjv">
+    <div class="head2"><small>King James Version</small><h2 id="title"></h2></div>
+    <div class="text" id="text"><div class="loading">Loading…</div></div>
+    <div class="nextch"><button class="btn" id="prev2">‹ Previous</button><button class="btn" id="next2">Next chapter ›</button></div>
+  </div>
+  <div class="twi">
+    <iframe id="twiframe" title="Asante Twi Bible" loading="lazy"></iframe>
+    <div class="note">Asante Twi Bible (ASW) © Bible Society of Ghana, shown from Bible.com.</div>
+  </div>
+  <div class="foot">Read a chapter a day with the church reading plan.</div>
+</div>
+<script>
+/*__BASE_JS__*/
+const BOOKS = /*__BOOKS__*/null || [];
+const KJV = new URL("kjv/", location.href.split(/[?#]/)[0].replace(/\/?$/, "/")).href;
+const idx = code => Math.max(0, BOOKS.findIndex(b => b[0] === code));
+let st = {v:"kjv", b:"JHN", c:1, hl:0};
+try { Object.assign(st, JSON.parse(localStorage.getItem("bible.pos")) || {}); } catch(e){}
+if (Q.get("v")) st.v = Q.get("v") === "asw" ? "asw" : "kjv";
+if (Q.get("ref")) { const [b, c, v] = Q.get("ref").toUpperCase().split("."); if (BOOKS.some(x => x[0] === b)) { st.b = b; st.c = +c || 1; st.hl = +v || 0; } }
+else st.hl = 0;
+
+$("book").innerHTML = BOOKS.map(b => `<option value="${b[0]}">${esc(b[1])}</option>`).join("");
+const cache = {};
+async function chapters(code){ if (!cache[code]) cache[code] = fetch(KJV + code + ".json").then(r => r.json()); return cache[code]; }
+
+function fillChap(){
+  const n = BOOKS[idx(st.b)][2];
+  $("chap").innerHTML = Array.from({length:n}, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
+  $("chap").value = st.c;
+}
+async function show(scroll){
+  const bi = idx(st.b), book = BOOKS[bi];
+  st.c = Math.min(Math.max(1, st.c), book[2]);
+  document.body.classList.toggle("asw", st.v === "asw");
+  $("t-kjv").classList.toggle("on", st.v === "kjv"); $("t-asw").classList.toggle("on", st.v === "asw");
+  $("book").value = st.b; fillChap();
+  const first = bi === 0 && st.c === 1, last = bi === BOOKS.length - 1 && st.c === book[2];
+  $("prev").disabled = $("prev2").disabled = first; $("next").disabled = $("next2").disabled = last;
+  try { localStorage.setItem("bible.pos", JSON.stringify({v:st.v, b:st.b, c:st.c})); } catch(e){}
+  if (st.v === "asw") {
+    const src = `https://www.bible.com/bible/1861/${st.b}.${st.c}.ASW`;
+    if ($("twiframe").src !== src) $("twiframe").src = src;
+  } else {
+    $("title").textContent = `${book[1]} ${st.c}`;
+    $("text").innerHTML = '<div class="loading">Loading…</div>';
+    try {
+      const vs = (await chapters(st.b))[st.c - 1] || [];
+      $("text").innerHTML = vs.map((t, i) => `<p id="v${i+1}"${st.hl === i+1 ? ' class="hl"' : ""}><sup>${i+1}</sup>${esc(t)}</p>`).join("");
+      if (st.hl) { const el = $("v" + st.hl); if (el) return el.scrollIntoView({block:"center"}); }
+    } catch(e) { $("text").innerHTML = '<div class="loading">Could not load this chapter. Check your connection and try again.</div>'; }
+  }
+  if (scroll) scrollTo({top:0});
+}
+function step(d){
+  let bi = idx(st.b), c = st.c + d;
+  if (c < 1) { if (bi === 0) return; bi--; c = BOOKS[bi][2]; }
+  else if (c > BOOKS[bi][2]) { if (bi === BOOKS.length - 1) return; bi++; c = 1; }
+  st.b = BOOKS[bi][0]; st.c = c; st.hl = 0; show(true);
+}
+$("prev").onclick = $("prev2").onclick = () => step(-1);
+$("next").onclick = $("next2").onclick = () => step(1);
+$("book").onchange = e => { st.b = e.target.value; st.c = 1; st.hl = 0; show(true); };
+$("chap").onchange = e => { st.c = +e.target.value; st.hl = 0; show(true); };
+$("t-kjv").onclick = () => { st.v = "kjv"; show(); };
+$("t-asw").onclick = () => { st.v = "asw"; show(); };
+show();
+</script>
+</body>
+</html>
