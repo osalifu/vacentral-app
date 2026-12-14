@@ -435,6 +435,7 @@ const GRADS = ["#4F7CFF,#9B5CFF","#F59E0B,#FF4D6D","#10B981,#3B82F6","#FF2D55,#F
 const initials = n => n.split(" ").filter(w=>!/^(pastor|elder|rev\.?|deacon|apostle|bishop|snr|min\.?)$/i.test(w)).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 let filter = "all", person = null;
 const CHIPS = [["all","For you"],["english","English"],["twi","Twi"],["convention","Conventions"],["clip","Clips"],["archive","All sermons"],["saved","♥ Saved"]];
+{ const t = Q.get("tab"); if (t && CHIPS.some(c=>c[0]===t)) filter = t; }
 function renderList(){
   $("chips").innerHTML = CHIPS.map(([k,t])=>`<button class="chip ${filter===k&&!person?"on":""}" data-k="${k}">${t}</button>`).join("");
   const q = $("q").value.trim().toLowerCase();
@@ -524,6 +525,7 @@ $("vclose").onclick = () => { $("viewer").classList.remove("open"); $("feed").in
 
 /* ---------------- start ---------------- */
 renderPanel(); renderList();
+if (Q.get("tab") && filter!=="all") setTimeout(()=>$("chips").scrollIntoView({block:"start"}), 300);
 if (Q.get("v") && byId(Q.get("v"))) { const dv = byId(Q.get("v")); if (dv.kind==="clip") openClips(dv.id); else { setFeatured(dv,false); current=null; } }
 if (Q.get("notes") && RECAPS[Q.get("notes")]) openNotes(byId(Q.get("notes")));
 if (Q.get("clips") && clips[0]) openClips(clips[0].id);

@@ -9,7 +9,7 @@
   "links": {
     "app": "https://vaapoc.chmeetings.com",
     "give": "https://vaapoc.chmeetings.com",
-    "checkin": "https://vaapoc.chmeetings.com",
+    "checkin": "https://vaapoc.chmeetings.com/events?chId=D19D7B29DFDB7F59",
     "prayer": "https://vaapoc.chmeetings.com/forms/05AAC31D09E1F0D7",
     "bible_kjv": "https://www.bible.com/bible/1/{ref}.KJV",
     "bible_twi": "https://www.bible.com/bible/1861/{ref}.ASW"
