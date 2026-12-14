@@ -42,7 +42,7 @@
 <body>
 <div class="wrap">
   <div class="glow"></div>
-  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Events</b></div></div>
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Events</b></div></div>
   <div class="head"><div class="kicker">WHAT'S ON</div><h1>Events &amp; meetings</h1><p id="sub"></p></div>
   <div id="now"></div>
   <div class="chips" id="chips"></div>
@@ -55,7 +55,7 @@
 /*__BASE_JS__*/
 const EVENTS = /*__EVENTS__*/null || [];
 const ALL = [...EVENTS, ...(CFG.special||[]).map(s => ({...s, kind:"special", special:true}))].map(e => ({...e, s:W(e.start), e:W(e.end)})).sort((a,b)=>a.s-b.s);
-const COL = {service:"#FF2D55", prayer:"#EC4899", bible:"#14B8A6", fellowship:"#F59E0B", special:"#F5C542", event:"#4F7CFF"};
+const COL = {service:"#D4B46A", prayer:"#C99AA3", bible:"#9DBF9E", fellowship:"#C8A27C", special:"#D4B46A", event:"#8FA3D1"};
 const CH = [["all","All"],["service","Services"],["prayer","Prayer"],["bible","Bible study"],["fellowship","Fellowship"],["online","By phone"],["special","Special"]];
 let f = Q.get("f") || "all";
 const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"});
@@ -65,7 +65,7 @@ function card(x, now){
   const live = now >= x.s && now < x.e, past = now >= x.e;
   return `<div class="e ${live?"live":""} ${past?"past":""}"><div class="tm"><b>${fmtT(x.s).replace(":00","").replace(/ (AM|PM)/,"")}</b><span>${fmtT(x.s).slice(-2)}${x.e>x.s?" – "+fmtT(x.e).replace(":00",""):""}</span></div>
     <div class="bar" style="background:${COL[x.kind]||COL.event}"></div><div class="bd"><h3>${live?'<span class="dot"></span>':""}${esc(x.name)}</h3>
-    <div class="w">${x.online ? "📞 Teleconference · " + esc(CFG.teleconference) : x.stream ? "📍 In person · ▶ live in the app" : "📍 " + esc(x.where && x.where!=="In person" ? x.where : "In person")}</div>
+    <div class="w">${x.online ? "By phone · " + esc(CFG.teleconference) : x.stream ? "In person · also live in the app" : esc(x.where && x.where!=="In person" ? x.where : "In person")}</div>
     <div class="acts">${x.online ? `<a href="tel:${tel}">Call in</a>` : `<a href="${maps}" target="_blank" rel="noopener">Directions</a>`}
       ${x.stream ? `<a href="${CFG.site_url}/watch/">Watch</a>` : ""}
       <button data-ics="${x.s}">Add to calendar</button>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div></div></div>`;

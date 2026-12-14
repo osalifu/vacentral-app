@@ -35,10 +35,16 @@ def js(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">')
+
 def render(tpl, out, **data):
     html = (TPL / tpl).read_text()
     html = html.replace("/*__BASE_CSS__*/", (TPL / "base.css").read_text()).replace("/*__BASE_JS__*/", (TPL / "base.js").read_text())
     html = html.replace("/*__EMBED_JS__*/", (TPL / "embed.js").read_text())
+    if tpl not in ("weekly-card.html", "weekly.html", "home.html"):   # premium theme on the member pages (hub keeps the app's navy)
+        html = html.replace("</style>", (TPL / "theme.css").read_text() + "</style>", 1)
+        html = html.replace("</head>", FONTS + "</head>", 1)
     data.setdefault("CONFIG", CONFIG)
     for k, v in data.items():
         html = html.replace(f"/*__{k}__*/null", js(v))

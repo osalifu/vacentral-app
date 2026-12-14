@@ -42,4 +42,22 @@ if (EMBED) {
   });
 }
 
+(function(){ if (!EMBED) return; const st=document.createElement("style"); st.textContent=`
+html.embed .top .logo{display:none}
+html.embed .top{padding:22px 20px 8px}
+html.embed .top .brand span{font-size:11.5px;letter-spacing:.18em;color:#F5C542}
+html.embed .top .brand b{font-size:30px;font-weight:900;letter-spacing:-.03em;margin-top:2px}
+html.embed .top.dup{display:none}
+html.embed .head{padding-top:22px}
+html.embed .wrap,html.embed .app{padding-bottom:120px}
+.appbar{position:fixed;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:center;z-index:65;font:800 16px -apple-system,Inter,Arial,sans-serif;color:#fff;
+  background:rgba(6,9,20,.72);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(255,255,255,.08);transform:translateY(-101%);transition:transform .25s ease}
+.appbar.on{transform:none}
+`; document.head.appendChild(st);
+  addEventListener("DOMContentLoaded", () => {
+    const t = (document.querySelector(".head h1")||document.querySelector(".top .brand b")||{}).textContent || document.title.split("·")[0];
+    const bar = document.createElement("div"); bar.className = "appbar"; bar.textContent = t.trim(); document.body.appendChild(bar);
+    addEventListener("scroll", () => bar.classList.toggle("on", scrollY > 110), {passive:true});
+  });
+})();
 (function(){ const st=document.createElement("style"); st.textContent=".backpill{position:fixed;left:12px;top:12px;z-index:70;padding:8px 14px;border-radius:12px;background:rgba(20,26,48,.9);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);color:#fff;font:750 14px -apple-system,Arial,sans-serif}"; document.head.appendChild(st); })();

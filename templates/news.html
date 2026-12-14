@@ -10,7 +10,17 @@
 .head h1{margin:6px 0 0;font-size:34px;font-weight:900;letter-spacing:-.03em}
 .head p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);left:-140px;top:-160px;background:#4F7CFF;opacity:.45;pointer-events:none}
-.n{position:relative}
+.n{position:relative;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;overflow:hidden}
+.n::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#4F7CFF,#9B5CFF)}
+.n .ico{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(79,124,255,.35),rgba(155,92,255,.25));border:1px solid rgba(255,255,255,.12)}
+.n.pin{background:linear-gradient(150deg,rgba(245,197,66,.22),rgba(255,159,28,.06) 60%,rgba(255,255,255,.03));border-color:rgba(245,197,66,.38);box-shadow:0 20px 50px rgba(245,159,28,.12),inset 0 1px 0 rgba(255,255,255,.1)}
+.n.pin::before{background:linear-gradient(180deg,#F5C542,#FF9F1C)}
+.n.pin .ico{background:linear-gradient(135deg,#F5C542,#FF9F1C);border:0;color:#1A1200}
+.n .meta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;color:var(--mute);font-weight:650;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+.week .day{position:relative;border:0;padding:10px 0 10px}
+.week .day::after{content:"";position:absolute;left:23px;top:58px;bottom:-6px;width:2px;background:rgba(255,255,255,.07)}
+.week .day:last-child::after{display:none}
+.ev{padding:2px 0}.ev b{display:inline-block;min-width:64px;color:#fff}
 .n.pin{background:linear-gradient(135deg,rgba(245,197,66,.20),rgba(255,159,28,.08));border-color:rgba(245,197,66,.4)}
 .n .pinb{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:850;letter-spacing:.12em;color:#1A1200;background:var(--gold);padding:4px 9px;border-radius:8px;margin-bottom:10px}
 .n h2{margin:0;font-size:20px;line-height:1.25;font-weight:800}
@@ -33,7 +43,7 @@
 <body>
 <div class="wrap">
   <div class="glow"></div>
-  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>News</b></div></div>
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>News</b></div></div>
   <div class="head"><div class="kicker">WHAT'S HAPPENING</div><h1>News &amp; announcements</h1><p id="sub"></p></div>
   <div id="list"></div>
   <div class="card week" id="week"></div>
@@ -43,6 +53,10 @@
 <script>
 /*__BASE_JS__*/
 const NEWS = /*__NEWS__*/null || [];
+const ICO = {
+  mega:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>',
+  star:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#1A1200"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  clock:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
 const fmtD = s => new Date(W(s)).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"});
 function render(){
   const d = todayISO();
@@ -52,10 +66,10 @@ function render(){
   $("list").innerHTML = live.length ? live.map((n,i) => {
     const ext = /^https?:/.test(n.link);
     return `<div class="card n ${n.pinned?"pin":""}" style="animation-delay:${i*60}ms">
-      ${n.pinned?'<div class="pinb">★ IMPORTANT</div>':""}<h2>${esc(n.title)}</h2>${n.details?`<p>${esc(n.details)}</p>`:""}
-      ${n.until?`<div class="meta">Until ${fmtD(n.until)}</div>`:""}
+      <div class="ico">${n.pinned?ICO.star:ICO.mega}</div><div>${n.pinned?'<div class="pinb">★ IMPORTANT</div>':""}<h2>${esc(n.title)}</h2>${n.details?`<p>${esc(n.details)}</p>`:""}
+      ${n.until?`<div class="meta">${ICO.clock} Until ${fmtD(n.until)}</div>`:""}
       <div class="acts">${n.link?`<a class="btn primary" href="${esc(n.link)}" ${ext?'target="_blank" rel="noopener"':""}>${esc(n.button)}</a>`:""}
-      <button class="btn" data-share="${i}">Share</button></div></div>`; }).join("")
+      <button class="btn" data-share="${i}">Share</button></div></div></div>`; }).join("")
     : `<p class="empty">No announcements right now. Check back soon.</p>`;
   document.querySelectorAll("[data-share]").forEach(b => b.onclick = () => { const n = live[+b.dataset.share];
     shareIt({title:n.title, text:`${n.title} — ${n.details} (VA Central Assembly)`, url: /^https?:/.test(n.link) ? n.link : CFG.site_url + "/news/"}); });
