@@ -155,7 +155,15 @@ if (EMBED) { document.body.classList.add("embed"); document.documentElement.styl
 document.body.classList.add("hub");
 // Inside the app (phone and website): the hub is display-only. Taps inside an app card either leave the app or
 // load a page inside the small box, so the app's own tiles below do the navigating.
-if (EMBED) { document.body.classList.add("static"); document.addEventListener("click", e => { const a = e.target.closest("a"); if (a && !/^tel:/.test(a.getAttribute("href")||"")) e.preventDefault(); }, true); }
+if (EMBED) {
+  document.body.classList.add("static");
+  // window capture runs before embed.js's document listener, so no tap can navigate the box
+  const stop = e => { const a = e.target.closest && e.target.closest("a"); if (a && /^tel:/.test(a.getAttribute("href")||"")) return; if (a || e.target.closest("[data-go],button,.chip")) { e.preventDefault(); e.stopImmediatePropagation(); } };
+  addEventListener("click", stop, true);
+  // and strip the links themselves (cards are re-rendered every minute, so keep watching)
+  const strip = () => document.querySelectorAll("a[href]").forEach(a => { if (!/^tel:/.test(a.getAttribute("href"))) { a.removeAttribute("href"); a.removeAttribute("target"); } });
+  new MutationObserver(strip).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["href"]}); addEventListener("DOMContentLoaded", strip);
+}
 
 const ic = {
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
