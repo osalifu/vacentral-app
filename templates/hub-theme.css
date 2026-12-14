@@ -74,3 +74,6 @@ body.static .hero{min-height:0!important}
 body.static .hero .acts{display:none!important}
 html.embed,html.embed body{overflow-x:hidden!important}
 html.embed::-webkit-scrollbar{display:none}
+/* inside the app: Latest message, Verse, Announcements and Bible plan run edge to edge (text keeps the heading's 16px line) */
+body.embed .ser,body.embed .verse,body.embed .news,body.embed .plan{margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important;border-left:0!important;border-right:0!important;padding-left:16px!important;padding-right:16px!important}
+html.embed body,body.embed{padding:0!important;margin:0!important}
