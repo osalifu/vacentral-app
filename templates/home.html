@@ -147,8 +147,13 @@ const SEASON = /*__SEASON__*/null || {phases:[]};
 const PLANINFO = /*__PLANINFO__*/null || {};
 const EMBED = Q.has("embed");
 if (EMBED) { document.body.classList.add("embed"); document.documentElement.style.background = "transparent"; }
-// inside the app's frame, open pages in the app's browser instead of inside the small frame
-document.addEventListener("click", e => { const a = e.target.closest("a"); if (EMBED && a && /^https?:/.test(a.href)) a.target = "_blank"; }, true);
+// Inside the app's frame: ChMeetings pages (Give, Prayer, Check in, Events) replace the app page, so members stay in the app;
+// our own pages open in a new window, because loading them in the small frame would trap them there.
+const PARENT = (location.ancestorOrigins && location.ancestorOrigins.length ? location.ancestorOrigins[0] : "") || document.referrer || "";
+const IN_APP = EMBED && /chmeetings\.com/i.test(PARENT);
+const isChm = h => /^https?:\/\/[^/]*chmeetings\.com/i.test(h);
+const tgt = h => !EMBED ? "" : (isChm(h) && (IN_APP || !PARENT) ? "_top" : "_blank");
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (EMBED && a && /^https?:/.test(a.href)) a.target = tgt(a.href); }, true);
 
 const ic = {
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -209,7 +214,6 @@ function hero(now){
       $("rem").onclick = () => ics(next.start, next.end, next.name + " · VA Central Assembly", next.where, CFG.site_url + "/watch/");
       $("inv").onclick = () => shareIt({title:"Join me at VA Central Assembly", text:`Join me for ${next.name} — ${dayLabel(next.s, now)} at ${fmtT(next.s)} ET, in person at ${CFG.address} or live online:`, url:CFG.site_url + "/watch/"});
     }
-    if (EMBED) $("hero").querySelectorAll("a[data-go]").forEach(a => a.target = "_blank");
   }
   if (!live && next && $("cd")){
     let s = Math.max(0, Math.floor((next.s - now)/1000));
@@ -271,10 +275,10 @@ function plan(now){
 
 function quick(){
   const Qk = [["Watch", ic.tv, "#FF2D55", CFG.site_url + "/watch/"], ["Sermons", ic.head, "#9B5CFF", CFG.site_url + "/watch/?tab=archive"],
-    ["Events", ic.cal, "#2F80ED", CFG.site_url + "/events/"], ["Give", ic.gift, "#F59E0B", link("give")],
+    ["Events", ic.cal, "#2F80ED", EMBED ? link("checkin") : CFG.site_url + "/events/"], ["Give", ic.gift, "#F59E0B", link("give")],
     ["Prayer", ic.heart, "#EC4899", link("prayer")], ["Check in", ic.check, "#10B981", link("checkin")],
     ["Bible plan", ic.book, "#14B8A6", CFG.site_url + "/plan/"], ["News", ic.news, "#F97316", CFG.site_url + "/news/"]];
-  $("quick").innerHTML = Qk.map(([t, svg, c, u]) => `<a class="q" href="${esc(u)}" ${EMBED?'target="_blank"':""}><i style="background:${c}33;color:${c}">${svg}</i>${t}</a>`).join("");
+  $("quick").innerHTML = Qk.map(([t, svg, c, u]) => `<a class="q" href="${esc(u)}"${EMBED?` target="${tgt(u)}"`:""}><i style="background:${c}33;color:${c}">${svg}</i>${t}</a>`).join("");
 }
 
 function tick(){ const now = wallNow(); hero(now); }
