@@ -14,11 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 build.py
       - name: Save the new video list (also keeps the schedule active)
+        continue-on-error: true
         run: |
           git config user.name "watch-page-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add videos.json
-          if ! git diff --cached --quiet; then git commit -m "Update videos" && git push; fi
+          if ! git diff --cached --quiet; then git commit -m "Update videos" && (git pull --rebase -q && git push); fi
       - run: mkdir _site && cp index.html _site/ && touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}

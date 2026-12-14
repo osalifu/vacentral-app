@@ -84,12 +84,10 @@ def parse(xml_bytes):
         if kind != "clip" and key in seen:  # same service uploaded twice: keep the newest
             continue
         seen.add(key)
-        stats = e.find("m:group/m:community/m:statistics", NS)
         vids.append({
             "id": e.find("yt:videoId", NS).text,
             "title": clean, "speaker": speaker, "tag": tag, "kind": kind,
             "published": e.find("a:published", NS).text,
-            "views": int(stats.get("views", 0)) if stats is not None else 0,
         })
     vids.sort(key=lambda v: v["published"], reverse=True)
     return vids
