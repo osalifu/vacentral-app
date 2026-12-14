@@ -13,12 +13,22 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import ROOT, CONFIG, load_json, save_json, update_archive, dedupe, fetch
+import calendar_sync, reading_plan
+from xml.sax.saxutils import escape as xesc
+from email.utils import format_datetime
 
 OFFLINE = "--offline" in sys.argv
 SITE = ROOT / "_site"
 TPL = ROOT / "templates"
 TZ = ZoneInfo(CONFIG["timezone"])
 NOW = dt.datetime.now(TZ)
+
+
+BASE = "/" + CONFIG["site_url"].split("/", 3)[3].strip("/") + "/" if CONFIG["site_url"].count("/") > 2 else "/"
+PWA_HEAD = (f'<link rel="manifest" href="{BASE}manifest.webmanifest"><meta name="theme-color" content="#0B1F4D">'
+            f'<link rel="apple-touch-icon" href="{BASE}icons/icon-192.png"><link rel="icon" href="{BASE}icons/icon-192.png">'
+            f'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VA Central">'
+            f'<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("{BASE}sw.js")</script>')
 
 
 def js(obj):
@@ -31,7 +41,10 @@ def render(tpl, out, **data):
     data.setdefault("CONFIG", CONFIG)
     for k, v in data.items():
         html = html.replace(f"/*__{k}__*/null", js(v))
-    html = html.replace("__CHANNEL_ID__", CONFIG["channel_id"]).replace("__SITE__", CONFIG["site_url"])
+    tel = "".join(ch for ch in CONFIG.get("teleconference", "") if ch.isdigit())
+    html = (html.replace("__CHANNEL_ID__", CONFIG["channel_id"]).replace("__SITE__", CONFIG["site_url"])
+                .replace("__TELF__", CONFIG.get("teleconference", "")).replace("__TEL__", tel))
+    html = html.replace("</head>", PWA_HEAD + "</head>", 1)
     dest = SITE / out
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)
@@ -132,22 +145,88 @@ def weekly(news, vids):
     render("weekly.html", "weekly/index.html", PLAN=plan)
 
 
+# ---------------------------------------------------------------- RSS feeds (for the app's RSS Feed card)
+def rss(name, title, items):
+    out = [f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>',
+           f"<title>{xesc(title)}</title><link>{CONFIG['site_url']}/</link><description>{xesc(title)} · {xesc(CONFIG['church'])}</description>"]
+    for it in items:
+        out.append("<item>" + f"<title>{xesc(it['title'])}</title><link>{xesc(it['link'])}</link><guid>{xesc(it['link'])}</guid>"
+                   + f"<description>{xesc(it.get('desc', ''))}</description>"
+                   + (f"<pubDate>{it['date']}</pubDate>" if it.get("date") else "")
+                   + (f'<enclosure url="{xesc(it["img"])}" type="image/jpeg" length="0"/><media:thumbnail url="{xesc(it["img"])}"/><media:content url="{xesc(it["img"])}" medium="image"/>' if it.get("img") else "")
+                   + "</item>")
+    out.append("</channel></rss>")
+    dest = SITE / "feeds" / name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("".join(out))
+
+
+def rfc(iso):
+    try:
+        d = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        return format_datetime(d if d.tzinfo else d.replace(tzinfo=TZ))
+    except Exception:
+        return ""
+
+
+def feeds(vids, news, evs, recaps):
+    site = CONFIG["site_url"]
+    rss("sermons.xml", "Latest sermons", [{"title": v["title"] + (f" · {v['speaker']}" if v.get("speaker") else ""),
+        "link": f"{site}/watch/?v={v['id']}", "desc": (recaps.get(v["id"], {}).get("summary") or v.get("tag") or "Watch the full message."),
+        "date": rfc(v.get("published", "")), "img": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"} for v in vids if v["kind"] != "clip"][:15])
+    rss("news.xml", "Announcements", [{"title": n["title"], "link": n["link"] or f"{site}/news/", "desc": n["details"],
+        "date": rfc(n["from"] + "T00:00") if n["from"] else ""} for n in active(news, NOW.date())])
+    rss("events.xml", "Coming up", [{"title": f"{dt.datetime.fromisoformat(e['start']).strftime('%a %b %-d, %-I:%M %p')} · {e['name']}",
+        "link": e.get("url") or f"{site}/events/", "desc": "Teleconference " + CONFIG["teleconference"] if e.get("online") else CONFIG["address"],
+        "img": e.get("img", "")} for e in evs if e["start"] >= NOW.strftime("%Y-%m-%dT%H:%M")][:12])
+
+
+def pwa():
+    (SITE / "manifest.webmanifest").write_text(json.dumps({
+        "name": CONFIG["church"], "short_name": "VA Central", "start_url": BASE + "home/", "scope": BASE, "display": "standalone",
+        "background_color": "#0B1F4D", "theme_color": "#0B1F4D", "description": "Live services, sermons, events and daily Bible reading.",
+        "icons": [{"src": BASE + "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": BASE + "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, indent=1))
+    (SITE / "sw.js").write_text((TPL / "sw.js").read_text().replace("__BUILD__", NOW.strftime("%Y%m%d%H%M")))
+    shutil.copytree(ROOT / "static", SITE, dirs_exist_ok=True)
+
+
 # ---------------------------------------------------------------- main
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
+    evs = calendar_sync.events(OFFLINE)
+    CONFIG["weekly"] = calendar_sync.weekly(evs)  # the ChMeetings calendar decides meeting times
     vids = videos()
     news = announcements()
     recaps = load_json("recaps.json", {})
+    verses = load_json("verses.json", [])
+    season = load_json("season.json", {})
+    plan = reading_plan.plans()
+    latest = [{"id": v["id"], "title": v["title"], "speaker": v.get("speaker", ""), "recap": v["id"] in recaps,
+               "date": dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00")).astimezone(TZ).strftime("%b %-d") if v.get("published") and not v.get("approx") else ""}
+              for v in vids if v["kind"] != "clip"][:3]
+    def friendly(e):  # "Sunday International Service" -> "First Service" + "International (English)" from config.json
+        d = (dt.date.fromisoformat(e["start"][:10]).weekday() + 1) % 7
+        w = next((w for w in CONFIG["weekly"] if w["day"] == d and w["start"] == e["start"][11:]), {})
+        return {"label": w.get("name", e["name"]), "sub": w.get("sub", "")}
+    lite = [{**{k: e[k] for k in ("start", "end", "name", "where", "online", "kind", "stream", "url")}, **friendly(e)} for e in evs]
+    render("home.html", "home/index.html", EVENTS=lite, LATEST=latest, VERSES=verses, NEWS=news,
+           SEASON={"phases": [{"id": p["id"], "from": p["from"], "until": p["until"]} for p in season.get("phases", [])]},
+           PLANINFO={"start": plan["start"], "names": plan["names"], "days": plan["days"]})
+    render("events.html", "events/index.html", EVENTS=[{**e, "img": e.get("img", "")} for e in lite])
+    render("plan.html", "plan/index.html", PLAN=plan)
     render("watch.html", "watch/index.html", VIDEOS=vids, RECAPS=recaps)
     render("news.html", "news/index.html", NEWS=news)
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
-    render("verse.html", "verse/index.html", VERSES=load_json("verses.json", []))
+    render("verse.html", "verse/index.html", VERSES=verses)
     weekly(news, vids)
     render("index.html", "index.html", STATS={"videos": len(vids), "built": NOW.strftime("%b %-d, %Y %-I:%M %p ET")})
+    feeds(vids, news, evs, recaps)
+    pwa()
     (SITE / ".nojekyll").touch()
-    print(f"built _site: {len(vids)} videos, {len(news)} announcements")
+    print(f"built _site: {len(vids)} videos, {len(news)} announcements, {len(evs)} calendar events")
 
 
 if __name__ == "__main__":

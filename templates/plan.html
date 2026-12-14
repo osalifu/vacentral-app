@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible reading plan · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+:root{--green:#34D399}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);right:-160px;top:-170px;background:#10B981;opacity:.38;pointer-events:none}
+.glow.b{left:-180px;right:auto;top:280px;background:#4F7CFF;opacity:.28}
+.head{padding:6px 18px 0;position:relative;z-index:1}
+.head h1{margin:6px 0 0;font-size:32px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.head p{margin:8px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.pick{display:grid;gap:12px;margin:18px 16px 0}
+.opt{position:relative;text-align:left;padding:18px;border-radius:22px;background:var(--glass);border:1px solid var(--line);transition:transform .15s}
+.opt:active{transform:scale(.98)}
+.opt b{display:block;font-size:19px;font-weight:850}
+.opt span{display:block;margin-top:5px;color:#C9D2EA;font-size:14px;line-height:1.45}
+.opt em{position:absolute;right:16px;top:16px;font-style:normal;font-size:11px;font-weight:850;letter-spacing:.1em;padding:5px 9px;border-radius:8px;background:rgba(52,211,153,.2);color:var(--green)}
+.today{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(16,185,129,.28),rgba(79,124,255,.10));border-color:rgba(52,211,153,.4)}
+.today .r{font-size:26px;font-weight:850;letter-spacing:-.02em;line-height:1.15;margin:6px 0 4px}
+.today .m{color:#C9D2EA;font-size:14px}
+.today .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.today .btn{padding:11px 15px;font-size:14px}
+.btn.done{background:var(--green);color:#052E1F;border-color:var(--green)}
+.stats{display:grid;grid-template-columns:auto 1fr 1fr;gap:14px;align-items:center}
+.stats .s b{display:block;font-size:26px;font-weight:850;letter-spacing:-.02em}
+.stats .s span{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--mute)}
+.map{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.map::-webkit-scrollbar{display:none}
+.map i{width:11px;height:11px;border-radius:3px;background:rgba(255,255,255,.07);cursor:pointer}
+.map i.d{background:var(--green)}.map i.m{background:rgba(255,45,85,.45)}.map i.t{outline:2px solid var(--gold);outline-offset:1px}.map i.c{background:rgba(255,255,255,.18)}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.up .row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.up .row:last-child{border:0}
+.up .row .dt{width:44px;flex:none;text-align:center;font-size:10px;font-weight:850;letter-spacing:.1em;color:var(--mute)}
+.up .row .dt b{display:block;font-size:18px;color:var(--txt);letter-spacing:0}
+.up .row .rd{font-size:15px;font-weight:650}
+.up .row .ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center}
+.up .row .ck.on{background:var(--green);border-color:var(--green);color:#052E1F}
+.behind{margin:16px 16px 0;padding:12px 16px;border-radius:16px;background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.4);font-size:14px;display:flex;align-items:center;gap:10px}
+.behind button{margin-left:auto;font-weight:800;color:var(--gold)}
+.small{font-size:13px;color:var(--mute);margin:14px 18px 0;text-align:center}
+.small button{color:var(--mute);text-decoration:underline}
+.reader{position:fixed;inset:0;z-index:50;background:#070B18;display:none;flex-direction:column}
+.reader.open{display:flex}
+.rbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(14,21,48,.95)}
+.rbar b{font-size:16px}.rbar span{font-size:12px;color:var(--mute);display:block}
+.rbar .x{margin-left:auto;width:38px;height:38px;border-radius:50%;background:var(--glass);display:flex;align-items:center;justify-content:center}
+.rbar .fs{width:38px;height:38px;border-radius:12px;background:var(--glass);font-weight:800}
+.rtext{flex:1;overflow-y:auto;padding:8px 20px 40px;max-width:680px;margin:0 auto;width:100%}
+.rtext h2{font-size:22px;margin:26px 0 10px;color:var(--gold)}
+.rtext p{font-family:Georgia,"Times New Roman",serif;line-height:1.75;margin:0 0 6px;color:#E8ECF8}
+.rtext sup{font-family:-apple-system,Arial,sans-serif;font-size:10px;font-weight:800;color:var(--mute);margin-right:4px}
+.rtext .end{margin:26px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:70}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="glow"></div><div class="glow b"></div>
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Bible plan</b></div></div>
+  <div id="app"></div>
+  <div class="foot">Your progress is saved on this phone · King James Version text from bible-api.com · Twi on bible.com</div>
+</div>
+<div class="reader" id="reader"><div class="rbar"><div><b id="rt"></b><span>King James Version</span></div><button class="fs" id="fs" aria-label="Text size">Aa</button><button class="x" id="rx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rtext" id="rtext"></div></div>
+<canvas class="burst" id="burst"></canvas>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const P = /*__PLAN__*/null;
+const KEY = "plan.v1";
+let st = JSON.parse(localStorage.getItem(KEY) || "null");
+const save = () => { st.streak = streak(); localStorage.setItem(KEY, JSON.stringify(st)); };
+const day0 = s => Math.floor(W(s)/864e5);
+const todayN = () => Math.floor(wallNow()/864e5);
+const idx = () => todayN() - day0(st.start);          // 0 = first day of the plan
+const list = () => P.plans[st.plan];
+const dateOf = i => new Date((day0(st.start)+i)*864e5);
+const fmt = (d, o) => d.toLocaleDateString("en-US", {timeZone:"UTC", ...o});
+const isDone = i => st.done.includes(i);
+const reading = i => list()[Math.max(0, Math.min(list().length-1, i))];
+function streak(){ let n = 0, i = Math.min(idx(), list().length-1); if (!isDone(i)) i--; while (i >= 0 && (isDone(i) || !reading(i).c.length)) { if (reading(i).c.length) n++; i--; } return n; }
+
+function join(plan, start){ st = {plan, start, done:[]}; save(); render(); toast("You're in! God bless your reading."); }
+
+function render(){
+  if (!st) return pickView();
+  const i = idx(), L = list(), total = L.length, done = st.done.length;
+  const notYet = i < 0;
+  const cur = notYet ? 0 : Math.min(i, total-1);
+  const R = reading(cur);
+  const missed = notYet ? [] : [...Array(Math.min(i, total)).keys()].filter(k => !isDone(k) && reading(k).c.length);
+  const pct = Math.round(done / L.filter(x=>x.c.length).length * 100);
+  const Rr = 34, C = 2*Math.PI*Rr;
+  $("app").innerHTML = `
+  <div class="head"><div class="kicker">${esc(P.names[st.plan].toUpperCase())}</div>
+    <h1>${notYet ? `Starts in ${-i} day${i===-1?"":"s"}` : i >= total ? "You finished the plan!" : `Day ${i+1}`}</h1>
+    <p>${notYet ? `The church starts together on ${fmt(dateOf(0),{weekday:"long",month:"long",day:"numeric"})}. Here's day 1:` : `${fmt(dateOf(cur),{weekday:"long",month:"long",day:"numeric"})} · ${total - Math.min(i+1,total)} days to go`}</p></div>
+  ${missed.length ? `<div class="behind">📖 <span>${missed.length} reading${missed.length>1?"s":""} to catch up on</span><button id="catch">Catch up ›</button></div>` : ""}
+  <div class="card today">
+    <div class="kicker" style="color:var(--green)">${notYet ? "DAY 1 PREVIEW" : "TODAY'S READING"}</div>
+    <div class="r">${esc(R.r)}</div>
+    <div class="m">${R.c.length ? `${R.c.length} chapter${R.c.length>1?"s":""} · about ${R.c.length*4} minutes` : "No new chapters today: catch up, or re-read a favourite."}</div>
+    <div class="acts">
+      ${R.c.length ? `<button class="btn primary" id="read">Read now</button><a class="btn" target="_blank" rel="noopener" href="${link("bible_twi").replace("{ref}", R.c[0][1]+"."+R.c[0][2])}">Twi</a>` : ""}
+      ${R.c.length ? `<button class="btn ${isDone(cur)?"done":""}" id="mark">${isDone(cur)?"✓ Done":"Mark as read"}</button>` : ""}
+      ${notYet ? `<button class="btn" id="early">Start today instead</button>` : ""}
+    </div>
+  </div>
+  <div class="card"><div class="stats">
+    <svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${Rr}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9"/><circle cx="42" cy="42" r="${Rr}" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .8s"/><text x="42" y="48" text-anchor="middle" font-size="18" font-weight="850" fill="#fff">${pct}%</text></svg>
+    <div class="s"><b>${streak()} 🔥</b><span>DAY STREAK</span></div>
+    <div class="s"><b>${done}</b><span>DAYS READ</span></div></div></div>
+  <div class="card"><h3>Your year</h3><div class="map" id="map"></div>
+    <div class="legend"><span><i style="background:var(--green)"></i>Read</span><span><i style="background:rgba(255,45,85,.45)"></i>Missed</span><span><i style="background:rgba(255,255,255,.07)"></i>Coming</span></div></div>
+  <div class="card up"><h3>Next 7 days</h3><div id="up"></div></div>
+  <div class="btns"><button class="btn" id="share">Invite someone to read with you</button></div>
+  <p class="small">${esc(P.names[st.plan])} · started ${fmt(dateOf(0),{month:"short",day:"numeric",year:"numeric"})} · <button id="switch">Change plan</button></p>`;
+  if (R.c.length){ $("read").onclick = () => openReader(cur); $("mark").onclick = () => toggle(cur); }
+  if ($("early")) $("early").onclick = () => join(st.plan, todayISO());
+  if ($("catch")) $("catch").onclick = () => openReader(missed[0]);
+  $("map").innerHTML = L.map((x,k) => `<i data-k="${k}" class="${isDone(k)?"d":!x.c.length?"c":k<i?"m":""} ${k===i?"t":""}" title="${esc(fmt(dateOf(k),{month:"short",day:"numeric"})+": "+x.r)}"></i>`).join("");
+  $("map").querySelectorAll("i").forEach(el => el.onclick = () => { const k = +el.dataset.k; toast(fmt(dateOf(k),{month:"short",day:"numeric"}) + " · " + list()[k].r); });
+  const from = Math.max(0, notYet ? 0 : cur+1);
+  $("up").innerHTML = L.slice(from, from+7).map((x,j) => { const k = from+j, d = dateOf(k);
+    return `<div class="row" data-k="${k}"><div class="dt">${fmt(d,{weekday:"short"}).toUpperCase()}<b>${d.getUTCDate()}</b></div><div class="rd">${esc(x.r)}</div><div class="ck ${isDone(k)?"on":""}">${isDone(k)?"✓":""}</div></div>`; }).join("");
+  $("up").querySelectorAll(".row").forEach(r => r.onclick = () => list()[+r.dataset.k].c.length && openReader(+r.dataset.k));
+  $("share").onclick = () => shareIt({title:"Read the Bible with me in 2027", text:`I'm reading "${P.names[st.plan]}" with VA Central Assembly${done?` (${done} days so far 🔥)`:""}. Join me:`, url:CFG.site_url + "/plan/"});
+  $("switch").onclick = () => { if (confirmSwitch()) { st = null; localStorage.removeItem(KEY); render(); } };
+}
+function confirmSwitch(){ return !st.done.length || window.confirm("Change plan? Your progress on this plan will be cleared."); }
+
+function pickView(){
+  const days = Math.ceil((W(P.start) - wallNow())/864e5);
+  $("app").innerHTML = `<div class="head"><div class="kicker">READ THE BIBLE TOGETHER</div><h1>One church.<br>One Book.<br>One year.</h1>
+    <p>${days > 0 ? `We start together on January 1 (${days} day${days>1?"s":""} to go).` : "The church is reading together this year."} Pick a plan; the app keeps your place, your streak and a reminder of what's next.</p></div>
+    <div class="pick">
+      <button class="opt" data-p="nt"><em>BEGINNER</em><b>New Testament in 2027</b><span>One chapter each weekday, about 5 minutes. Weekends are for catching up.</span></button>
+      <button class="opt" data-p="bible"><em>CHALLENGE</em><b>Whole Bible in 2027</b><span>Genesis to Revelation in 365 days, 3–4 chapters a day, about 15 minutes.</span></button>
+    </div>`;
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => join(b.dataset.p, days > 0 ? P.start : todayISO()));
+}
+
+function toggle(i){
+  st.done = isDone(i) ? st.done.filter(x=>x!==i) : [...st.done, i].sort((a,b)=>a-b);
+  save(); render();
+  if (isDone(i)) { confetti(); toast(streak() > 1 ? `🔥 ${streak()}-day streak!` : "Well done! See you tomorrow."); }
+}
+
+/* ---- in-app reader (KJV) ---- */
+let fsz = +(localStorage.getItem("plan.fs") || 18);
+async function openReader(i){
+  const R = reading(i); $("rt").textContent = R.r; $("reader").classList.add("open"); document.body.style.overflow = "hidden";
+  $("rtext").style.fontSize = fsz + "px"; $("rtext").innerHTML = `<p style="color:var(--mute);margin-top:20px">Loading…</p>`;
+  const parts = [];
+  for (const [name, code, ch] of R.c){
+    try {
+      const k = `kjv:${code}.${ch}`; let d = JSON.parse(sessionStorage.getItem(k) || "null");
+      if (!d){ d = await (await fetch(`https://bible-api.com/${encodeURIComponent(name + " " + ch)}?translation=kjv`)).json(); sessionStorage.setItem(k, JSON.stringify({verses:d.verses})); }
+      parts.push(`<h2>${esc(name)} ${ch}</h2>` + d.verses.map(v => `<p><sup>${v.verse}</sup>${esc(v.text.trim())}</p>`).join(""));
+    } catch(e){ parts.push(`<h2>${esc(name)} ${ch}</h2><p><a style="color:var(--gold)" target="_blank" rel="noopener" href="${link("bible_kjv").replace("{ref}", code+"."+ch)}">Open on bible.com ›</a></p>`); }
+  }
+  $("rtext").innerHTML = parts.join("") + `<div class="end"><button class="btn ${isDone(i)?"done":"primary"}" id="rdone">${isDone(i)?"✓ Read":"I've read this ✓"}</button>
+    <a class="btn" target="_blank" rel="noopener" href="${link("bible_twi").replace("{ref}", R.c[0][1]+"."+R.c[0][2])}">Read in Twi</a></div>`;
+  $("rtext").scrollTop = 0;
+  $("rdone").onclick = () => { if (!isDone(i)) toggle(i); closeReader(); };
+}
+function closeReader(){ $("reader").classList.remove("open"); document.body.style.overflow = ""; }
+$("rx").onclick = closeReader;
+$("fs").onclick = () => { fsz = fsz >= 24 ? 15 : fsz + 3; localStorage.setItem("plan.fs", fsz); $("rtext").style.fontSize = fsz + "px"; };
+
+function confetti(){
+  const c = $("burst"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#34D399","#F5C542","#4F7CFF","#FF2D55","#fff"];
+  const ps = [...Array(120)].map(() => ({x:innerWidth/2, y:innerHeight*.45, vx:(Math.random()-.5)*14, vy:-Math.random()*14-4, r:Math.random()*6+3, c:cols[Math.random()*5|0], a:Math.random()*6}));
+  let t = 0; (function f(){ x.clearRect(0,0,c.width,c.height); ps.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.45; p.a+=.2; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6); x.restore(); });
+    if (++t < 90) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height); })();
+}
+render();
+</script>
+</body>
+</html>

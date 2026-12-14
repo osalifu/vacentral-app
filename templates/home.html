@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Today · VA Central Assembly</title>
+<style>
+:root{--navy:#0B1F4D;--navy2:#16337F;--blue:#2F5BEA;--gold:#F5C542;--gold2:#FF9F1C;--red:#FF2D55;--txt:#F5F7FF;--mute:#A9B6D8;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;font-family:-apple-system,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--txt);background:#EEF1F7}
+body.embed{background:transparent}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.hub{max-width:1040px;margin:0 auto;padding:14px 12px 28px}
+body.embed .hub{padding:0}
+.panel{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(120% 80% at 0% 0%,#2147B8 0%,rgba(33,71,184,0) 55%),radial-gradient(90% 70% at 100% 10%,rgba(245,197,66,.20),rgba(245,197,66,0) 60%),linear-gradient(160deg,#122C6E,#0B1F4D 55%,#081633);padding:18px 16px 18px;box-shadow:0 18px 40px rgba(11,31,77,.25)}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.35;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(30px,20px) scale(1.15)}}
+.row{position:relative;z-index:1}
+.greet{display:flex;align-items:center;gap:10px}
+.greet .logo{width:38px;height:38px;border-radius:12px;flex:none;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#1A1200;font-size:14px;box-shadow:0 6px 16px rgba(245,197,66,.35)}
+.greet h1{margin:0;font-size:19px;font-weight:850;letter-spacing:-.02em}
+.greet p{margin:2px 0 0;font-size:12.5px;color:var(--mute);font-weight:600}
+.chip{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:12px;font-weight:750;white-space:nowrap}
+.hero{margin-top:14px;border-radius:20px;padding:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);min-height:232px}
+.hero.live{background:linear-gradient(135deg,rgba(255,45,85,.9),rgba(200,20,60,.75));border-color:rgba(255,255,255,.25)}
+.k{font-size:11px;font-weight:850;letter-spacing:.16em;color:var(--gold)}
+.hero.live .k{color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.hero h2{margin:6px 0 2px;font-size:22px;font-weight:850;letter-spacing:-.02em;line-height:1.15}
+.hero .sub{font-size:13.5px;color:#DCE3F5}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.cd div{background:rgba(0,0,0,.22);border-radius:14px;padding:8px 0;text-align:center}
+.cd b{display:block;font-size:24px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd span{font-size:9.5px;letter-spacing:.14em;color:var(--mute);font-weight:800}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:13px;font-weight:750;font-size:13.5px;background:rgba(255,255,255,.12);border:1px solid var(--line);transition:transform .15s}
+.b:active{transform:scale(.95)}
+.b.w{background:#fff;color:#0B1F4D;border-color:#fff}
+.b svg{width:16px;height:16px}
+.now{margin-top:10px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);font-size:13px}
+.now b{font-weight:800}.now a{margin-left:auto;font-weight:800;color:#6EE7B7;white-space:nowrap}
+.sec{display:flex;align-items:baseline;margin:18px 2px 10px}
+.sec h3{margin:0;font-size:16px;font-weight:850;letter-spacing:-.01em}
+.sec a{margin-left:auto;font-size:12.5px;font-weight:750;color:var(--gold)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.ev{flex:none;width:168px;scroll-snap-align:start;border-radius:18px;padding:12px;background:var(--glass);border:1px solid var(--line);position:relative}
+.ev.today{background:linear-gradient(160deg,rgba(245,197,66,.25),rgba(255,255,255,.06));border-color:rgba(245,197,66,.5)}
+.ev .d{display:flex;align-items:center;gap:8px}
+.ev .d b{font-size:22px;font-weight:850;line-height:1}
+.ev .d span{font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--mute);line-height:1.25}
+.ev .t{margin-top:10px;font-size:12px;font-weight:800;color:var(--gold)}
+.ev .n{margin-top:3px;font-size:14px;font-weight:750;line-height:1.25;height:35px;overflow:hidden}
+.tag{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.1)}
+.tag.on{background:rgba(79,124,255,.3)}.tag.ip{background:rgba(16,185,129,.25)}.tag.sp{background:var(--gold);color:#1A1200}
+.grid2{display:grid;gap:12px}
+.ser{display:flex;gap:12px;align-items:center;border-radius:18px;padding:10px;background:var(--glass);border:1px solid var(--line)}
+.ser .th{position:relative;flex:none;width:132px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.ser .th img{width:100%;height:100%;object-fit:cover;display:block}
+.ser .th i{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.ser .k{font-size:10px}
+.ser h4{margin:4px 0 3px;font-size:14.5px;line-height:1.25;font-weight:780;max-height:37px;overflow:hidden}
+.ser p{margin:0;font-size:12px;color:var(--mute)}
+a.verse,a.news{display:block}
+.verse{border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,rgba(155,92,255,.28),rgba(79,124,255,.12));border:1px solid rgba(155,92,255,.4)}
+.verse q{display:block;font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.5;quotes:"\201C" "\201D";display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.verse small{display:block;margin-top:8px;font-size:11px;font-weight:850;letter-spacing:.12em;color:#D8C8FF}
+.news{position:relative;border-radius:18px;padding:14px 16px 26px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.35);min-height:104px}
+.news .it{display:none;animation:fade .5s both}.news .it.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateX(10px)}}
+.news h4{margin:4px 0 4px;font-size:15px;font-weight:800}
+.news p{margin:0;font-size:13px;line-height:1.45;color:#E5E9F5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dots{position:absolute;left:16px;bottom:10px;display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:all .3s}.dots i.on{width:16px;background:var(--gold)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.q{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;border-radius:18px;background:var(--glass);border:1px solid var(--line);font-size:11.5px;font-weight:750;text-align:center;transition:transform .15s}
+.q:active{transform:scale(.94)}
+.q i{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.q svg{width:21px;height:21px}
+.plan{display:flex;align-items:center;gap:14px;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(255,255,255,.05));border:1px solid rgba(16,185,129,.4)}
+.ring{flex:none;width:54px;height:54px}
+.plan h4{margin:0;font-size:15px;font-weight:800}.plan p{margin:3px 0 0;font-size:12.5px;color:#D1FAE5}
+.plan .go{margin-left:auto;flex:none}
+.foot{text-align:center;color:#6B7A99;font-size:11px;margin-top:12px}
+body.embed .foot{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;z-index:60;padding:11px 16px;border-radius:14px;background:rgba(11,31,77,.95);border:1px solid var(--line);font-size:13.5px;font-weight:650;transition:all .3s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fadein{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+body.embed .hub{max-width:560px}
+@media (min-width:760px){
+  body:not(.embed) .top2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+  body:not(.embed) .grid2{grid-template-columns:1fr 1fr}
+  body:not(.embed) .quick{grid-template-columns:repeat(8,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="hub">
+ <div class="panel">
+  <div class="orb" style="width:260px;height:260px;background:#4F7CFF;left:-90px;top:-110px"></div>
+  <div class="orb" style="width:200px;height:200px;background:#F5C542;right:-80px;top:120px;animation-delay:-6s"></div>
+  <div class="row greet"><div class="logo">VA</div><div><h1 id="hello">Welcome</h1><p id="today"></p></div><span class="chip" id="season" hidden></span></div>
+  <div class="row top2">
+    <div>
+      <div class="hero fadein" id="hero"></div>
+    </div>
+    <div>
+      <div class="sec"><h3>Coming up</h3><a href="__SITE__/events/" data-go>All events ›</a></div>
+      <div class="strip" id="strip"></div>
+    </div>
+  </div>
+  <div class="row grid2">
+    <div>
+      <div class="sec"><h3>Latest message</h3><a href="__SITE__/watch/?tab=archive" data-go>All sermons ›</a></div>
+      <a class="ser" id="ser" data-go></a>
+    </div>
+    <div>
+      <div class="sec"><h3>Verse of the day</h3><a href="__SITE__/verse/" data-go>Open ›</a></div>
+      <a class="verse" id="verse" href="__SITE__/verse/" data-go></a>
+    </div>
+  </div>
+  <div class="row grid2" id="more">
+    <div id="newsWrap">
+      <div class="sec"><h3>Announcements</h3><a href="__SITE__/news/" data-go>All news ›</a></div>
+      <a class="news" id="news" href="__SITE__/news/" data-go></a>
+    </div>
+    <div>
+      <div class="sec"><h3>Bible reading plan</h3><a href="__SITE__/plan/" data-go>Open ›</a></div>
+      <a class="plan" id="plan" href="__SITE__/plan/" data-go></a>
+    </div>
+  </div>
+  <div class="row">
+    <div class="sec"><h3>Quick actions</h3></div>
+    <div class="quick" id="quick"></div>
+  </div>
+ </div>
+ <div class="foot">Updates by itself · times from the church calendar</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const EVENTS = /*__EVENTS__*/null || [];
+const LATEST = /*__LATEST__*/null || [];
+const VERSES = /*__VERSES__*/null || [];
+const NEWS = /*__NEWS__*/null || [];
+const SEASON = /*__SEASON__*/null || {phases:[]};
+const PLANINFO = /*__PLANINFO__*/null || {};
+const EMBED = Q.has("embed");
+if (EMBED) document.body.classList.add("embed");
+// inside the app's frame, open pages in the app's browser instead of inside the small frame
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (EMBED && a && /^https?:/.test(a.href)) a.target = "_blank"; }, true);
+
+const ic = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/></svg>',
+  head:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>'
+};
+const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"}).replace(":00","");
+const dayLabel = (ms, now) => { const d = Math.floor(ms/864e5) - Math.floor(now/864e5);
+  return d===0 ? "Today" : d===1 ? "Tomorrow" : new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long"}); };
+
+/* ---- sessions: the calendar's dated events, plus specials from config ---- */
+const ALL = [...EVENTS, ...(CFG.special||[]).map(s => ({...s, kind:"special", special:true}))]
+  .map(e => ({...e, s:W(e.start), e:W(e.end)})).sort((a,b) => a.s-b.s);
+const EARLY = 10*60e3, LATE = 15*60e3;
+
+function greet(now){
+  const h = new Date(now).getUTCHours();
+  $("hello").textContent = h < 5 ? "Peace be with you" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  $("today").textContent = new Date(now).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"});
+  const ph = (SEASON.phases||[]).find(p => now >= W(p.from) && now < W(p.until));
+  const xmas = W(new Date(now).getUTCFullYear() + "-12-25T00:00"), days = Math.ceil((xmas - now)/864e5);
+  const chip = ph && ph.id === "christmas" && days > 0 ? `🎄 ${days} day${days>1?"s":""} to Christmas`
+    : ph && ph.id === "crossover" ? "✨ 31st Night" : ph && ph.id === "newyear" ? "🎉 Happy New Year" : "";
+  if (chip){ $("season").hidden = false; $("season").textContent = chip; $("season").onclick = () => open(CFG.site_url + "/season/"); }
+}
+
+let heroKey = "";
+function hero(now){
+  const live = ALL.find(x => x.stream && now >= x.s-EARLY && now < x.e+LATE);
+  const next = ALL.find(x => x.stream && x.s > now && x !== live);
+  const call = ALL.find(x => !x.stream && x.online && now >= x.s-5*60e3 && now < x.e);
+  const key = (live ? "L"+live.s : "N"+(next&&next.s)) + (call ? "C"+call.s : "");
+  if (key !== heroKey){
+    heroKey = key;
+    const tel = (CFG.teleconference||"").replace(/\D/g,"");
+    const callRow = call ? `<div class="now">${ic.phone.replace("<svg","<svg width=18 height=18")}<span><b>${esc(call.name)}</b> is on now</span><a href="tel:${tel}">Call in ›</a></div>` : "";
+    if (live){
+      $("hero").className = "hero live fadein";
+      $("hero").innerHTML = `<div class="k"><span class="dot"></span>LIVE NOW</div><h2>${esc(live.label||live.name)}</h2>
+        <div class="sub">${esc(live.sub||"")}${live.sub?" · ":""}started ${fmtT(live.s)}</div>
+        <div class="acts" style="margin-top:16px"><a class="b w" href="${CFG.site_url}/watch/" data-go>${ic.play}Watch live</a>
+        <a class="b" href="${link("checkin")}" data-go>${ic.check}Check in</a><a class="b" href="${link("give")}" data-go>${ic.gift}Give</a></div>${callRow}`;
+    } else if (next){
+      $("hero").className = "hero fadein";
+      $("hero").innerHTML = `<div class="k">NEXT LIVE SERVICE</div><h2>${esc(next.label||next.name)}</h2>
+        <div class="sub">${dayLabel(next.s, now)} · ${fmtT(next.s)} ET${next.sub?" · "+esc(next.sub):""}</div>
+        <div class="cd" id="cd"></div>
+        <div class="acts"><button class="b w" id="rem">${ic.bell}Remind me</button><button class="b" id="inv">${ic.share}Invite a friend</button></div>${callRow}`;
+      $("rem").onclick = () => ics(next.start, next.end, next.name + " · VA Central Assembly", next.where, CFG.site_url + "/watch/");
+      $("inv").onclick = () => shareIt({title:"Join me at VA Central Assembly", text:`Join me for ${next.name} — ${dayLabel(next.s, now)} at ${fmtT(next.s)} ET, in person at ${CFG.address} or live online:`, url:CFG.site_url + "/watch/"});
+    }
+    if (EMBED) $("hero").querySelectorAll("a[data-go]").forEach(a => a.target = "_blank");
+  }
+  if (!live && next && $("cd")){
+    let s = Math.max(0, Math.floor((next.s - now)/1000));
+    const parts = [[Math.floor(s/86400),"DAYS"],[Math.floor(s%86400/3600),"HRS"],[Math.floor(s%3600/60),"MIN"],[s%60,"SEC"]];
+    $("cd").innerHTML = parts.map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+  }
+}
+
+function strip(now){
+  const up = ALL.filter(x => x.e > now).slice(0, 10);
+  $("strip").innerHTML = up.map(x => {
+    const d = new Date(x.s), td = Math.floor(x.s/864e5) === Math.floor(now/864e5);
+    const tag = x.special ? `<span class="tag sp">Special</span>` : x.stream ? `<span class="tag ip">In person · Live</span>` : x.online ? `<span class="tag on">Teleconference</span>` : `<span class="tag ip">In person</span>`;
+    return `<a class="ev ${td?"today":""}" href="${esc(x.url || CFG.site_url + "/events/")}" data-go>
+      <div class="d"><b>${d.getUTCDate()}</b><span>${d.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short"}).toUpperCase()}<br>${d.toLocaleDateString("en-US",{timeZone:"UTC",month:"short"}).toUpperCase()}</span></div>
+      <div class="t">${td ? "TODAY · " : ""}${fmtT(x.s)}</div><div class="n">${esc(x.label||x.name)}</div>${tag}</a>`;
+  }).join("") || `<p style="color:var(--mute)">No upcoming events.</p>`;
+}
+
+function sermon(){
+  const v = LATEST[0]; if (!v) return $("ser").remove();
+  $("ser").href = `${CFG.site_url}/watch/?v=${v.id}`;
+  $("ser").innerHTML = `<div class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><i>${ic.play.replace("<svg","<svg width=16 height=16")}</i></div>
+    <div><div class="k">${v.recap ? "NEW · WITH NOTES" : "NEW MESSAGE"}</div><h4>${esc(v.title)}</h4><p>${esc([v.speaker, v.date].filter(Boolean).join(" · "))}</p></div>`;
+}
+
+function verse(now){
+  if (!VERSES.length) return;
+  const n = Math.floor(now/864e5), v = VERSES[((n % VERSES.length) + VERSES.length) % VERSES.length];
+  $("verse").innerHTML = `<q>${esc(v.text)}</q><small>${esc(v.ref.toUpperCase())} · KJV</small>`;
+}
+
+let ni = 0, nt;
+function news(now){
+  const d = new Date(now).toISOString().slice(0,10);
+  const live = NEWS.filter(n => (!n.from || n.from <= d) && (!n.until || d <= n.until)).sort((a,b) => b.pinned - a.pinned);
+  if (!live.length) return $("newsWrap").remove();
+  $("news").innerHTML = live.map((n,i) => `<div class="it ${i===0?"on":""}"><div class="k">${n.pinned?"★ IMPORTANT":"ANNOUNCEMENT"}</div><h4>${esc(n.title)}</h4><p>${esc(n.details)}</p></div>`).join("")
+    + (live.length > 1 ? `<div class="dots">${live.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>` : "");
+  if (live.length > 1){ clearInterval(nt); nt = setInterval(() => {
+    const its = $("news").querySelectorAll(".it"), ds = $("news").querySelectorAll(".dots i");
+    its[ni].classList.remove("on"); ds[ni].classList.remove("on"); ni = (ni+1) % its.length; its[ni].classList.add("on"); ds[ni].classList.add("on");
+  }, 5000); }
+}
+
+function plan(now){
+  const st = JSON.parse(localStorage.getItem("plan.v1") || "null");
+  const start = W(PLANINFO.start || "2027-01-01");
+  const R = 23, C = 2*Math.PI*R;
+  const ring = p => `<svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="${R}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="27" cy="27" r="${R}" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 27 27)"/><text x="27" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${Math.round(p*100)}%</text></svg>`;
+  if (st && st.plan){
+    const total = (PLANINFO.days||{})[st.plan] || 365, done = (st.done||[]).length;
+    $("plan").innerHTML = `${ring(done/total)}<div><h4>${esc((PLANINFO.names||{})[st.plan]||"Reading plan")}</h4><p>${done} of ${total} days read${st.streak?` · 🔥 ${st.streak}-day streak`:""}</p></div><span class="b w go">Continue</span>`;
+  } else {
+    const days = Math.ceil((start - now)/864e5);
+    $("plan").innerHTML = `${ring(0)}<div><h4>Read the Bible together in 2027</h4><p>${days > 0 ? `Starts January 1 · ${days} day${days>1?"s":""} to go` : "Join the church plan today"}</p></div><span class="b w go">Join</span>`;
+  }
+}
+
+function quick(){
+  const Qk = [["Watch", ic.tv, "#FF2D55", CFG.site_url + "/watch/"], ["Sermons", ic.head, "#9B5CFF", CFG.site_url + "/watch/?tab=archive"],
+    ["Events", ic.cal, "#2F80ED", CFG.site_url + "/events/"], ["Give", ic.gift, "#F59E0B", link("give")],
+    ["Prayer", ic.heart, "#EC4899", link("prayer")], ["Check in", ic.check, "#10B981", link("checkin")],
+    ["Bible plan", ic.book, "#14B8A6", CFG.site_url + "/plan/"], ["News", ic.news, "#F97316", CFG.site_url + "/news/"]];
+  $("quick").innerHTML = Qk.map(([t, svg, c, u]) => `<a class="q" href="${esc(u)}" ${EMBED?'target="_blank"':""}><i style="background:${c}33;color:${c}">${svg}</i>${t}</a>`).join("");
+}
+
+function tick(){ const now = wallNow(); hero(now); }
+const now0 = wallNow();
+greet(now0); hero(now0); strip(now0); sermon(); verse(now0); news(now0); plan(now0); quick();
+setInterval(tick, 1000);
+setInterval(() => { const n = wallNow(); greet(n); strip(n); }, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Events · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);left:-150px;top:-170px;background:#2F80ED;opacity:.45;pointer-events:none}
+.head{padding:6px 18px 0;position:relative;z-index:1}
+.head h1{margin:6px 0 0;font-size:34px;font-weight:900;letter-spacing:-.03em}
+.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 4px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chip.on{background:#fff;color:#0A0F22;border-color:#fff}
+.nowc{margin:14px 16px 0;padding:16px;border-radius:22px;background:linear-gradient(135deg,rgba(16,185,129,.35),rgba(16,185,129,.1));border:1px solid rgba(52,211,153,.5)}
+.nowc .k{font-size:11px;font-weight:850;letter-spacing:.16em;color:#6EE7B7}
+.nowc h2{margin:6px 0 4px;font-size:22px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34D399;margin-right:7px;animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.8)}100%{box-shadow:0 0 0 12px rgba(52,211,153,0)}}
+.dayh{display:flex;align-items:baseline;gap:10px;margin:24px 18px 4px}
+.dayh b{font-size:19px;font-weight:850}.dayh span{color:var(--mute);font-size:13px;font-weight:600}
+.dayh.today b{color:var(--gold)}
+.e{display:flex;gap:14px;margin:10px 16px 0;padding:14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);animation:up .45s both}
+.e .tm{flex:none;width:62px;text-align:center;padding-top:2px}
+.e .tm b{display:block;font-size:17px;font-weight:850}.e .tm span{font-size:11px;color:var(--mute);font-weight:700}
+.e .bar{width:3px;border-radius:2px;flex:none}
+.e .bd{flex:1;min-width:0}
+.e h3{margin:0;font-size:16.5px;line-height:1.25;font-weight:780}
+.e .w{margin-top:4px;font-size:13px;color:var(--mute)}
+.e .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.e .acts a,.e .acts button{font-size:12.5px;font-weight:750;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.e.live{border-color:rgba(52,211,153,.6);background:rgba(16,185,129,.12)}
+.e.past{opacity:.45}
+.e img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none}
+.sub{margin:18px 16px 0;display:flex;gap:10px}
+.sub .btn{flex:1;padding:12px;font-size:14px}
+.empty{color:var(--mute);margin:24px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Events</b></div></div>
+  <div class="head"><div class="kicker">WHAT'S ON</div><h1>Events &amp; meetings</h1><p id="sub"></p></div>
+  <div id="now"></div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="sub"><button class="btn" id="all">Add this week to my calendar</button><a class="btn" href="tel:__TEL__">Teleconference line</a></div>
+  <div class="foot">Straight from the church calendar · updates every 30 minutes · teleconference: __TELF__</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const EVENTS = /*__EVENTS__*/null || [];
+const ALL = [...EVENTS, ...(CFG.special||[]).map(s => ({...s, kind:"special", special:true}))].map(e => ({...e, s:W(e.start), e:W(e.end)})).sort((a,b)=>a.s-b.s);
+const COL = {service:"#FF2D55", prayer:"#EC4899", bible:"#14B8A6", fellowship:"#F59E0B", special:"#F5C542", event:"#4F7CFF"};
+const CH = [["all","All"],["service","Services"],["prayer","Prayer"],["bible","Bible study"],["fellowship","Fellowship"],["online","By phone"],["special","Special"]];
+let f = Q.get("f") || "all";
+const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"});
+const tel = (CFG.teleconference||"").replace(/\D/g,"");
+const maps = "https://maps.google.com/?q=" + encodeURIComponent(CFG.address);
+function card(x, now){
+  const live = now >= x.s && now < x.e, past = now >= x.e;
+  return `<div class="e ${live?"live":""} ${past?"past":""}"><div class="tm"><b>${fmtT(x.s).replace(":00","").replace(/ (AM|PM)/,"")}</b><span>${fmtT(x.s).slice(-2)}${x.e>x.s?" – "+fmtT(x.e).replace(":00",""):""}</span></div>
+    <div class="bar" style="background:${COL[x.kind]||COL.event}"></div><div class="bd"><h3>${live?'<span class="dot"></span>':""}${esc(x.name)}</h3>
+    <div class="w">${x.online ? "📞 Teleconference · " + esc(CFG.teleconference) : x.stream ? "📍 In person · ▶ live in the app" : "📍 " + esc(x.where && x.where!=="In person" ? x.where : "In person")}</div>
+    <div class="acts">${x.online ? `<a href="tel:${tel}">Call in</a>` : `<a href="${maps}" target="_blank" rel="noopener">Directions</a>`}
+      ${x.stream ? `<a href="${CFG.site_url}/watch/">Watch</a>` : ""}
+      <button data-ics="${x.s}">Add to calendar</button>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div></div></div>`;
+}
+function render(){
+  const now = wallNow();
+  $("chips").innerHTML = CH.map(([k,t]) => `<button class="chip ${f===k?"on":""}" data-k="${k}">${t}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { f = b.dataset.k; render(); });
+  const show = ALL.filter(x => x.e > now - 6*3600e3 && x.s < now + 35*864e5)
+    .filter(x => f==="all" || (f==="online" ? x.online : x.kind===f));
+  const live = ALL.filter(x => now >= x.s && now < x.e);
+  $("now").innerHTML = live.map(x => `<div class="nowc"><div class="k"><span class="dot"></span>HAPPENING NOW</div><h2>${esc(x.name)}</h2>
+    <div class="btns" style="margin:12px 0 0;grid-template-columns:1fr 1fr">${x.online ? `<a class="btn primary" href="tel:${tel}">Call in now</a>` : x.stream ? `<a class="btn primary" href="${CFG.site_url}/watch/">Watch live</a>` : `<a class="btn primary" href="${maps}" target="_blank" rel="noopener">Directions</a>`}
+    <a class="btn" href="${link("checkin")}" target="_blank" rel="noopener">Check in</a></div></div>`).join("");
+  $("sub").textContent = `${ALL.filter(x=>x.s>now && x.s<now+7*864e5).length} meetings in the next 7 days`;
+  const days = new Map();
+  for (const x of show){ const k = new Date(x.s).toISOString().slice(0,10); (days.get(k) || days.set(k, []).get(k)).push(x); }
+  const td = new Date(now).toISOString().slice(0,10), tm = new Date(now+864e5).toISOString().slice(0,10);
+  $("list").innerHTML = [...days].map(([k, xs]) => `<div class="dayh ${k===td?"today":""}"><b>${k===td?"Today":k===tm?"Tomorrow":new Date(W(k)).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long"})}</b><span>${new Date(W(k)).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric"})}</span></div>` + xs.map(x=>card(x, now)).join("")).join("")
+    || `<p class="empty">Nothing in this list for the next few weeks.</p>`;
+  document.querySelectorAll("[data-ics]").forEach(b => b.onclick = () => { const x = ALL.find(y => y.s === +b.dataset.ics); ics(x.start, x.end, x.name + " · VA Central Assembly", x.online ? "Teleconference " + CFG.teleconference : CFG.address, x.url); });
+}
+$("all").onclick = () => {
+  const now = wallNow(), xs = ALL.filter(x => x.s > now && x.s < now + 7*864e5);
+  const f = s => new Date(W(s)).toISOString().replace(/[-:]/g,"").slice(0,15);
+  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VA Central Assembly//Events//EN", ...xs.flatMap(x => ["BEGIN:VEVENT",`UID:${f(x.start)}-${x.name.replace(/\W/g,"")}@vacentral`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART;TZID=${TZ}:${f(x.start)}`,`DTEND;TZID=${TZ}:${f(x.end)}`,`SUMMARY:${x.name}`,`LOCATION:${(x.online?"Teleconference "+CFG.teleconference:CFG.address).replace(/,/g,"\\,")}`,"END:VEVENT"]), "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body],{type:"text/calendar"})); a.download = "va-central-this-week.ics"; a.click(); toast(`${xs.length} meetings ready for your calendar`);
+};
+render(); setInterval(render, 60000);
+</script>
+</body>
+</html>
