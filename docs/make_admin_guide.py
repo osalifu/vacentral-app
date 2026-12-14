@@ -131,9 +131,12 @@ edit, the old site stays up; see section 11.</div>
 <b>Give</b> still points to the app's main page until the correct online-giving page is chosen.</p>
 
 <h3>New member features (December 14, 2026)</h3>
-<ul><li><b>Today hub</b> can sit on the app's Home page in a <b>Text/HTML</b> card containing
-<code>&lt;iframe src="{SITE}/home/?embed=1" style="width:100%;height:1480px;border:0;display:block"&gt;&lt;/iframe&gt;</code>
-(type it in the card's code view, the &lt;&gt; button). Tested on the web app; check the phone app after placing it.</li>
+<ul><li><b>Today hub</b> is on the app's Home page, right under the Welcome Home banner, in a <b>Text/HTML</b> card containing
+<code>&lt;iframe src="{SITE}/home/?embed=1" style="width:100%;height:1460px;border:0;display:block"&gt;&lt;/iframe&gt;</code>
+(edit it in the card's code view, the &lt;&gt; button). If the bottom is cut off, raise the height.</li>
+<li><b>Home page order now:</b> Welcome Home, Today hub, the tiles, Christmas card, pastor card, Weekly activities. These old cards
+are <b>hidden, not deleted</b> (turn "Visible" back on to restore): the Watch Live banner, "This Week at VA Central", Verse of the Day,
+the YouTube "Uploads" playlist (on the web it opened a ChMeetings login box) and the old Weekly Activities form card.</li>
 <li><b>Sermon journal:</b> on the Watch page, "Take notes" opens a notebook for that sermon with reflection questions. Notes stay on the
 member's phone, can be shared, and are listed under "&#9825; Saved".</li>
 <li><b>Install on phone:</b> the site can be added to a phone's home screen (Share &rarr; Add to Home Screen); it opens on Today and works offline
