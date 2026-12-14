@@ -137,6 +137,11 @@ edit, the old site stays up; see section 11.</div>
 <li><b>Home page order now:</b> Welcome Home, Today hub, the tiles, Christmas card, pastor card, Weekly activities. These old cards
 are <b>hidden, not deleted</b> (turn "Visible" back on to restore): the Watch Live banner, "This Week at VA Central", Verse of the Day,
 the YouTube "Uploads" playlist (on the web it opened a ChMeetings login box) and the old Weekly Activities form card.</li>
+<li><b>Staying inside the app:</b> our pages are also shown as ChMeetings app pages, each holding one Text/HTML card with a full-screen
+<code>&lt;iframe src="{SITE}/PAGE/?embed=1"&gt;</code>: Watch (page 258171, <code>/watch/</code>), Sermons (258178, <code>/watch/?tab=archive</code>),
+Bible &amp; Devotion (258163, <code>/verse/</code>), News (258357, <code>/news/</code>) and Bible plan (258359, <code>/plan/</code>). The Watch Live, Sermons and
+Bible tiles and the Weekly activities card open these pages. Their old cards are hidden, not deleted. The list of app pages is <code>app_pages</code>
+in <code>config.json</code>. In the <b>phone app</b> the Today hub has no buttons (the phone app would open them outside the app); the tiles do the navigating.</li>
 <li><b>Sermon journal:</b> on the Watch page, "Take notes" opens a notebook for that sermon with reflection questions. Notes stay on the
 member's phone, can be shared, and are listed under "&#9825; Saved".</li>
 <li><b>Install on phone:</b> the site can be added to a phone's home screen (Share &rarr; Add to Home Screen); it opens on Today and works offline
