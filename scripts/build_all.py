@@ -231,7 +231,8 @@ def main():
     render("news.html", "news/index.html", NEWS=news)
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
     render("verse.html", "verse/index.html", VERSES=verses)
-    render("bible.html", "bible/index.html", BOOKS=json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text()))
+    render("bible.html", "bible/index.html", BOOKS=json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text()),
+       TWI_BOOKS=json.loads((ROOT / "static" / "bible" / "twi" / "books.json").read_text(encoding="utf-8")))
     weekly(news, vids)
     render("index.html", "index.html", STATS={"videos": len(vids), "built": NOW.strftime("%b %-d, %Y %-I:%M %p ET")})
     feeds(vids, news, evs, recaps)

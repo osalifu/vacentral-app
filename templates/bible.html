@@ -25,19 +25,7 @@
 .text p.hl{background:rgba(212,180,106,.13);border-radius:8px;box-shadow:-8px 0 0 rgba(212,180,106,.13),8px 0 0 rgba(212,180,106,.13)}
 .nextch{display:flex;gap:10px;margin:26px 16px 0}
 .nextch .btn{flex:1}
-.twi{display:none}
-.twi iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:0;background:#fff}
-.twicard{margin:18px 16px 0;padding:22px 18px;border-radius:18px;background:linear-gradient(160deg,rgba(212,180,106,.16),rgba(255,255,255,.03));border:1px solid rgba(212,180,106,.3);text-align:center}
-.twicard small{font-size:11px;letter-spacing:.22em;font-weight:600;color:#D4B46A;text-transform:uppercase}
-.twicard h2{margin:8px 0 6px;font:600 30px/1.15 "Playfair Display",Georgia,serif}
-.twicard p{color:var(--mute);font-size:14px;line-height:1.5;margin:0 0 16px}
-.twicard .btn{display:block;text-align:center;text-decoration:none;background:#D4B46A!important;color:#14100A!important;font-weight:800!important;border:0!important}
-.twi .twicard{display:none}
-html.phone .twi .twicard{display:block}
-html.phone .twi iframe,html.phone #twilink2{display:none}
-.note a{color:#D4B46A}
 .note{font-size:11.5px;color:var(--mute);text-align:center;margin:10px 16px 0;line-height:1.5}
-body.asw .twi{display:block}body.asw .kjv{display:none}
 .loading{color:var(--mute);font-size:14px;margin:30px 16px}
 .vod{margin-left:auto;align-self:flex-end;padding:8px 12px;border-radius:999px;border:1px solid rgba(212,180,106,.45);color:#D4B46A;font:600 12px Inter,-apple-system,Arial,sans-serif;white-space:nowrap}
 .wrap{overflow:visible!important;overflow-x:clip!important}
@@ -56,26 +44,21 @@ html.embed body{padding:0!important}
     <button class="arw" id="next" aria-label="Next chapter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="kjv">
-    <div class="head2"><small>King James Version</small><h2 id="title"></h2></div>
+    <div class="head2"><small id="vname">King James Version</small><h2 id="title"></h2></div>
     <div class="text" id="text"><div class="loading">Loading…</div></div>
     <div class="nextch"><button class="btn" id="prev2">‹ Previous</button><button class="btn" id="next2">Next chapter ›</button></div>
-  </div>
-  <div class="twi">
-    <div class="twicard">
-      <small>Asante Twi Bible · ASW</small>
-      <h2 id="twititle"></h2>
-      <p>The Asante Twi Bible opens in the Bible App (YouVersion) or on Bible.com, right at this chapter.</p>
-      <a class="btn gold" id="twilink" target="_blank" rel="noopener">Read in Asante Twi ›</a>
-    </div>
-    <iframe id="twiframe" title="Asante Twi Bible"></iframe>
-    <div class="note">Asante Twi Bible (ASW) © Bible Society of Ghana, from Bible.com. <a id="twilink2" target="_blank" rel="noopener">Not showing? Open it ›</a></div>
+    <div class="note" id="vnote"></div>
   </div>
   <div class="foot">Read a chapter a day with the church reading plan.</div>
 </div>
 <script>
 /*__BASE_JS__*/
 const BOOKS = /*__BOOKS__*/null || [];
-const KJV = new URL("kjv/", location.href.split(/[?#]/)[0].replace(/\/?$/, "/")).href;
+const TWI_BOOKS = /*__TWI_BOOKS__*/null || [];
+const HERE = location.href.split(/[?#]/)[0].replace(/\/?$/, "/");
+const SRC = {kjv:{dir:new URL("kjv/", HERE).href, name:"King James Version", note:""},
+  asw:{dir:new URL("twi/", HERE).href, name:"Asante Twi · Nkwa Asɛm", note:"Biblica® Open Asante Twi Contemporary Bible™ (Wɔnhia ɛho kwamma nwoma Asante Twi Nkwa Asɛm™) © 1996, 2020 Biblica, Inc. Used under CC BY-SA 4.0. Free at biblica.com and open.bible."}};
+const bname = i => (st.v === "asw" && TWI_BOOKS[i] ? TWI_BOOKS[i][1] : BOOKS[i][1]);
 const idx = code => Math.max(0, BOOKS.findIndex(b => b[0] === code));
 let st = {v:"kjv", b:"JHN", c:1, hl:0};
 try { Object.assign(st, JSON.parse(localStorage.getItem("bible.pos")) || {}); } catch(e){}
@@ -83,9 +66,10 @@ if (Q.get("v")) st.v = Q.get("v") === "asw" ? "asw" : "kjv";
 if (Q.get("ref")) { const [b, c, v] = Q.get("ref").toUpperCase().split("."); if (BOOKS.some(x => x[0] === b)) { st.b = b; st.c = +c || 1; st.hl = +v || 0; } }
 else st.hl = 0;
 
-$("book").innerHTML = BOOKS.map(b => `<option value="${b[0]}">${esc(b[1])}</option>`).join("");
 const cache = {};
-async function chapters(code){ if (!cache[code]) cache[code] = fetch(KJV + code + ".json").then(r => r.json()); return cache[code]; }
+async function chapters(code){ const k = st.v + code; if (!cache[k]) cache[k] = fetch(SRC[st.v].dir + code + ".json").then(r => { if (!r.ok) throw 0; return r.json(); }); return cache[k]; }
+let shownNames = "";
+function fillBooks(){ if (shownNames === st.v) return; shownNames = st.v; $("book").innerHTML = BOOKS.map((b, i) => `<option value="${b[0]}">${esc(bname(i))}</option>`).join(""); }
 
 function fillChap(){
   const n = BOOKS[idx(st.b)][2];
@@ -97,24 +81,18 @@ async function show(scroll){
   st.c = Math.min(Math.max(1, st.c), book[2]);
   document.body.classList.toggle("asw", st.v === "asw");
   $("t-kjv").classList.toggle("on", st.v === "kjv"); $("t-asw").classList.toggle("on", st.v === "asw");
-  $("book").value = st.b; fillChap();
+  fillBooks(); $("book").value = st.b; fillChap();
   const first = bi === 0 && st.c === 1, last = bi === BOOKS.length - 1 && st.c === book[2];
   $("prev").disabled = $("prev2").disabled = first; $("next").disabled = $("next2").disabled = last;
   try { localStorage.setItem("bible.pos", JSON.stringify({v:st.v, b:st.b, c:st.c})); } catch(e){}
-  if (st.v === "asw") {
-    const src = `https://www.bible.com/bible/1861/${st.b}.${st.c}.ASW`;
-    $("twititle").textContent = `${book[1]} ${st.c}`;
-    $("twilink").href = $("twilink2").href = src;
-    if (!document.documentElement.classList.contains("phone") && $("twiframe").src !== src) $("twiframe").src = src;
-  } else {
-    $("title").textContent = `${book[1]} ${st.c}`;
-    $("text").innerHTML = '<div class="loading">Loading…</div>';
-    try {
-      const vs = (await chapters(st.b))[st.c - 1] || [];
-      $("text").innerHTML = vs.map((t, i) => `<p id="v${i+1}"${st.hl === i+1 ? ' class="hl"' : ""}><sup>${i+1}</sup>${esc(t)}</p>`).join("");
-      if (st.hl) { const el = $("v" + st.hl); if (el) return el.scrollIntoView({block:"center"}); }
-    } catch(e) { $("text").innerHTML = '<div class="loading">Could not load this chapter. Check your connection and try again.</div>'; }
-  }
+  $("vname").textContent = SRC[st.v].name; $("vnote").textContent = SRC[st.v].note;
+  $("title").textContent = `${bname(bi)} ${st.c}`;
+  $("text").innerHTML = '<div class="loading">Loading…</div>';
+  try {
+    const vs = (await chapters(st.b))[st.c - 1] || [];
+    $("text").innerHTML = vs.map((t, i) => t ? `<p id="v${i+1}"${st.hl === i+1 ? ' class="hl"' : ""}><sup>${i+1}</sup>${esc(t)}</p>` : "").join("");
+    if (st.hl) { const el = $("v" + st.hl); if (el) return el.scrollIntoView({block:"center"}); }
+  } catch(e) { $("text").innerHTML = '<div class="loading">Could not load this chapter. Check your connection and try again.</div>'; }
   if (scroll) scrollTo({top:0});
 }
 function step(d){
@@ -127,7 +105,7 @@ $("prev").onclick = $("prev2").onclick = () => step(-1);
 $("next").onclick = $("next2").onclick = () => step(1);
 $("book").onchange = e => { st.b = e.target.value; st.c = 1; st.hl = 0; show(true); };
 $("chap").onchange = e => { st.c = +e.target.value; st.hl = 0; show(true); };
-$("t-kjv").onclick = () => { st.v = "kjv"; show(); };
+$("t-kjv").onclick = () => { st.v = "kjv"; show(); };  // keeps book, chapter and place
 $("t-asw").onclick = () => { st.v = "asw"; show(); };
 show();
 </script>

@@ -63,7 +63,7 @@
   <div class="glow"></div><div class="glow b"></div>
   <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Bible plan</b></div></div>
   <div id="app"></div>
-  <div class="foot">Your progress is saved on this phone · King James Version text from bible-api.com · Twi on bible.com</div>
+  <div class="foot">Your progress is saved on this phone · King James Version text from bible-api.com · Twi: Biblica Open Asante Twi Bible</div>
 </div>
 <div class="reader" id="reader"><div class="rbar"><div><b id="rt"></b><span>King James Version</span></div><button class="fs" id="fs" aria-label="Text size">Aa</button><button class="x" id="rx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rtext" id="rtext"></div></div>
 <canvas class="burst" id="burst"></canvas>
@@ -105,7 +105,7 @@ function render(){
     <div class="r">${esc(R.r)}</div>
     <div class="m">${R.c.length ? `${R.c.length} chapter${R.c.length>1?"s":""} · about ${R.c.length*4} minutes` : "No new chapters today: catch up, or re-read a favourite."}</div>
     <div class="acts">
-      ${R.c.length ? `<button class="btn primary" id="read">Read now</button><a class="btn" target="_blank" rel="noopener" href="${link("bible_twi").replace("{ref}", R.c[0][1]+"."+R.c[0][2])}">Twi</a>` : ""}
+      ${R.c.length ? `<button class="btn primary" id="read">Read now</button><a class="btn" href="${CFG.site_url}/bible/?v=asw&ref=${R.c[0][1]}.${R.c[0][2]}">Twi</a>` : ""}
       ${R.c.length ? `<button class="btn ${isDone(cur)?"done":""}" id="mark">${isDone(cur)?"✓ Done":"Mark as read"}</button>` : ""}
       ${notYet ? `<button class="btn" id="early">Start today instead</button>` : ""}
     </div>
@@ -164,7 +164,7 @@ async function openReader(i){
     } catch(e){ parts.push(`<h2>${esc(name)} ${ch}</h2><p><a style="color:var(--gold)" target="_blank" rel="noopener" href="${link("bible_kjv").replace("{ref}", code+"."+ch)}">Open on bible.com ›</a></p>`); }
   }
   $("rtext").innerHTML = parts.join("") + `<div class="end"><button class="btn ${isDone(i)?"done":"primary"}" id="rdone">${isDone(i)?"✓ Read":"I've read this ✓"}</button>
-    <a class="btn" target="_blank" rel="noopener" href="${link("bible_twi").replace("{ref}", R.c[0][1]+"."+R.c[0][2])}">Read in Twi</a></div>`;
+    <a class="btn" href="${CFG.site_url}/bible/?v=asw&ref=${R.c[0][1]}.${R.c[0][2]}">Read in Twi</a></div>`;
   $("rtext").scrollTop = 0;
   $("rdone").onclick = () => { if (!isDone(i)) toggle(i); closeReader(); };
 }
