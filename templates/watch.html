@@ -551,7 +551,8 @@ $("vclose").onclick = () => { $("viewer").classList.remove("open"); $("feed").in
 renderPanel(); renderList();
 // scroll only this page (scrollIntoView would also scroll the app page around it)
 function toChips(smooth){ window.scrollTo({top: $("chips").getBoundingClientRect().top + scrollY - 8, behavior: smooth ? "smooth" : "auto"}); }
-if (Q.get("tab") && filter!=="all") setTimeout(()=>toChips(false), 300);
+// Sermons page (tab=archive) opens on the latest sermon at the top; other tabs jump to their list
+if (Q.get("tab") && filter!=="all" && filter!=="archive") setTimeout(()=>toChips(false), 300);
 if (Q.get("v") && byId(Q.get("v"))) { const dv = byId(Q.get("v")); if (dv.kind==="clip") openClips(dv.id); else { setFeatured(dv,false); current=null; } }
 if (Q.get("notes") && RECAPS[Q.get("notes")]) openNotes(byId(Q.get("notes")));
 if (Q.get("clips") && clips[0]) openClips(clips[0].id);
