@@ -146,7 +146,7 @@ const NEWS = /*__NEWS__*/null || [];
 const SEASON = /*__SEASON__*/null || {phases:[]};
 const PLANINFO = /*__PLANINFO__*/null || {};
 const EMBED = Q.has("embed");
-if (EMBED) document.body.classList.add("embed");
+if (EMBED) { document.body.classList.add("embed"); document.documentElement.style.background = "transparent"; }
 // inside the app's frame, open pages in the app's browser instead of inside the small frame
 document.addEventListener("click", e => { const a = e.target.closest("a"); if (EMBED && a && /^https?:/.test(a.href)) a.target = "_blank"; }, true);
 
