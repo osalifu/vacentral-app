@@ -30,6 +30,25 @@ PWA_HEAD = (f'<link rel="manifest" href="{BASE}manifest.webmanifest"><meta name=
             f'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VA Central">'
             f'<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("{BASE}sw.js")</script>')
 
+# Visitor counts (GoatCounter: no cookies, no personal data). The hub is shown in ChMeetings as three
+# cards (?part=top|sermon|events): only the top card counts as a visit, but clicks count on all of them.
+GC = CONFIG.get("goatcounter", "")
+GC_HEAD = "" if not GC else (
+    '<script>(function(){var q=new URLSearchParams(location.search),part=q.get("part")||"";'
+    'window.goatcounter={allow_frame:true,no_onload:part&&part!=="top",'
+    'path:function(p){return location.pathname}};'
+    'function ev(name){var g=window.goatcounter;if(g&&g.count)g.count({path:name,title:name,event:true})}'
+    'document.addEventListener("click",function(e){var a=e.target.closest("a,button,[data-id]");if(!a)return;'
+    'var h=(a.getAttribute("href")||""),t=(a.textContent||"").trim().toLowerCase(),n="";'
+    'if(h.indexOf("tel:")===0)n="Call church";'
+    'else if(/maps\\.google|google\\.com\\/maps|maps\\.apple|goo\\.gl\\/maps/.test(h))n="Directions (Maps)";'
+    'else if(/cash\\.app|zelle/i.test(h)||t==="give"||/(^|\\s)give$/.test(t))n="Give";'
+    'else if(t.indexOf("check in")>=0||t.indexOf("check-in")>=0)n="Self check-in";'
+    'else if(/\\/watch\\/?(\\?|#|$)/.test(h)&&/\\/home\\//.test(location.pathname))n="SERMON - latest sermon";'
+    'else if(/\\/watch\\//.test(location.pathname)&&a.matches(".bigplay,#hplay,#pwatch,#list [data-id],.lang button"))n="Play sermon video";'
+    'if(n)ev(n)},true)})();</script>'
+    f'<script data-goatcounter="https://{GC}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
+
 
 def js(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
@@ -55,6 +74,8 @@ def render(tpl, out, **data):
     html = (html.replace("__CHANNEL_ID__", CONFIG["channel_id"]).replace("__SITE__", CONFIG["site_url"])
                 .replace("__TELF__", CONFIG.get("teleconference", "")).replace("__TEL__", tel))
     html = html.replace("</head>", PWA_HEAD + "</head>", 1)
+    if tpl != "weekly-card.html":   # the card is a picture source, not a page people visit
+        html = html.replace("</head>", GC_HEAD + "</head>", 1)
     dest = SITE / out
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)
