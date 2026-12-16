@@ -87,6 +87,10 @@ function render(){
       <div>${evs.map(e=>`<div class="ev"><b>${fmtT(e.t)}</b> · ${esc(e.n)} <em>${esc(e.w)}</em></div>`).join("")}</div></div>`;
   }
   $("week").innerHTML = `<h3>This week<small>Teleconference: <a href="tel:${CFG.teleconference.replace(/\D/g,"")}">${CFG.teleconference}</a></small></h3>${rows}`;
+  // iPhone app: calls can't start from inside this box; the News app page has a built-in call card at the top
+  if (typeof NATIVE !== "undefined" && NATIVE && EMBED && /iPhone|iPad|iPod/.test(navigator.userAgent))
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => { a.removeAttribute("href");
+      if (a.classList.contains("btn")) { a.textContent = "Use the call button at the top"; a.classList.remove("primary"); } });
 }
 render();
 </script>
