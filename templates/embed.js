@@ -21,7 +21,16 @@ if (EMBED) {
   document.documentElement.classList.add("embed");
   if (NATIVE) document.documentElement.classList.add("phone");
   document.addEventListener("click", e => {
-    const a = e.target.closest("a[href]"); if (!a || !/^https?:/.test(a.href) || a.hasAttribute("download")) return;
+    const a = e.target.closest("a[href]"); if (!a) return;
+    if (/^tel:/i.test(a.href)) {   // a phone call can't start inside the box: hand it to the phone (app) or the page (website)
+      let n = a.href.slice(4).replace(/[^\d+]/g, ""); if (/^\d{10}$/.test(n)) n = "+1" + n;
+      e.preventDefault();
+      const t = "tel:" + n;
+      if (WEBAPP) { try { top.location.href = t; } catch (_) { window.open(t, "_blank"); } }
+      else if (!window.open(t, "_blank")) location.href = t;
+      return;
+    }
+    if (!/^https?:/.test(a.href) || a.hasAttribute("download")) return;
     const h = a.href;
     if (WEBAPP) {
       const ap = isOwn(h) ? appPage(h) : "";
