@@ -53,7 +53,7 @@ const EVENTS = /*__EVENTS__*/null || [];
 const FAST = /*__FAST__*/null || {};
 const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"}).replace(":00","");
 const fmtD = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}).replace(",", " ·");
-// a meeting that repeats in the calendar (the weekly ones show up 8-9 times in 60 days) is not special
+// a meeting that repeats in the calendar (the weekly ones show up 8-9 times in 60 days) is not special; up to 3 (a Fri-Sun convention) is
 const count = {}; EVENTS.forEach(e => count[e.name] = (count[e.name]||0) + 1);
 const IPHONE_APP = typeof NATIVE !== "undefined" && NATIVE && /iPhone|iPad|iPod/.test(navigator.userAgent);
 let keyNow = "";
@@ -63,7 +63,7 @@ function pick(now){
   if (FAST.start){ const d0 = W(FAST.start + "T00:00"), n = FAST.days || 21;
     fast.push({name:FAST.name, sub:FAST.sub, start:FAST.start + "T06:00", end:new Date(d0 + (n-1)*864e5).toISOString().slice(0,10) + "T21:00",
                where:"All members · every day", fast:true, s0:d0, n}); }
-  const sp = [...EVENTS.filter(e => count[e.name] <= 2), ...(CFG.special||[]), ...fast]
+  const sp = [...EVENTS.filter(e => count[e.name] <= 3), ...(CFG.special||[]), ...fast]
     .map(e => ({...e, s:e.fast ? e.s0 : W(e.start), e:e.fast ? e.s0 + e.n*864e5 : W(e.end), special:true})).filter(x => x.e > now).sort((a,b) => a.s-b.s).slice(0, 5);
   if (sp.length) return sp;
   const sun = EVENTS.map(e => ({...e, s:W(e.start), e:W(e.end)})).filter(x => x.stream && x.e > now && new Date(x.s).getUTCDay() === 0).sort((a,b) => a.s-b.s)[0];
