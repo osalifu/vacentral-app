@@ -251,6 +251,7 @@ def main():
     render("watch.html", "watch/index.html", VIDEOS=vids, RECAPS=recaps)
     render("news.html", "news/index.html", NEWS=news)
     render("thisweek.html", "thisweek/index.html", EVENTS=lite)
+    render("special.html", "special/index.html", EVENTS=lite)
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
     render("verse.html", "verse/index.html", VERSES=verses)
     render("bible.html", "bible/index.html", BOOKS=json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text()),

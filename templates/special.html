@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coming Up · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+/* Home "Coming Up" card: special events only (not the 10 weekly meetings); next Sunday service when there are none */
+html,body{background:#0a0f1e!important;margin:0}
+body{padding:4px 0 6px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 12px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.sp{flex:none;width:100%;scroll-snap-align:center;border-radius:18px;overflow:hidden;background:#121a30;border:1px solid rgba(212,180,106,.35);box-sizing:border-box}
+.art{height:118px;position:relative;background:radial-gradient(260px 140px at 50% 120%,#3b2c66,transparent),linear-gradient(160deg,#101a3c,#1b1240);display:grid;place-items:center;overflow:hidden;background-size:cover;background-position:center}
+.art.sun{background:radial-gradient(260px 140px at 50% 120%,#1f4f8f,transparent),linear-gradient(160deg,#0f1a3c,#132a55)}
+.art .glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(212,180,106,.35),transparent 65%);top:-30px}
+.art .kick{position:absolute;top:10px;left:12px;font:800 9.5px Inter,-apple-system,sans-serif;letter-spacing:.18em;color:#0a0f1e;background:#D4B46A;padding:3px 8px;border-radius:20px}
+.art .big{margin-top:12px;font:600 50px 'Playfair Display',Georgia,serif;color:#f3e3b5;letter-spacing:2px;position:relative;text-shadow:0 0 24px rgba(212,180,106,.5)}
+.art .sparks{position:absolute;bottom:5px;color:#D4B46A;font-size:12px;letter-spacing:4px}
+.art.img .glow,.art.img .big,.art.img .sparks{display:none}
+.bd{padding:11px 14px 14px}
+.when{color:#D4B46A;font:800 11px Inter,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bd h4{font:600 23px 'Playfair Display',Georgia,serif;margin:4px 0 0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd p{margin:2px 0 0;color:#b9c0d4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:17px}
+.cd{display:flex;gap:6px;align-items:center;margin-top:10px;height:46px}
+.cd div{border:0!important;flex:1;text-align:center;background:#0b1224;border-radius:10px;padding:5px 0}
+.cd b{font:700 20px Inter,-apple-system,sans-serif;display:block;color:#fff}.cd span{font-size:10px;color:#9aa3bd}.cd i{color:#59627d;font-style:normal;background:none!important;border:0!important;padding:0!important;flex:none!important;width:auto!important}
+.cd.now{justify-content:center;background:rgba(61,220,132,.12);border-radius:10px;color:#3DDC84;font:800 13px Inter,-apple-system,sans-serif;letter-spacing:.12em}
+.tag{display:inline-block;margin-top:9px;font:700 9.5px Inter,-apple-system,sans-serif;letter-spacing:.12em;padding:2px 7px;border:1px solid rgba(212,180,106,.5);border-radius:6px;color:#D4B46A;text-transform:uppercase}
+.acts{display:flex;gap:8px;margin-top:10px}
+.b{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font:700 13px Inter,-apple-system,sans-serif;padding:9px 0;border-radius:11px;background:#1c2540;color:#e6e9f2;border:0;text-decoration:none;cursor:pointer}
+.b.w{background:#D4B46A;color:#0a0f1e}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px;height:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.on{background:#D4B46A;width:16px;border-radius:4px}
+.backpill,.appbar{display:none!important}
+</style>
+</head>
+<body>
+<div class="car" id="car"></div>
+<div class="dots" id="dots"></div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const EVENTS = /*__EVENTS__*/null || [];
+const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"}).replace(":00","");
+const fmtD = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}).replace(",", " ·");
+// a meeting that repeats in the calendar (the weekly ones show up 8-9 times in 60 days) is not special
+const count = {}; EVENTS.forEach(e => count[e.name] = (count[e.name]||0) + 1);
+const IPHONE_APP = typeof NATIVE !== "undefined" && NATIVE && /iPhone|iPad|iPod/.test(navigator.userAgent);
+let keyNow = "";
+
+function pick(now){
+  const sp = [...EVENTS.filter(e => count[e.name] <= 2), ...(CFG.special||[])]
+    .map(e => ({...e, s:W(e.start), e:W(e.end), special:true})).filter(x => x.e > now).sort((a,b) => a.s-b.s).slice(0, 5);
+  if (sp.length) return sp;
+  const sun = EVENTS.map(e => ({...e, s:W(e.start), e:W(e.end)})).filter(x => x.stream && x.e > now && new Date(x.s).getUTCDay() === 0).sort((a,b) => a.s-b.s)[0];
+  return sun ? [sun] : [];
+}
+function art(x){
+  if (x.img) return `<div class="art img" style="background-image:url('${esc(x.img)}')"><span class="kick">${x.special?"SPECIAL":"THIS SUNDAY"}</span></div>`;
+  const d = new Date(x.s);
+  const big = /31st/i.test(x.name) ? d.getUTCFullYear() + 1 : x.special ? d.toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"}) : "Sunday";
+  return `<div class="art ${x.special?"":"sun"}"><div class="glow"></div><span class="kick">${x.special?"SPECIAL SERVICE":"NEXT SUNDAY SERVICE"}</span><div class="big">${esc(big)}</div><div class="sparks">✦ &nbsp; ✧ &nbsp; ✦</div></div>`;
+}
+function cd(x, now){
+  if (now >= x.s) return `<div class="cd now">HAPPENING NOW</div>`;
+  let s = Math.floor((x.s - now)/1000);
+  return `<div class="cd">` + [[Math.floor(s/86400),"Days"],[Math.floor(s%86400/3600),"Hours"],[Math.floor(s%3600/60),"Mins"]]
+    .map(([v,l],i) => (i?"<i>:</i>":"") + `<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("") + `</div>`;
+}
+function render(){
+  const now = wallNow(), xs = pick(now);
+  const key = xs.map(x => x.s + x.name).join("|");
+  if (key === keyNow){ xs.forEach((x,i) => { const c = document.querySelector(`#c${i} .cd`); if (c) c.outerHTML = cd(x, now); }); return; }
+  keyNow = key;
+  $("car").innerHTML = xs.map((x,i) => {
+    const end = x.e - x.s > 3*3600e3 || new Date(x.e).getUTCDate() !== new Date(x.s).getUTCDate() ? " – " + fmtT(x.e) : "";
+    const first = IPHONE_APP ? (x.stream ? `<a class="b w" href="${esc("https://www.youtube.com/channel/" + CFG.channel_id + "/live")}">▶ Watch live</a>` : `<a class="b w" href="${esc(x.url || link("checkin"))}">Details</a>`)
+                             : `<button class="b w" data-rem="${i}">🔔 Remind me</button>`;
+    return `<div class="sp" id="c${i}">${art(x)}<div class="bd">
+      <div class="when">${fmtD(x.s)} · ${fmtT(x.s)}${end}</div><h4>${esc(x.label||x.name)}</h4><p>${esc(x.sub || x.where || "")}</p>
+      ${cd(x, now)}<span class="tag">${esc(x.stream ? "In person & live" : x.online ? "Teleconference" : x.where || "In person")}</span>
+      <div class="acts">${first}<button class="b" data-inv="${i}">↗ Invite a friend</button></div></div></div>`;
+  }).join("");
+  $("dots").innerHTML = xs.length > 1 ? xs.map((_,i) => `<i class="${i?"":"on"}"></i>`).join("") : "";
+  $("car").onclick = e => {
+    const r = e.target.closest("[data-rem]"), v = e.target.closest("[data-inv]");
+    if (r){ const x = xs[r.dataset.rem]; ics(x.start, x.end, (x.label||x.name) + " · VA Central Assembly", x.where, x.url || CFG.site_url + "/watch/"); }
+    if (v){ const x = xs[v.dataset.inv];
+      shareIt({title:"Join me at VA Central Assembly", text:`Join me for ${x.label||x.name}, ${fmtD(x.s)} at ${fmtT(x.s)} ET${x.stream ? ", in person at " + CFG.address + " or live online" : ""}:`, url: x.url || CFG.site_url + "/watch/"}); }
+  };
+}
+$("car").addEventListener("scroll", () => { const i = Math.round($("car").scrollLeft / $("car").clientWidth);
+  document.querySelectorAll("#dots i").forEach((d,j) => d.classList.toggle("on", i === j)); }, {passive:true});
+render(); setInterval(render, 30000);
+</script>
+</body>
+</html>
