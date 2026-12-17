@@ -131,5 +131,19 @@
     "days": 21,
     "times": "",
     "verses": []
-  }
+  },
+  "conventions": [
+    {
+      "_how": "Card is OFF until start AND sessions are filled in. sessions: [{day:1-3, time:'19:00', end:'22:00' (optional, default 2h), name:'Opening night', note:'Speaker or place'}]. theme, img (poster URL) optional. stream:false if not streamed.",
+      "name": "Easter Convention",
+      "theme": "",
+      "start": "2027-03-26",
+      "days": 3,
+      "where": "In person & live",
+      "img": "",
+      "last_kick": "RESURRECTION SUNDAY",
+      "last_label": "HE IS RISEN",
+      "sessions": []
+    }
+  ]
 }

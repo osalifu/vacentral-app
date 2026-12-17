@@ -39,6 +39,16 @@ body{padding:4px 0 6px}
 .vq{display:block;margin-top:7px;font:italic 500 15.5px/1.35 'Playfair Display',Georgia,serif;color:#f1ebdd;height:63px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .vref{color:#9aa3bd;font:700 10px Inter,-apple-system,sans-serif;letter-spacing:.12em;margin-top:3px;text-transform:uppercase}
 .pr{display:flex;justify-content:space-between;align-items:center;margin-top:9px;background:#0b1224;border-radius:10px;padding:10px 12px!important;font-size:12.5px;color:#cfd5e6;margin-bottom:2px}.pr b{color:#fff}
+.art.easter{background:linear-gradient(180deg,#24305e 0%,#6b4a7a 55%,#e0925a 100%)}
+.art .sunr{position:absolute;width:220px;height:220px;border-radius:50%;bottom:-150px;background:radial-gradient(circle,#ffe2a0,rgba(255,190,110,.5) 40%,transparent 70%)}
+.art .cross{position:absolute;right:22px;bottom:18px;opacity:.85}
+.art.easter .big{color:#fff6e0;text-shadow:0 2px 18px rgba(80,30,10,.6)}.art.easter .big small{color:#ffe7bf}.art.easter .glow{display:none}
+.seg.c3{right:60px;gap:5px}.art.easter .seg i:not(.d):not(.t){background:rgba(255,255,255,.3)}
+.ss{margin-top:8px;display:grid;gap:6px}.ss .r{display:flex;gap:12px;align-items:center;background:#0b1224;border-radius:10px;padding:8px 11px}
+.ss.n3{gap:4px}.ss.n3 .r{padding:5px 11px}
+.ss b{width:62px;flex:none;color:#fff;font:800 13px Inter,-apple-system,sans-serif}.ss span{flex:1;min-width:0;font:600 13px Inter,-apple-system,sans-serif;color:#e6e9f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss em{display:block;font-style:normal;color:#9aa3bd;font-size:11.5px;font-weight:500;margin-top:1px;overflow:hidden;text-overflow:ellipsis}
+.ss .r.on{box-shadow:inset 0 0 0 1px #3DDC84}.ss .live{flex:none;font:800 9px Inter,-apple-system,sans-serif;letter-spacing:.12em;color:#06140c;background:#3DDC84;padding:2px 6px;border-radius:5px}
 .backpill,.appbar{display:none!important}
 </style>
 </head>
@@ -51,6 +61,9 @@ body{padding:4px 0 6px}
 const EVENTS = /*__EVENTS__*/null || [];
 // 21 Days of Fasting & Prayer (config "fast"): off until "start" is filled in. Verse texts are looked up at build time.
 const FAST = /*__FAST__*/null || {};
+// Conventions (config "conventions", e.g. Easter Fri-Sun): each is off until it has a start date AND sessions.
+const CONVS = (CFG.conventions||[]).filter(c => c.start && (c.sessions||[]).length);
+const CROSS = '<svg class="cross" viewBox="0 0 40 60" width="26" height="40"><path d="M17 0h6v16h17v6H23v38h-6V22H0v-6h17z" fill="#f3e3b5"/></svg>';
 const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"}).replace(":00","");
 const fmtD = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}).replace(",", " ·");
 // a meeting that repeats in the calendar (the weekly ones show up 8-9 times in 60 days) is not special; up to 3 (a Fri-Sun convention) is
@@ -63,8 +76,14 @@ function pick(now){
   if (FAST.start){ const d0 = W(FAST.start + "T00:00"), n = FAST.days || 21;
     fast.push({name:FAST.name, sub:FAST.sub, start:FAST.start + "T06:00", end:new Date(d0 + (n-1)*864e5).toISOString().slice(0,10) + "T21:00",
                where:"All members · every day", fast:true, s0:d0, n}); }
-  const sp = [...EVENTS.filter(e => count[e.name] <= 3), ...(CFG.special||[]), ...fast]
-    .map(e => ({...e, s:e.fast ? e.s0 : W(e.start), e:e.fast ? e.s0 + e.n*864e5 : W(e.end), special:true})).filter(x => x.e > now).sort((a,b) => a.s-b.s).slice(0, 5);
+  const conv = CONVS.map(c => { const d0 = W(c.start + "T00:00"), n = c.days || 3;
+    const ss = [...c.sessions].sort((a,b) => a.day - b.day || a.time.localeCompare(b.time)), last = ss[ss.length-1];
+    const at = (x, t) => new Date(d0 + (x.day-1)*864e5).toISOString().slice(0,10) + "T" + t;
+    return {...c, conv:true, s0:d0, n, sub:c.theme || c.sub || n + "-day convention", where:c.where || "In person & live", stream:c.stream !== false,
+            start:at(ss[0], ss[0].time), end:at(last, last.end || last.time)}; });
+  const mine = n => CONVS.some(c => n.toLowerCase().includes(c.name.toLowerCase()));   // the same convention in the ChMeetings calendar: show it once
+  const sp = [...EVENTS.filter(e => count[e.name] <= 3 && !mine(e.name)), ...(CFG.special||[]), ...fast, ...conv]
+    .map(e => ({...e, s:e.fast ? e.s0 : W(e.start), e:e.fast || e.conv ? e.s0 + e.n*864e5 : W(e.end), special:true})).filter(x => x.e > now).sort((a,b) => a.s-b.s).slice(0, 5);
   if (sp.length) return sp;
   const sun = EVENTS.map(e => ({...e, s:W(e.start), e:W(e.end)})).filter(x => x.stream && x.e > now && new Date(x.s).getUTCDay() === 0).sort((a,b) => a.s-b.s)[0];
   return sun ? [sun] : [];
@@ -72,6 +91,9 @@ function pick(now){
 function art(x){
   if (x.img) return `<div class="art img" style="background-image:url('${esc(x.img)}')"><span class="kick">${x.special?"SPECIAL":"THIS SUNDAY"}</span></div>`;
   const d = new Date(x.s);
+  if (x.conv){ const easter = /easter/i.test(x.name);
+    const big = easter ? `Easter<small> ${d.getUTCFullYear()}</small>` : esc(d.toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"}));
+    return `<div class="art ${easter?"easter":""}">${easter?'<div class="sunr"></div>'+CROSS:'<div class="glow"></div>'}<span class="kick">CONVENTION</span><div class="big">${big}</div><div class="sparks">✦ &nbsp; ✧ &nbsp; ✦</div></div>`; }
   if (x.fast) return `<div class="art fast"><div class="glow"></div><span class="kick">STARTS SOON</span><div class="big">${x.n}<small> days</small></div><div class="sparks">✦ &nbsp; ✧ &nbsp; ✦</div></div>`;
   const big = /31st/i.test(x.name) ? d.getUTCFullYear() + 1 : x.special ? d.toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"}) : "Sunday";
   return `<div class="art ${x.special?"":"sun"}"><div class="glow"></div><span class="kick">${x.special?"SPECIAL SERVICE":"NEXT SUNDAY SERVICE"}</span><div class="big">${esc(big)}</div><div class="sparks">✦ &nbsp; ✧ &nbsp; ✦</div></div>`;
@@ -82,7 +104,21 @@ function cd(x, now){
   return `<div class="cd">` + [[Math.floor(s/86400),"Days"],[Math.floor(s%86400/3600),"Hours"],[Math.floor(s%3600/60),"Mins"]]
     .map(([v,l],i) => (i?"<i>:</i>":"") + `<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("") + `</div>`;
 }
-const dayOf = (x, now) => Math.floor((now - x.s)/864e5) + 1;
+const dayOf = (x, now) => Math.floor((now - (x.s0 ?? x.s))/864e5) + 1;
+function convCard(x, i, now){
+  const d = Math.min(dayOf(x, now), x.n), last = d === x.n, easter = /easter/i.test(x.name);
+  const date = new Date(x.s0 + (d-1)*864e5), iso = date.toISOString().slice(0,10);
+  const rows = x.sessions.filter(r => r.day === d).sort((a,b) => a.time.localeCompare(b.time)).slice(0, 3);
+  const seg = Array.from({length:x.n}, (_,k) => `<i class="${k+1<d?"d":k+1===d?"t":""}"></i>`).join("");
+  const kick = last && x.last_kick ? x.last_kick : x.name.toUpperCase();
+  const label = last && x.last_label ? x.last_label : date.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long"}).toUpperCase();
+  const list = rows.map(r => { const a = W(iso + "T" + r.time), b = r.end ? W(iso + "T" + r.end) : a + 2*3600e3, on = now >= a - 10*60e3 && now < b;
+    return `<div class="r ${on?"on":""}"><b>${fmtT(a)}</b><span>${esc(r.name)}<em>${esc(r.note||"")}</em></span>${on?'<i class="live">LIVE</i>':""}</div>`; }).join("");
+  return `<div class="sp" id="c${i}"><div class="art ${easter?"easter":"fast"}">${easter?'<div class="sunr"></div>'+CROSS:'<div class="glow"></div>'}<span class="kick">${esc(kick)}</span>
+    <div class="big">Day ${d}<small> of ${x.n}</small></div><div class="seg ${easter?"c3":""}">${seg}</div></div><div class="bd">
+    <div class="when">${fmtD(date)} · ${esc(label)}</div><div class="ss n${rows.length}">${list}</div>
+    <div class="acts">${x.stream ? `<a class="b w" href="${esc("https://www.youtube.com/channel/" + CFG.channel_id + "/live")}">▶ Watch live</a>` : ""}<button class="b" data-inv="${i}">↗ Invite a friend</button></div></div></div>`;
+}
 function fastCard(x, i, now){
   const d = dayOf(x, now), v = (FAST.verses||[])[d-1] || {}, last = d === x.n;
   const seg = Array.from({length:x.n}, (_,k) => `<i class="${k+1<d?"d":k+1===d?"t":""}"></i>`).join("");
@@ -95,17 +131,18 @@ function fastCard(x, i, now){
 }
 function render(){
   const now = wallNow(), xs = pick(now);
-  const key = xs.map(x => x.s + x.name + (x.fast && now >= x.s ? "d" + dayOf(x, now) : "")).join("|");
+  const key = xs.map(x => x.s + x.name + ((x.fast || x.conv) && now >= (x.s0 ?? x.s) ? "d" + dayOf(x, now) + "m" + Math.floor(now/6e5) : "")).join("|");
   if (key === keyNow){ xs.forEach((x,i) => { const c = document.querySelector(`#c${i} .cd`); if (c) c.outerHTML = cd(x, now); }); return; }
   keyNow = key;
   $("car").innerHTML = xs.map((x,i) => {
     if (x.fast && now >= x.s) return fastCard(x, i, now);
+    if (x.conv && now >= x.s0) return convCard(x, i, now);
     const end = x.e - x.s > 3*3600e3 || new Date(x.e).getUTCDate() !== new Date(x.s).getUTCDate() ? " – " + fmtT(x.e) : "";
     const first = IPHONE_APP ? (x.stream ? `<a class="b w" href="${esc("https://www.youtube.com/channel/" + CFG.channel_id + "/live")}">▶ Watch live</a>` : `<a class="b w" href="${esc(x.url || link("checkin"))}">Details</a>`)
                              : `<button class="b w" data-rem="${i}">🔔 Remind me</button>`;
     return `<div class="sp" id="c${i}">${art(x)}<div class="bd">
-      <div class="when">${x.fast ? fmtD(x.s) + " – " + fmtD(x.e - 864e5) : fmtD(x.s) + " · " + fmtT(x.s) + end}</div><h4>${esc(x.label||x.name)}</h4><p>${esc(x.sub || x.where || "")}</p>
-      ${cd(x, now)}<span class="tag">${esc(x.fast ? "All members · every day" : x.stream ? "In person & live" : x.online ? "Teleconference" : x.where || "In person")}</span>
+      <div class="when">${x.fast || x.conv ? fmtD(x.s0 ?? x.s) + " – " + fmtD(x.e - 864e5) : fmtD(x.s) + " · " + fmtT(x.s) + end}</div><h4>${esc(x.label||x.name)}</h4><p>${esc(x.sub || x.where || "")}</p>
+      ${cd(x, now)}<span class="tag">${esc(x.fast ? "All members · every day" : x.conv ? x.where : x.stream ? "In person & live" : x.online ? "Teleconference" : x.where || "In person")}</span>
       <div class="acts">${first}<button class="b" data-inv="${i}">↗ Invite a friend</button></div></div></div>`;
   }).join("");
   $("dots").innerHTML = xs.length > 1 ? xs.map((_,i) => `<i class="${i?"":"on"}"></i>`).join("") : "";
@@ -115,7 +152,7 @@ function render(){
       shareIt({title:`${x.name} · Day ${d}`, text:`${x.name} · Day ${d} of ${x.n}${vv.text ? `\n“${vv.text}” ${vv.ref} (KJV)` : ""}\nPray with VA Central Assembly:`, url: CFG.site_url + "/watch/"}); }
     if (r){ const x = xs[r.dataset.rem]; ics(x.start, x.end, (x.label||x.name) + " · VA Central Assembly", x.where, x.url || CFG.site_url + "/watch/"); }
     if (v){ const x = xs[v.dataset.inv];
-      shareIt({title:"Join me at VA Central Assembly", text: x.fast ? `Join me for ${x.name}, ${fmtD(x.s)} – ${fmtD(x.e - 864e5)}, with VA Central Assembly:` : `Join me for ${x.label||x.name}, ${fmtD(x.s)} at ${fmtT(x.s)} ET${x.stream ? ", in person at " + CFG.address + " or live online" : ""}:`, url: x.url || CFG.site_url + "/watch/"}); }
+      shareIt({title:"Join me at VA Central Assembly", text: x.fast || x.conv ? `Join me for ${x.name}, ${fmtD(x.s0 ?? x.s)} – ${fmtD(x.e - 864e5)}, with VA Central Assembly:` : `Join me for ${x.label||x.name}, ${fmtD(x.s)} at ${fmtT(x.s)} ET${x.stream ? ", in person at " + CFG.address + " or live online" : ""}:`, url: x.url || CFG.site_url + "/watch/"}); }
   };
 }
 $("car").addEventListener("scroll", () => { const i = Math.round($("car").scrollLeft / $("car").clientWidth);
