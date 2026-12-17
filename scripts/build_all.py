@@ -7,7 +7,7 @@ Pages: /watch/ (videos + full archive), /season/ (Christmas → 31st Night → N
 /news/ (announcements from the Google Sheet), /verse/ (daily verse, English + Twi),
 /weekly/ (ready-to-share WhatsApp graphic), / (index of all tools).
 """
-import csv, datetime as dt, io, json, shutil, subprocess, sys
+import csv, datetime as dt, io, json, re, shutil, subprocess, sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -222,6 +222,29 @@ def pwa():
     shutil.copytree(ROOT / "static", SITE, dirs_exist_ok=True)
 
 
+
+def kjv(ref):
+    """'Isaiah 58:6-7' -> KJV text from static/bible/kjv (empty if the reference can't be read)."""
+    books = json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text())
+    m = re.match(r"\s*(.+?)\s+(\d+):(\d+)(?:\s*[-–]\s*(\d+))?\s*$", ref or "")
+    if not m: return ""
+    name = m[1].lower().replace("psalm ", "psalms ").strip()
+    code = next((b[0] for b in books if b[1].lower() in (name, name.rstrip("s")) or b[1].lower() == name + "s" or b[0].lower() == name), None)
+    if not code: return ""
+    ch = json.loads((ROOT / "static" / "bible" / "kjv" / f"{code}.json").read_text())
+    c, a = int(m[2]), int(m[3]); b = int(m[4] or a)
+    try: return " ".join(ch[c-1][v-1] for v in range(a, b+1))
+    except IndexError: return ""
+
+
+def fast_info():
+    f = dict(CONFIG.get("fast") or {})
+    f.pop("_how", None)
+    f["verses"] = [{"ref": r, "text": kjv(r)} for r in f.get("verses", [])]
+    bad = [v["ref"] for v in f["verses"] if not v["text"]]
+    if bad: print("fast: could not read verses:", bad)
+    return f
+
 # ---------------------------------------------------------------- main
 def main():
     if SITE.exists():
@@ -251,7 +274,7 @@ def main():
     render("watch.html", "watch/index.html", VIDEOS=vids, RECAPS=recaps)
     render("news.html", "news/index.html", NEWS=news)
     render("thisweek.html", "thisweek/index.html", EVENTS=lite)
-    render("special.html", "special/index.html", EVENTS=lite)
+    render("special.html", "special/index.html", EVENTS=lite, FAST=fast_info())
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
     render("verse.html", "verse/index.html", VERSES=verses)
     render("bible.html", "bible/index.html", BOOKS=json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text()),

@@ -122,5 +122,14 @@
       "name": "Friday Prayer Service"
     }
   ],
-  "radio_name": "Mighty FM"
+  "radio_name": "Mighty FM",
+  "fast": {
+    "_how": "Fill in start (YYYY-MM-DD), times (e.g. '5 AM & 7 PM'), and verses: 21 references from the pastor, Day 1 first, e.g. 'Joel 2:12' or 'Isaiah 58:6-7'. Empty start = card off.",
+    "name": "21 Days of Fasting & Prayer",
+    "sub": "Seeking God together as 2027 begins",
+    "start": "",
+    "days": 21,
+    "times": "",
+    "verses": []
+  }
 }
