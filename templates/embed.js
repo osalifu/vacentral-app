@@ -40,6 +40,13 @@ if (EMBED) {
     if (isChm(h)) { e.preventDefault(); location.href = h; return; }            // phone: ChMeetings page in the box
     a.target = "_blank";                                                          // YouTube, Maps, bible.com: their own apps
   }, true);
+  // iPhone app: calls can't start from inside this box. Pages with a built-in call card above the box (body data-callcard) say so instead.
+  if (NATIVE && /iPhone|iPad|iPod/.test(UA)) addEventListener("DOMContentLoaded", () => {
+    if (!document.body.hasAttribute("data-callcard")) return;
+    const fix = () => document.querySelectorAll('a[href^="tel:"]').forEach(a => { a.removeAttribute("href");
+      if (a.classList.contains("btn")) { a.textContent = "Use the call button at the top"; a.classList.remove("primary"); } });
+    fix(); new MutationObserver(fix).observe(document.body, {childList:true, subtree:true});
+  });
   // "Back" pill after moving between our pages inside the box
   addEventListener("DOMContentLoaded", () => {
     if (!document.referrer.startsWith(CFG.site_url) || document.body.classList.contains("hub")) return;

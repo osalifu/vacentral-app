@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>This Week · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.head{padding:8px 18px 4px}
+.head h1{margin:6px 0 0;font-size:34px;font-weight:900;letter-spacing:-.03em}
+.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);left:-140px;top:-160px;background:#4F7CFF;opacity:.45;pointer-events:none}
+.tonight{background:linear-gradient(150deg,rgba(245,197,66,.22),rgba(255,159,28,.06) 60%,rgba(255,255,255,.03));border-color:rgba(245,197,66,.45)}
+.tonight .k{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:850;letter-spacing:.14em;color:#3DDC84}
+.tonight .k.next{color:var(--gold)}
+.tonight .k .dot{width:8px;height:8px;border-radius:50%;background:#3DDC84}
+.tonight h2{margin:6px 0 2px;font-size:24px;font-weight:850;letter-spacing:-.01em}
+.tonight .w{color:#D3D9EC;font-size:14.5px}
+.tonight .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tonight .btn{padding:10px 14px;font-size:14px}
+h3.sec{margin:22px 18px 8px;font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:850;text-transform:uppercase}
+.day{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border:0}
+.day .dt{width:46px;flex:none;text-align:center;border-radius:12px;padding:6px 0;background:rgba(255,255,255,.06);align-self:flex-start}
+.day .dt span{display:block;font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--mute)}
+.day .dt b{font-size:19px}
+.day.today .dt{background:var(--gold);color:#1A1200}.day.today .dt span{color:#5A4300}
+.day.past{opacity:.55}
+.evs{flex:1;min-width:0}
+.ev{display:flex;gap:10px;align-items:baseline;padding:3px 0;font-size:14.5px;line-height:1.4}
+.ev b{min-width:66px;font-weight:750;color:#fff}
+.ev .nm{font-weight:650}.ev em{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
+.radio .r{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.radio .r:last-child{border:0}
+.radio .r b{color:var(--gold);font-size:13px;letter-spacing:.04em;white-space:nowrap}
+.more{display:grid;gap:10px;margin:16px 18px 0}
+.more .btn{justify-content:center;text-align:center}
+</style>
+</head>
+<body data-callcard>
+<div class="wrap">
+  <div class="glow"></div>
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>This Week</b></div></div>
+  <div class="head"><div class="kicker">THIS WEEK AT VA CENTRAL</div><h1>Meetings this week</h1><p id="sub"></p></div>
+  <div class="card tonight" id="tonight"></div>
+  <h3 class="sec">This week</h3>
+  <div class="card" id="week"></div>
+  <h3 class="sec" id="radioh"></h3>
+  <div class="card radio" id="radio"></div>
+  <div class="more">
+    <button class="btn" id="all">＋ Add this week to my calendar</button>
+    <a class="btn" id="pic" href="#">Share the weekly picture</a>
+  </div>
+  <div class="foot">Updated automatically from the church calendar</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const EVENTS = /*__EVENTS__*/null || [];
+const ALL = [...EVENTS, ...(CFG.special||[]).map(s => ({...s, label:s.name, special:true}))]
+  .map(e => ({...e, s:W(e.start), e:W(e.end)})).sort((a,b)=>a.s-b.s);
+const tel = "+1" + (CFG.teleconference||"").replace(/\D/g,"").slice(-10);
+const maps = "https://maps.google.com/?q=" + encodeURIComponent(CFG.address);
+const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"}).replace(":00","");
+const iso = ms => new Date(ms).toISOString().slice(0,10);
+const where = x => x.online ? "Teleconference · " + CFG.teleconference : x.stream ? "Church & live in the app" : "Church · " + (CFG.address||"").split(",")[0];
+function render(){
+  const now = wallNow(), today = iso(now);
+  // Tonight: a meeting still to come (or on now) today; otherwise the next one
+  const todays = ALL.filter(x => iso(x.s) === today && x.e > now);
+  const x = todays[0] || ALL.find(y => y.s > now);
+  if (x) {
+    const on = now >= x.s && now < x.e, isToday = iso(x.s) === today;
+    const day = isToday ? "" : new Date(x.s).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long"}).toUpperCase() + " · ";
+    const k = on ? '<span class="dot"></span>ON NOW' : isToday ? '<span class="dot"></span>TODAY' : "NEXT UP · " + day.replace(" · ","");
+    $("tonight").innerHTML = `<div class="k ${isToday?"":"next"}">${k}</div><h2>${esc(x.label||x.name)}</h2>
+      <div class="w">${isToday?"":day.charAt(0)+day.slice(1).toLowerCase()}${fmtT(x.s)}${x.e>x.s?" – "+fmtT(x.e):""} · ${esc(where(x))}</div>
+      <div class="acts">${x.online ? `<a class="btn primary" href="tel:${tel}">Call in</a>` : x.stream ? `<a class="btn primary" href="${CFG.site_url}/watch/">Watch live</a><a class="btn" href="${maps}" target="_blank" rel="noopener">Directions</a>` : `<a class="btn primary" href="${maps}" target="_blank" rel="noopener">Directions</a>`}
+      ${isToday ? `<a class="btn" href="${link("checkin")}" target="_blank" rel="noopener">Self check-in</a>` : ""}</div>`;
+  } else $("tonight").style.display = "none";
+  // Monday to Sunday
+  const d0 = new Date(W(today)), dow = (d0.getUTCDay()+6)%7, mon = d0.getTime() - dow*864e5;
+  const sun = mon + 6*864e5;
+  $("sub").textContent = new Date(mon).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"}) + " – " +
+    new Date(sun).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"});
+  let rows = "";
+  for (let i=0;i<7;i++){
+    const dms = mon + i*864e5, k = iso(dms), evs = ALL.filter(y => iso(y.s) === k);
+    if (!evs.length) continue;
+    rows += `<div class="day ${k===today?"today":""} ${k<today?"past":""}"><div class="dt"><span>${new Date(dms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short"}).toUpperCase()}</span><b>${new Date(dms).getUTCDate()}</b></div>
+      <div class="evs">${evs.map(y=>`<div class="ev"><b>${fmtT(y.s)}</b><div><span class="nm">${y.special?"★ ":""}${esc(y.label||y.name)}</span><em>${esc(where(y))}</em></div></div>`).join("")}</div></div>`;
+  }
+  $("week").innerHTML = rows || `<p class="empty">No meetings found this week.</p>`;
+}
+const R = CFG.radio || [];
+if (R.length) {
+  $("radioh").textContent = "On the radio · " + (CFG.radio_name || "Radio");
+  $("radio").innerHTML = R.map(r => `<div class="r"><b>${esc(r.day)} ${esc(r.time)}</b><span>${esc(r.name)}</span></div>`).join("");
+} else { $("radioh").style.display = $("radio").style.display = "none"; }
+$("all").onclick = () => {
+  const now = wallNow(), xs = ALL.filter(x => x.s > now && x.s < now + 7*864e5);
+  const f = s => new Date(W(s)).toISOString().replace(/[-:]/g,"").slice(0,15);
+  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VA Central Assembly//This Week//EN", ...xs.flatMap(x => ["BEGIN:VEVENT",`UID:${f(x.start)}-${x.name.replace(/\W/g,"")}@vacentral`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART;TZID=${TZ}:${f(x.start)}`,`DTEND;TZID=${TZ}:${f(x.end)}`,`SUMMARY:${x.label||x.name}`,`LOCATION:${(x.online?"Teleconference "+CFG.teleconference:CFG.address).replace(/,/g,"\\,")}`,"END:VEVENT"]), "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body],{type:"text/calendar"})); a.download = "va-central-this-week.ics"; a.click(); toast(`${xs.length} meetings ready for your calendar`);
+};
+$("pic").href = CFG.site_url + "/weekly/";
+render(); setInterval(render, 60000);
+</script>
+</body>
+</html>

@@ -40,13 +40,12 @@
 .empty{color:var(--mute);margin:16px 18px}
 </style>
 </head>
-<body>
+<body data-callcard>
 <div class="wrap">
   <div class="glow"></div>
   <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>News</b></div></div>
   <div class="head"><div class="kicker">WHAT'S HAPPENING</div><h1>News &amp; announcements</h1><p id="sub"></p></div>
   <div id="list"></div>
-  <div class="card week" id="week"></div>
   <div class="foot">Updated automatically · old announcements disappear by themselves</div>
 </div>
 <div class="toast" id="toast"></div>
@@ -73,24 +72,6 @@ function render(){
     : `<p class="empty">No announcements right now. Check back soon.</p>`;
   document.querySelectorAll("[data-share]").forEach(b => b.onclick = () => { const n = live[+b.dataset.share];
     shareIt({title:n.title, text:`${n.title} — ${n.details} (VA Central Assembly)`, url: /^https?:/.test(n.link) ? n.link : CFG.site_url + "/news/"}); });
-  // this week, Monday to Sunday
-  const now = new Date(wallNow()), dow = (now.getUTCDay()+6)%7, mon = new Date(now.getTime() - dow*864e5);
-  const fmtT = s => { const [h,m] = s.split(":").map(Number); return `${(h%12)||12}${m?":"+String(m).padStart(2,"0"):""} ${h<12?"AM":"PM"}`; };
-  let rows = "";
-  for (let i=0;i<7;i++){
-    const day = new Date(mon.getTime()+i*864e5), iso = day.toISOString().slice(0,10), wd = day.getUTCDay();
-    const evs = CFG.weekly.filter(w=>w.day===wd).map(w=>({t:w.start,n:w.name,w:w.where}))
-      .concat(CFG.special.filter(s=>s.start.slice(0,10)===iso).map(s=>({t:s.start.slice(11,16),n:"★ "+s.name,w:s.where})))
-      .sort((a,b)=>a.t.localeCompare(b.t));
-    if (!evs.length) continue;
-    rows += `<div class="day ${iso===todayISO()?"today":""}"><div class="dt"><span>${day.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short"}).toUpperCase()}</span><b>${day.getUTCDate()}</b></div>
-      <div>${evs.map(e=>`<div class="ev"><b>${fmtT(e.t)}</b> · ${esc(e.n)} <em>${esc(e.w)}</em></div>`).join("")}</div></div>`;
-  }
-  $("week").innerHTML = `<h3>This week<small>Teleconference: <a href="tel:${CFG.teleconference.replace(/\D/g,"")}">${CFG.teleconference}</a></small></h3>${rows}`;
-  // iPhone app: calls can't start from inside this box; the News app page has a built-in call card at the top
-  if (typeof NATIVE !== "undefined" && NATIVE && EMBED && /iPhone|iPad|iPod/.test(navigator.userAgent))
-    document.querySelectorAll('a[href^="tel:"]').forEach(a => { a.removeAttribute("href");
-      if (a.classList.contains("btn")) { a.textContent = "Use the call button at the top"; a.classList.remove("primary"); } });
 }
 render();
 </script>

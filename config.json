@@ -108,5 +108,18 @@
     "/plan/": "https://vaapoc.chmeetings.com/public/pages/258359",
     "/season/": "https://vaapoc.chmeetings.com/public/pages/258370"
   },
-  "goatcounter": "vacentral"
+  "goatcounter": "vacentral",
+  "radio": [
+    {
+      "day": "WED",
+      "time": "11 AM – 1 PM",
+      "name": "Wednesday Prayer Meeting"
+    },
+    {
+      "day": "FRI",
+      "time": "10 PM – 12 AM",
+      "name": "Friday Prayer Service"
+    }
+  ],
+  "radio_name": "Mighty FM"
 }
