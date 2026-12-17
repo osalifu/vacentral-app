@@ -49,6 +49,8 @@ body{padding:4px 0 6px}
 .ss b{width:62px;flex:none;color:#fff;font:800 13px Inter,-apple-system,sans-serif}.ss span{flex:1;min-width:0;font:600 13px Inter,-apple-system,sans-serif;color:#e6e9f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ss em{display:block;font-style:normal;color:#9aa3bd;font-size:11.5px;font-weight:500;margin-top:1px;overflow:hidden;text-overflow:ellipsis}
 .ss .r.on{box-shadow:inset 0 0 0 1px #3DDC84}.ss .live{flex:none;font:800 9px Inter,-apple-system,sans-serif;letter-spacing:.12em;color:#06140c;background:#3DDC84;padding:2px 6px;border-radius:5px}
+.pl{height:min(calc((100vw - 24px) * .5625), 236px);background:#000;flex:none}.pl iframe{width:100%;height:100%;border:0;display:block}
+.dotl{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b5c;margin-right:7px;vertical-align:1px;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.3}}
 .backpill,.appbar{display:none!important}
 </style>
 </head>
@@ -69,7 +71,16 @@ const fmtD = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekd
 // a meeting that repeats in the calendar (the weekly ones show up 8-9 times in 60 days) is not special; up to 3 (a Fri-Sun convention) is
 const count = {}; EVENTS.forEach(e => count[e.name] = (count[e.name]||0) + 1);
 const IPHONE_APP = typeof NATIVE !== "undefined" && NATIVE && /iPhone|iPad|iPod/.test(navigator.userAgent);
-let keyNow = "";
+let keyNow = "", playing = false;
+// Watch live plays the stream right here in the card, so people stay in the app (a link would open YouTube outside it)
+function play(x, i){
+  const now = wallNow(), open = x.conv ? now >= x.s0 : now >= x.s - 15*60e3;
+  if (!open || now >= x.e) return toast(now >= x.e ? "This service has ended" : `Live from ${fmtD(x.s)} at ${fmtT(x.s)}`);
+  playing = true;
+  $("c" + i).innerHTML = `<div class="pl"><iframe src="https://www.youtube.com/embed/live_stream?channel=${CFG.channel_id}&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="bd"><div class="when"><span class="dotl"></span>LIVE · ${esc(x.label||x.name)}</div><p>${esc(x.sub||"")}</p>
+    <div class="acts"><button class="b" data-close="1">✕ Close video</button><button class="b" data-inv="${i}">↗ Invite a friend</button></div></div>`;
+}
 
 function pick(now){
   const fast = [];
@@ -117,7 +128,7 @@ function convCard(x, i, now){
   return `<div class="sp" id="c${i}"><div class="art ${easter?"easter":"fast"}">${easter?'<div class="sunr"></div>'+CROSS:'<div class="glow"></div>'}<span class="kick">${esc(kick)}</span>
     <div class="big">Day ${d}<small> of ${x.n}</small></div><div class="seg ${easter?"c3":""}">${seg}</div></div><div class="bd">
     <div class="when">${fmtD(date)} · ${esc(label)}</div><div class="ss n${rows.length}">${list}</div>
-    <div class="acts">${x.stream ? `<a class="b w" href="${esc("https://www.youtube.com/channel/" + CFG.channel_id + "/live")}">▶ Watch live</a>` : ""}<button class="b" data-inv="${i}">↗ Invite a friend</button></div></div></div>`;
+    <div class="acts">${x.stream ? `<button class="b w" data-live="${i}">▶ Watch live</button>` : ""}<button class="b" data-inv="${i}">↗ Invite a friend</button></div></div></div>`;
 }
 function fastCard(x, i, now){
   const d = dayOf(x, now), v = (FAST.verses||[])[d-1] || {}, last = d === x.n;
@@ -130,6 +141,7 @@ function fastCard(x, i, now){
     <div class="acts"><a class="b w" href="${esc(link("prayer"))}">🙏 Prayer request</a><button class="b" data-verse="${i}">↗ Share today's verse</button></div></div></div>`;
 }
 function render(){
+  if (playing) return;
   const now = wallNow(), xs = pick(now);
   const key = xs.map(x => x.s + x.name + ((x.fast || x.conv) && now >= (x.s0 ?? x.s) ? "d" + dayOf(x, now) + "m" + Math.floor(now/6e5) : "")).join("|");
   if (key === keyNow){ xs.forEach((x,i) => { const c = document.querySelector(`#c${i} .cd`); if (c) c.outerHTML = cd(x, now); }); return; }
@@ -138,7 +150,7 @@ function render(){
     if (x.fast && now >= x.s) return fastCard(x, i, now);
     if (x.conv && now >= x.s0) return convCard(x, i, now);
     const end = x.e - x.s > 3*3600e3 || new Date(x.e).getUTCDate() !== new Date(x.s).getUTCDate() ? " – " + fmtT(x.e) : "";
-    const first = IPHONE_APP ? (x.stream ? `<a class="b w" href="${esc("https://www.youtube.com/channel/" + CFG.channel_id + "/live")}">▶ Watch live</a>` : `<a class="b w" href="${esc(x.url || link("checkin"))}">Details</a>`)
+    const first = IPHONE_APP ? (x.stream ? `<button class="b w" data-live="${i}">▶ Watch live</button>` : `<a class="b w" href="${esc(x.url || link("checkin"))}">Details</a>`)
                              : `<button class="b w" data-rem="${i}">🔔 Remind me</button>`;
     return `<div class="sp" id="c${i}">${art(x)}<div class="bd">
       <div class="when">${x.fast || x.conv ? fmtD(x.s0 ?? x.s) + " – " + fmtD(x.e - 864e5) : fmtD(x.s) + " · " + fmtT(x.s) + end}</div><h4>${esc(x.label||x.name)}</h4><p>${esc(x.sub || x.where || "")}</p>
@@ -148,6 +160,8 @@ function render(){
   $("dots").innerHTML = xs.length > 1 ? xs.map((_,i) => `<i class="${i?"":"on"}"></i>`).join("") : "";
   $("car").onclick = e => {
     const r = e.target.closest("[data-rem]"), v = e.target.closest("[data-inv]"), q = e.target.closest("[data-verse]");
+    const lv = e.target.closest("[data-live]"); if (lv) return play(xs[lv.dataset.live], lv.dataset.live);
+    if (e.target.closest("[data-close]")){ playing = false; keyNow = ""; return render(); }
     if (q){ const x = xs[q.dataset.verse], d = dayOf(x, wallNow()), vv = (FAST.verses||[])[d-1] || {};
       shareIt({title:`${x.name} · Day ${d}`, text:`${x.name} · Day ${d} of ${x.n}${vv.text ? `\n“${vv.text}” ${vv.ref} (KJV)` : ""}\nPray with VA Central Assembly:`, url: CFG.site_url + "/watch/"}); }
     if (r){ const x = xs[r.dataset.rem]; ics(x.start, x.end, (x.label||x.name) + " · VA Central Assembly", x.where, x.url || CFG.site_url + "/watch/"); }
