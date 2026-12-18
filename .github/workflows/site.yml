@@ -10,7 +10,7 @@ concurrency: {group: pages, cancel-in-progress: false}
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    environment: {name: github-pages, url: "${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,5 +31,19 @@ jobs:
           if ! git diff --cached --quiet; then git commit -qm "Update data" && git pull -q --rebase && git push -q; fi
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}
-      - id: deploy
+      # GitHub sometimes can't see the just-uploaded files for a few seconds
+      # ("No artifacts named github-pages"). Try again after a short wait.
+      - id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 30
+      - id: deploy3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
