@@ -6,7 +6,8 @@
   "until": "2027-01-01",
   "link": "https://osalifu.github.io/vacentral-app/watch/",
   "button": "Watch live",
-  "pinned": true
+  "pinned": true,
+  "img": "https://osalifu.github.io/vacentral-app/flyers/crossover-26.jpg"
  },
  {
   "title": "Christmas Sunday services",
@@ -15,7 +16,8 @@
   "until": "2026-12-27",
   "link": "",
   "button": "Learn more",
-  "pinned": false
+  "pinned": false,
+  "img": ""
  },
  {
   "title": "Weekly teleconference meetings",
@@ -24,6 +26,7 @@
   "until": "2027-12-31",
   "link": "tel:9517999913",
   "button": "Call in",
-  "pinned": false
+  "pinned": false,
+  "img": ""
  }
 ]
