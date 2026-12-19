@@ -52,6 +52,19 @@ body{padding:4px 0 6px}
 .pl{height:min(calc((100vw - 24px) * .5625), 236px);background:#000;flex:none}.pl iframe{width:100%;height:100%;border:0;display:block}
 .dotl{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b5c;margin-right:7px;vertical-align:1px;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.3}}
 .backpill,.appbar{display:none!important}
+.car.multi .sp{width:calc(100% - 30px)}
+.art.xmas{background:radial-gradient(240px 130px at 50% 115%,rgba(245,197,66,.35),transparent),linear-gradient(120deg,#7a1020 0%,#3b0a10 48%,#0f3d24 100%)}
+.art.xmas{text-decoration:none;display:grid}.art.xmas .kick{background:#F5C542}
+.art .go{position:absolute;right:12px;bottom:9px;font:800 10.5px Inter,-apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:20px;z-index:1}
+.h4l{text-decoration:none;color:inherit}
+.msg{margin-top:3px;color:#e9e2cf;font:italic 500 13.5px/1.35 'Playfair Display',Georgia,serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.msg em{font:700 10px Inter,-apple-system,sans-serif;font-style:normal;letter-spacing:.1em;color:#D4B46A;text-transform:uppercase}
+.cd.now.xm{background:linear-gradient(90deg,rgba(214,40,57,.25),rgba(31,111,67,.25));color:#F5C542}
+a.b{text-decoration:none;text-align:center}.h4l h4 span{color:#F5C542}
+.art.xmas .big{color:#fff3d6;margin-top:2px;font-size:44px;text-shadow:0 0 26px rgba(245,197,66,.55)}
+.art.xmas .star{position:absolute;top:8px;right:14px;font-size:24px;color:#F5C542;text-shadow:0 0 18px #F5C542}
+.art.xmas .snow{position:absolute;inset:0}.art.xmas .snow i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:fall 7s linear infinite}
+.art.xmas .snow i:nth-child(3n){width:2px;height:2px;animation-duration:9s}.art.xmas .snow i:nth-child(4n){animation-duration:5.5s}
+@keyframes fall{from{transform:translateY(-12px)}to{transform:translateY(130px)}}
 </style>
 </head>
 <body>
@@ -93,13 +106,15 @@ function pick(now){
     return {...c, conv:true, s0:d0, n, sub:c.theme || c.sub || n + "-day convention", where:c.where || "In person & live", stream:c.stream !== false,
             start:at(ss[0], ss[0].time), end:at(last, last.end || last.time)}; });
   const mine = n => CONVS.some(c => n.toLowerCase().includes(c.name.toLowerCase()));   // the same convention in the ChMeetings calendar: show it once
-  const sp = [...EVENTS.filter(e => count[e.name] <= 3 && !mine(e.name)), ...(CFG.special||[]), ...fast, ...conv]
-    .map(e => ({...e, s:e.fast ? e.s0 : W(e.start), e:e.fast || e.conv ? e.s0 + e.n*864e5 : W(e.end), special:true})).filter(x => x.e > now).sort((a,b) => a.s-b.s).slice(0, 5);
+  const sp = [...EVENTS.filter(e => count[e.name] <= 3 && !mine(e.name)), ...(CFG.special||[]), ...(CFG.coming_up||[]), ...fast, ...conv]
+    .map(e => ({...e, s:e.fast ? e.s0 : W(e.start), e:e.fast || e.conv ? e.s0 + e.n*864e5 : W(e.end), special:true})).filter(x => x.e > now).sort((a,b) => a.s-b.s)
+    .filter((x,i,a) => !x.group || a.findIndex(y => y.group === x.group) === i).slice(0, 5);   // a group (e.g. the Christmas Sundays) shows only its next date
   if (sp.length) return sp;
   const sun = EVENTS.map(e => ({...e, s:W(e.start), e:W(e.end)})).filter(x => x.stream && x.e > now && new Date(x.s).getUTCDay() === 0).sort((a,b) => a.s-b.s)[0];
   return sun ? [sun] : [];
 }
 function art(x){
+  if (x.art === "christmas") return `<a class="art xmas" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top>${x.page_label?`<span class="go">${esc(x.page_label)} ›</span>`:""}<div class="snow">${"<i></i>".repeat(18)}</div><span class="kick">${esc(x.kick||"CHRISTMAS")}</span><div class="star">★</div><div class="big">Christmas</div><div class="sparks">✦ &nbsp; ✧ &nbsp; ✦</div></a>`;
   if (x.img) return `<div class="art img" style="background-image:url('${esc(x.img)}');${x.imgpos?`background-position:${esc(x.imgpos)};`:""}${x.imgsize?`background-size:${esc(x.imgsize)};background-repeat:no-repeat;background-color:#3a0a3f;`:""}"><span class="kick">${x.special?"SPECIAL":"THIS SUNDAY"}</span></div>`;
   const d = new Date(x.s);
   if (x.conv){ const easter = /easter/i.test(x.name);
@@ -140,26 +155,39 @@ function fastCard(x, i, now){
     <div class="pr"><span>🕊 Today's prayer</span><b>${esc(FAST.times || "See announcements")}</b></div>
     <div class="acts"><a class="b w" href="${esc(link("prayer"))}">🙏 Prayer request</a><button class="b" data-verse="${i}">↗ Share today's verse</button></div></div></div>`;
 }
+function dayCard(x, i, now){
+  const on = now >= x.s;
+  return `<div class="sp" id="c${i}">${art(x)}<div class="bd">
+    <div class="when">${fmtD(x.s)} · ${esc(x.kick||x.name)}</div>
+    <a class="h4l" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top><h4>${on ? "Merry Christmas" : esc(x.name)} <span>›</span></h4></a>
+    <div class="msg">“${esc(x.msg)}” <em>${esc(x.msg_ref)}</em></div>
+    ${on ? `<div class="cd now xm">🎄 TODAY · CHRIST IS BORN 🎄</div>` : cd(x, now)}
+    <div class="acts"><a class="b w" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top>🎄 ${esc(x.page_label||"Open")}</a><button class="b" data-greet="${i}">↗ Send a greeting</button></div></div></div>`;
+}
 function render(){
   if (playing) return;
   const now = wallNow(), xs = pick(now);
-  const key = xs.map(x => x.s + x.name + ((x.fast || x.conv) && now >= (x.s0 ?? x.s) ? "d" + dayOf(x, now) + "m" + Math.floor(now/6e5) : "")).join("|");
-  if (key === keyNow){ xs.forEach((x,i) => { const c = document.querySelector(`#c${i} .cd`); if (c) c.outerHTML = cd(x, now); }); return; }
+  const key = xs.map(x => x.s + x.name + (x.day && now >= x.s ? "on" : "") + ((x.fast || x.conv) && now >= (x.s0 ?? x.s) ? "d" + dayOf(x, now) + "m" + Math.floor(now/6e5) : "")).join("|");
+  if (key === keyNow){ xs.forEach((x,i) => { const c = document.querySelector(`#c${i} .cd`); if (c && !(x.day && now >= x.s)) c.outerHTML = cd(x, now); }); return; }
   keyNow = key;
+  $("car").classList.toggle("multi", xs.length > 1);
   $("car").innerHTML = xs.map((x,i) => {
     if (x.fast && now >= x.s) return fastCard(x, i, now);
     if (x.conv && now >= x.s0) return convCard(x, i, now);
+    if (x.day) return dayCard(x, i, now);
     const end = x.e - x.s > 3*3600e3 || new Date(x.e).getUTCDate() !== new Date(x.s).getUTCDate() ? " – " + fmtT(x.e) : "";
     const first = IPHONE_APP ? (x.stream ? `<button class="b w" data-live="${i}">▶ Watch live</button>` : `<a class="b w" href="${esc(x.url || link("checkin"))}">Details</a>`)
                              : `<button class="b w" data-rem="${i}">🔔 Remind me</button>`;
     return `<div class="sp" id="c${i}">${art(x)}<div class="bd">
-      <div class="when">${x.fast || x.conv ? fmtD(x.s0 ?? x.s) + " – " + fmtD(x.e - 864e5) : fmtD(x.s) + " · " + fmtT(x.s) + end}</div><h4>${esc(x.label||x.name)}</h4><p>${esc(x.sub || x.where || "")}</p>
+      <div class="when">${x.fast || x.conv ? fmtD(x.s0 ?? x.s) + " – " + fmtD(x.e - 864e5) : fmtD(x.s) + " · " + fmtT(x.s) + end}</div>${x.page?`<a class="h4l" href="${esc(CFG.site_url + x.page)}" data-top><h4>${esc(x.label||x.name)} <span>›</span></h4></a>`:`<h4>${esc(x.label||x.name)}</h4>`}<p>${esc(x.sub || x.where || "")}</p>
       ${cd(x, now)}<span class="tag">${esc(x.fast ? "All members · every day" : x.conv ? x.where : x.stream ? "In person & live" : x.online ? "Teleconference" : x.where || "In person")}</span>
       <div class="acts">${first}<button class="b" data-inv="${i}">↗ Invite a friend</button></div></div></div>`;
   }).join("");
+  document.querySelectorAll(".art.xmas .snow i").forEach((d,k) => { d.style.left = (k*53 % 100) + "%"; d.style.animationDelay = (-(k*0.83 % 7)) + "s"; });
   $("dots").innerHTML = xs.length > 1 ? xs.map((_,i) => `<i class="${i?"":"on"}"></i>`).join("") : "";
   $("car").onclick = e => {
     const r = e.target.closest("[data-rem]"), v = e.target.closest("[data-inv]"), q = e.target.closest("[data-verse]");
+    const g = e.target.closest("[data-greet]"); if (g){ const x = xs[g.dataset.greet]; return shareIt({title:"Merry Christmas", text:x.greet, url: CFG.site_url + (x.page||"/season/")}); }
     const lv = e.target.closest("[data-live]"); if (lv) return play(xs[lv.dataset.live], lv.dataset.live);
     if (e.target.closest("[data-close]")){ playing = false; keyNow = ""; return render(); }
     if (q){ const x = xs[q.dataset.verse], d = dayOf(x, wallNow()), vv = (FAST.verses||[])[d-1] || {};
@@ -169,7 +197,7 @@ function render(){
       shareIt({title:"Join me at VA Central Assembly", text: x.fast || x.conv ? `Join me for ${x.name}, ${fmtD(x.s0 ?? x.s)} – ${fmtD(x.e - 864e5)}, with VA Central Assembly:` : `Join me for ${x.label||x.name}, ${fmtD(x.s)} at ${fmtT(x.s)} ET${x.stream ? ", in person at " + CFG.address + " or live online" : ""}:`, url: x.url || CFG.site_url + "/watch/"}); }
   };
 }
-$("car").addEventListener("scroll", () => { const i = Math.round($("car").scrollLeft / $("car").clientWidth);
+$("car").addEventListener("scroll", () => { const c1 = $("car").firstElementChild, i = c1 ? Math.round($("car").scrollLeft / (c1.offsetWidth + 10)) : 0;
   document.querySelectorAll("#dots i").forEach((d,j) => d.classList.toggle("on", i === j)); }, {passive:true});
 render(); setInterval(render, 30000);
 </script>

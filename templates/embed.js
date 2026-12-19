@@ -29,6 +29,11 @@ if (EMBED) {
     }
     if (!/^https?:/.test(a.href) || a.hasAttribute("download")) return;
     const h = a.href;
+    if (a.hasAttribute("data-top")) {   // open as a full app page, not inside this box
+      const ap = isOwn(h) ? appPage(h) : h;
+      if (WEBAPP) { e.preventDefault(); top.location.href = ap || h; return; }
+      a.setAttribute("href", ap || h); a.target = "_top"; a.removeAttribute("rel"); return;   // phone: the real tap navigates the whole app
+    }
     if (WEBAPP) {
       const ap = isOwn(h) ? appPage(h) : "";
       if (ap) { e.preventDefault(); top.location.href = ap; return; }

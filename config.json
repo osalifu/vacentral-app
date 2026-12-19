@@ -703,5 +703,20 @@
       },
       "join_link": "https://vaapoc.chmeetings.com/forms/E348F75826C12F02"
     }
+  ],
+  "coming_up": [
+    {
+      "name": "Christmas Day",
+      "day": true,
+      "start": "2026-12-25T00:00",
+      "end": "2026-12-26T00:00",
+      "art": "christmas",
+      "kick": "CHRISTMAS DAY",
+      "page": "/season/",
+      "page_label": "Christmas page",
+      "msg": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
+      "msg_ref": "Luke 2:11",
+      "greet": "Merry Christmas! “For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” Luke 2:11 (KJV). With love from VA Central Assembly."
+    }
   ]
 }
