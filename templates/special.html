@@ -126,7 +126,7 @@ function pick(now){
   return sun ? [sun] : [];
 }
 function art(x){
-  if (x.art === "christmas") return `<a class="art xmas" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top>${x.page_label?`<span class="go">${esc(x.page_label)} ›</span>`:""}<div class="snow">${"<i></i>".repeat(18)}</div><span class="kick">${esc(x.kick||"CHRISTMAS")}</span><div class="star">★</div><div class="big">Christmas</div><div class="sparks">✦ &nbsp; ✧ &nbsp; ✦</div></a>`;
+  if (x.art === "christmas") return `<a class="art xmas" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top>${x.page_label?`<span class="go">${esc(x.page_label)} ${PHONE_APP?"↓":"›"}</span>`:""}<div class="snow">${"<i></i>".repeat(18)}</div><span class="kick">${esc(x.kick||"CHRISTMAS")}</span><div class="star">★</div><div class="big">Christmas</div><div class="sparks">✦ &nbsp; ✧ &nbsp; ✦</div></a>`;
   if (x.img) return `<div class="art img" style="background-image:url('${esc(x.img)}');${x.imgpos?`background-position:${esc(x.imgpos)};`:""}${x.imgsize?`background-size:${esc(x.imgsize)};background-repeat:no-repeat;background-color:#3a0a3f;`:""}"><span class="kick">${x.special?"SPECIAL":"THIS SUNDAY"}</span></div>`;
   const d = new Date(x.s);
   if (x.conv){ const easter = /easter/i.test(x.name);
@@ -174,7 +174,7 @@ function dayCard(x, i, now){
     <a class="h4l" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top data-in="${i}"><h4>${on ? "Merry Christmas" : esc(x.name)} <span>›</span></h4></a>
     <div class="msg">“${esc(x.msg)}” <em>${esc(x.msg_ref)}</em></div>
     ${on ? `<div class="cd now xm">🎄 TODAY · CHRIST IS BORN 🎄</div>` : cd(x, now)}
-    <div class="acts"><a class="b w" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top data-in="${i}">🎄 ${esc(x.page_label||"Open")}</a><button class="b" data-greet="${i}">↗ Send a greeting</button></div></div></div>`;
+    <div class="acts"><a class="b w" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top data-in="${i}">🎄 ${esc(x.page_label||"Open")}${PHONE_APP?" ↓":""}</a><button class="b" data-greet="${i}">↗ Send a greeting</button></div></div></div>`;
 }
 // iPhone app: open the season page's content right here (scrollable), with a Back button
 function inside(i){
@@ -192,10 +192,12 @@ function inside(i){
     <div class="acts" style="margin:12px 0 4px"><button class="b w" data-close="1">‹ Back to Coming Up</button></div></div></div>`;
   c.querySelector(".isc").scrollTop = 0;
 }
-window.addEventListener("click", e => {   // runs before embed.js: on any phone keep people in the app
-  const a = e.target.closest("[data-in]"); if (!a || !EMBED) return;
-  if (WEBAPP && !/iPhone|iPad|iPod|Android/.test(navigator.userAgent)) return;   // computer: open the full page
-  e.preventDefault(); e.stopImmediatePropagation(); inside(+a.dataset.in);
+// Phones: the app sends any link that leaves this box to Safari, so the Christmas page is opened by the
+// app's own banner card right under Coming Up; here a tap just points to it. Computers open the full page.
+const PHONE_APP = EMBED && !(WEBAPP && !/iPhone|iPad|iPod|Android/.test(navigator.userAgent));
+window.addEventListener("click", e => {   // runs before embed.js
+  const a = e.target.closest("[data-in],.art.xmas"); if (!a || !PHONE_APP) return;
+  e.preventDefault(); e.stopImmediatePropagation(); toast("Tap the Christmas banner just below ↓");
 }, true);
 function render(){
   if (playing) return;
