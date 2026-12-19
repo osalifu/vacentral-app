@@ -145,5 +145,552 @@
       "last_label": "HE IS RISEN",
       "sessions": []
     }
+  ],
+  "ministries_csv": "",
+  "ministries": [
+    {
+      "slug": "men",
+      "name": "Men's Ministry",
+      "motto": "“Men of God, be strong in the Lord”",
+      "accent": "#7FB2FF",
+      "deep": "#0f2c63",
+      "art": "shield",
+      "about": "The Men's Ministry educates Apostolic men in their mission, privilege and responsibility, giving insights into specific areas of service through the local church to their community, state, nation and the world.",
+      "leaders": [
+        {
+          "name": "Steve Sarfo",
+          "role": "Leader",
+          "photo": "men.jpg"
+        }
+      ],
+      "meet": {
+        "match": "Men's Movement",
+        "label": "Men's Movement"
+      },
+      "videos": "godly men|men in your life|men's mo",
+      "join": "Join the brotherhood",
+      "feature": {
+        "kind": "challenge",
+        "label": "This week's challenge",
+        "weeks": [
+          [
+            "Pray with your family before bed every night this week.",
+            "Joshua 24:15"
+          ],
+          [
+            "Read one chapter of Proverbs each morning, the one that matches the date.",
+            "Proverbs 1:5"
+          ],
+          [
+            "Call a brother you have not spoken to in a month. Ask how you can pray for him.",
+            "Galatians 6:2"
+          ],
+          [
+            "Bless your wife or mother with one act of service she does not expect.",
+            "Ephesians 5:25"
+          ],
+          [
+            "Fast one meal this week and use the time to pray for the church.",
+            "Matthew 6:17-18"
+          ],
+          [
+            "Sit with your children and ask what God is teaching them.",
+            "Proverbs 22:6"
+          ],
+          [
+            "Keep your word on every small promise this week.",
+            "Matthew 5:37"
+          ],
+          [
+            "Invite one man to church or to the Thursday call.",
+            "John 1:41"
+          ],
+          [
+            "Speak no complaint for seven days. Give thanks instead.",
+            "Philippians 2:14"
+          ],
+          [
+            "Write down three things God has done for you this year and share one.",
+            "Psalm 103:2"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    },
+    {
+      "slug": "women",
+      "name": "Women's Ministry",
+      "motto": "Deepening the spiritual life of women through prayer and fellowship",
+      "accent": "#FF9DB8",
+      "deep": "#5c1a33",
+      "art": "bloom",
+      "about": "The Women's Ministry seeks to deepen the spiritual life of women in the church by meeting together for prayer and fellowship, entering into intercession on behalf of the divine purpose, and working among women under the direction of the leaders.",
+      "leaders": [
+        {
+          "name": "Dcns. Beatrice Adomako",
+          "role": "Leader",
+          "photo": "women.jpg"
+        }
+      ],
+      "meet": {
+        "match": "Women's Movement",
+        "label": "Women's Movement"
+      },
+      "videos": "women",
+      "join": "Pray with us",
+      "feature": {
+        "kind": "focus",
+        "label": "This week we pray for",
+        "weeks": [
+          [
+            "Our children and their schools",
+            "Isaiah 54:13"
+          ],
+          [
+            "Marriages in our church family",
+            "Ecclesiastes 4:12"
+          ],
+          [
+            "Those who are sick or recovering",
+            "James 5:15"
+          ],
+          [
+            "Our pastors and their families",
+            "1 Thessalonians 5:12-13"
+          ],
+          [
+            "Single mothers and widows",
+            "Psalm 68:5"
+          ],
+          [
+            "Jobs, careers and business for our members",
+            "Deuteronomy 8:18"
+          ],
+          [
+            "Peace for our nations, here and back home",
+            "1 Timothy 2:1-2"
+          ],
+          [
+            "Women who have drifted from church",
+            "Luke 15:4"
+          ],
+          [
+            "Our young women and their future",
+            "Jeremiah 29:11"
+          ],
+          [
+            "Revival in our assembly",
+            "Habakkuk 3:2"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    },
+    {
+      "slug": "brothers",
+      "name": "Brothers Network",
+      "motto": "Brothers Network · “Men in God's Image”",
+      "accent": "#6FD6C8",
+      "deep": "#0e3f3c",
+      "art": "rings",
+      "about": "A group of purposeful men committed to being fully devoted followers of Jesus Christ. God is our passion and growing in Him our purpose. We build each other up as loving and godly men, empowered by the Word and the Holy Spirit to be Christ-like servants in our homes, church, careers and community.",
+      "leaders": [
+        {
+          "name": "Kwame Korankye",
+          "role": "Leader",
+          "photo": "brothers.jpg"
+        }
+      ],
+      "meet": {
+        "match": "Sunday International Service",
+        "label": "Worship together",
+        "where": "Church · 8002 Haute Court"
+      },
+      "videos": "brothers",
+      "join": "Become a brother",
+      "feature": {
+        "kind": "challenge",
+        "label": "Brother to brother",
+        "weeks": [
+          [
+            "Set one goal for 2027 and tell a brother, so he can hold you to it.",
+            "Proverbs 27:17"
+          ],
+          [
+            "Pray for your future or present wife by name every day this week.",
+            "Proverbs 18:22"
+          ],
+          [
+            "Give one hour to serve at church or in your community.",
+            "Mark 10:45"
+          ],
+          [
+            "Read the book of James this week, one chapter a day.",
+            "James 1:22"
+          ],
+          [
+            "Check on a brother who missed church last Sunday.",
+            "Hebrews 10:24-25"
+          ],
+          [
+            "Put your phone away for the first 30 minutes of every morning. Pray instead.",
+            "Psalm 5:3"
+          ],
+          [
+            "Save something this week, even if it is small.",
+            "Proverbs 21:20"
+          ],
+          [
+            "Speak a word of encouragement to three people.",
+            "1 Thessalonians 5:11"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    },
+    {
+      "slug": "sisters",
+      "name": "Sisters Network",
+      "motto": "“Sisters… for Life” · “Transform… to Impact”",
+      "accent": "#E7B6FF",
+      "deep": "#45195e",
+      "art": "crown",
+      "about": "A subsidiary of the Women's Ministry for young professional and aspiring professional women who want to reach their full potential as Christians. Created by women for women to foster godliness and maturity. We are sisters, and as sisters we support each other and fix each other's crown, always alert and prepared in prayer and the study of the Bible, like the five wise virgins.",
+      "leaders": [
+        {
+          "name": "Linda Tetteh",
+          "role": "Director",
+          "photo": "sisters.jpg"
+        }
+      ],
+      "meet": {
+        "match": "Sisters Network",
+        "label": "Sisters Network"
+      },
+      "videos": "sisters network",
+      "join": "Join the sisterhood",
+      "feature": {
+        "kind": "challenge",
+        "label": "Fix a sister's crown",
+        "weeks": [
+          [
+            "Send a sister a voice note of encouragement this week.",
+            "Proverbs 31:26"
+          ],
+          [
+            "Keep your lamp full: 15 minutes of Bible and prayer before your day starts.",
+            "Matthew 25:4"
+          ],
+          [
+            "Celebrate a sister's win out loud.",
+            "Romans 12:15"
+          ],
+          [
+            "Share one career or business opportunity with the network.",
+            "Galatians 6:10"
+          ],
+          [
+            "Pray for a sister who is going through a hard season.",
+            "Ruth 1:16"
+          ],
+          [
+            "Write down your vision for 2027 and pray over it.",
+            "Habakkuk 2:2"
+          ],
+          [
+            "Invite one young woman to the next Sisters Network meeting.",
+            "Titus 2:3-5"
+          ],
+          [
+            "Rest one evening this week without guilt. Your strength is in Him.",
+            "Isaiah 30:15"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    },
+    {
+      "slug": "youth",
+      "name": "Youth Ministry",
+      "motto": "Advancing the spiritual life of all our young people",
+      "accent": "#FF8A5C",
+      "deep": "#5a1f0b",
+      "art": "flame",
+      "about": "The Apostolic Youth Ministry exists for the general interest and advancement of the spiritual life of all the young people in the church.",
+      "leaders": [
+        {
+          "name": "Jeffery Ntiamoah",
+          "role": "Director",
+          "photo": "youth.jpg"
+        }
+      ],
+      "meet": {
+        "match": "Sunday International Service",
+        "label": "Worship together",
+        "where": "Church · 8002 Haute Court"
+      },
+      "videos": "youth",
+      "join": "Join the youth",
+      "feature": {
+        "kind": "challenge",
+        "label": "This week's youth challenge",
+        "weeks": [
+          [
+            "Read one Psalm a day and post your favourite verse.",
+            "Psalm 119:9"
+          ],
+          [
+            "Bring a friend to church on Sunday.",
+            "John 4:29"
+          ],
+          [
+            "One day this week with no social media. Talk to God instead.",
+            "Psalm 46:10"
+          ],
+          [
+            "Thank a parent or guardian for something specific.",
+            "Exodus 20:12"
+          ],
+          [
+            "Learn one memory verse and say it to someone at church.",
+            "Psalm 119:11"
+          ],
+          [
+            "Do your schoolwork or job as if Jesus were your boss.",
+            "Colossians 3:23"
+          ],
+          [
+            "Pray for three classmates or coworkers by name.",
+            "1 Timothy 2:1"
+          ],
+          [
+            "Be the first to say hello to a new face on Sunday.",
+            "Romans 15:7"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    },
+    {
+      "slug": "children",
+      "name": "Children Ministry",
+      "motto": "Winning children for Christ, training them for life",
+      "accent": "#FFC35C",
+      "deep": "#7a3d0e",
+      "art": "dots",
+      "about": "The purpose of the Children's Movement is to win children for Christ and train them for responsible positions in the church and society, through teaching them sound scriptural truth.",
+      "leaders": [
+        {
+          "name": "Vivian Asadu",
+          "role": "Director",
+          "photo": "children.jpg"
+        }
+      ],
+      "meet": {
+        "match": "Sunday Twi Service",
+        "label": "Children's Church",
+        "where": "Church · during Second Service"
+      },
+      "videos": "children|kids",
+      "join": "Bring your child",
+      "feature": {
+        "kind": "memory",
+        "label": "This week's memory verse",
+        "weeks": [
+          [
+            "Ephesians 4:32",
+            "Who was kind to you today, and how can you be kind tomorrow?"
+          ],
+          [
+            "Psalm 119:105",
+            "What helps you find your way when you feel lost?"
+          ],
+          [
+            "1 John 4:19",
+            "How do you know God loves you?"
+          ],
+          [
+            "Philippians 4:13",
+            "What is something hard you want God to help you do?"
+          ],
+          [
+            "Psalm 56:3",
+            "What makes you afraid? Let's pray about it together."
+          ],
+          [
+            "Colossians 3:20",
+            "What is one way you can help at home this week?"
+          ],
+          [
+            "Psalm 118:24",
+            "What was the best part of your day?"
+          ],
+          [
+            "Proverbs 3:5",
+            "What does it mean to trust someone?"
+          ],
+          [
+            "Matthew 19:14",
+            "Why do you think Jesus loves children so much?"
+          ],
+          [
+            "1 Thessalonians 5:17",
+            "When are good times in your day to talk to God?"
+          ],
+          [
+            "Genesis 1:1",
+            "What is your favourite thing God made?"
+          ],
+          [
+            "John 3:16",
+            "Who can you tell about Jesus this week?"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    },
+    {
+      "slug": "music",
+      "name": "Music Ministry",
+      "motto": "“Sing unto the LORD a new song” · Psalm 96:1",
+      "accent": "#C9A2FF",
+      "deep": "#3a1f6b",
+      "art": "wave",
+      "about": "Dedicated young men and women committed to serving our church and community with their God-given talents. Our singers and instrumentalists work together to share the gospel of Jesus Christ through song, preparing the congregation for the sermon and leading us in praise and worship.",
+      "leaders": [
+        {
+          "name": "Derrick Basoah",
+          "role": "Zion Praise",
+          "photo": "music.png",
+          "pos": "18% 30%"
+        },
+        {
+          "name": "Rebecca Abebrese",
+          "role": "V3",
+          "photo": "music.png",
+          "pos": "82% 30%"
+        }
+      ],
+      "meet": {
+        "match": "Sunday International Service",
+        "label": "Leading worship",
+        "where": "Church · 8002 Haute Court"
+      },
+      "videos": "praise and worship|worship",
+      "join": "Sing or play with us?",
+      "feature": {
+        "kind": "hymn",
+        "label": "Hymn of the week",
+        "weeks": [
+          [
+            "Great Is Thy Faithfulness",
+            "Thomas Chisholm, 1923",
+            "Lamentations 3:22-23"
+          ],
+          [
+            "Blessed Assurance",
+            "Fanny Crosby, 1873",
+            "Hebrews 10:22"
+          ],
+          [
+            "It Is Well with My Soul",
+            "Horatio Spafford, 1873",
+            "Philippians 4:7"
+          ],
+          [
+            "Amazing Grace",
+            "John Newton, 1779",
+            "Ephesians 2:8"
+          ],
+          [
+            "To God Be the Glory",
+            "Fanny Crosby, 1875",
+            "Psalm 115:1"
+          ],
+          [
+            "What a Friend We Have in Jesus",
+            "Joseph Scriven, 1855",
+            "John 15:15"
+          ],
+          [
+            "Holy, Holy, Holy",
+            "Reginald Heber, 1826",
+            "Revelation 4:8"
+          ],
+          [
+            "Rock of Ages",
+            "Augustus Toplady, 1776",
+            "Psalm 62:7"
+          ],
+          [
+            "Nothing but the Blood",
+            "Robert Lowry, 1876",
+            "Hebrews 9:22"
+          ],
+          [
+            "All Hail the Power of Jesus' Name",
+            "Edward Perronet, 1779",
+            "Philippians 2:9-10"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    },
+    {
+      "slug": "aposa",
+      "name": "APOSA",
+      "motto": "Apostolic Students & Associates",
+      "accent": "#8FE08A",
+      "deep": "#173f17",
+      "art": "book",
+      "about": "APOSA is a fellowship of students and associates in our local assemblies and educational institutions.",
+      "leaders": [],
+      "meet": {
+        "match": "Sunday International Service",
+        "label": "Worship together",
+        "where": "Church · 8002 Haute Court"
+      },
+      "videos": "aposa|students",
+      "join": "Join APOSA",
+      "feature": {
+        "kind": "challenge",
+        "label": "Study well, walk well",
+        "weeks": [
+          [
+            "Start each study session with a one-minute prayer.",
+            "Proverbs 2:6"
+          ],
+          [
+            "Help a classmate with something you understand well.",
+            "1 Peter 4:10"
+          ],
+          [
+            "Plan your week on Sunday night: classes, work, church, rest.",
+            "Ephesians 5:15-16"
+          ],
+          [
+            "Read one chapter of Daniel and notice how he studied and prayed.",
+            "Daniel 1:17"
+          ],
+          [
+            "Ask a working professional in church about their career path.",
+            "Proverbs 15:22"
+          ],
+          [
+            "Do honest work, even when no one checks.",
+            "Proverbs 11:3"
+          ],
+          [
+            "Get enough sleep before an exam. God gives His beloved sleep.",
+            "Psalm 127:2"
+          ],
+          [
+            "Invite a fellow student to Sunday service.",
+            "Romans 1:16"
+          ]
+        ]
+      },
+      "join_link": "https://vaapoc.chmeetings.com/forms/ECE85CF190699D42"
+    }
   ]
 }

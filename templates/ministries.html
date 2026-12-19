@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ministries · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+html,body{background:#0a0f1e!important;margin:0}
+body{padding:18px 0 24px;color:#fff;font-family:Inter,-apple-system,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px}
+.k{font:800 10.5px Inter,sans-serif;letter-spacing:.18em;color:#D4B46A}
+h1{font:600 30px 'Playfair Display',Georgia,serif;margin:6px 0 4px}h1 i{color:#D4B46A}
+.lead{color:#b9c0d4;font-size:13.5px;margin:0 0 16px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{position:relative;display:block;padding:70px 12px 12px;border-radius:18px;text-decoration:none;color:#fff;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.m b{display:block;font:600 17px 'Playfair Display',Georgia,serif;position:relative}
+.m span{display:block;font-size:11px;color:#c9cee0;margin-top:3px;position:relative;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m i{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;opacity:.9}
+.backpill,.appbar{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="k">BELONG</div><h1>Find your <i>people</i></h1><p class="lead">Ministries and groups at VA Central. Tap one to see when it meets and what it's doing this week.</p>
+<div class="g" id="g"></div></div>
+<script>
+/*__BASE_JS__*/
+const ALL_M = /*__ALLM__*/null || [];
+$("g").innerHTML = ALL_M.map(m => `<a class="m" href="${m.slug}/${location.search}" style="background:radial-gradient(160px 110px at 85% 0,${m.accent}55,transparent),linear-gradient(165deg,${m.deep},#121a30 80%)">
+  <i style="${m.photo?`background:url(../leaders/${m.photo}) ${m.pos||"center"}/cover;border:2px solid ${m.accent}`:`background:radial-gradient(circle at 35% 35%,#fff8,${m.accent})`}"></i><b>${esc(m.name)}</b><span>${esc(m.motto)}</span></a>`).join("");
+</script>
+</body>
+</html>

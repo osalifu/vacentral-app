@@ -61,7 +61,9 @@ def render(tpl, out, **data):
     html = (TPL / tpl).read_text()
     html = html.replace("/*__BASE_CSS__*/", (TPL / "base.css").read_text()).replace("/*__BASE_JS__*/", (TPL / "base.js").read_text())
     html = html.replace("/*__EMBED_JS__*/", (TPL / "embed.js").read_text())
-    if tpl not in ("weekly-card.html", "weekly.html", "home.html"):   # premium theme on the member pages
+    if tpl in ("ministry.html", "ministries.html"):   # self-styled pages: fonts only
+        html = html.replace("</head>", FONTS + "</head>", 1)
+    elif tpl not in ("weekly-card.html", "weekly.html", "home.html"):   # premium theme on the member pages
         html = html.replace("</style>", (TPL / "theme.css").read_text() + "</style>", 1)
         html = html.replace("</head>", FONTS + "</head>", 1)
     if tpl == "home.html":   # the Today hub gets its own premium layer
@@ -245,6 +247,48 @@ def fast_info():
     if bad: print("fast: could not read verses:", bad)
     return f
 
+
+def ministries():
+    """config "ministries" -> page data: KJV text for each week's verse, the ministry's own videos from the
+    YouTube archive, and (when config "ministries_csv" is set) each leader's own weekly entry from a Google Sheet.
+    Sheet columns: ministry (slug, e.g. music), from (YYYY-MM-DD), label, title, text, verse ref, list (one item per
+    line, "Song | note | key"). The newest row whose date has come wins; otherwise the built-in weekly rotation shows."""
+    own = load_json("ministries_own.json", [])
+    if not OFFLINE and CONFIG.get("ministries_csv"):
+        try:
+            rows = list(csv.reader(io.StringIO(fetch(CONFIG["ministries_csv"]).decode("utf-8-sig"))))
+            own = [dict(zip(("slug", "from", "label", "title", "text", "ref", "list"), [c.strip() for c in (r + [""] * 7)[:7]]))
+                   for r in rows[1:] if r and r[0].strip()]
+            save_json("ministries_own.json", own)
+        except Exception as ex:
+            print("ministries sheet error (using saved copy):", ex)
+    today = dt.datetime.now(TZ).date().isoformat()
+    arch = sorted(load_json("archive.json", []), key=lambda v: v.get("published") or "", reverse=True)
+    out = []
+    for m in CONFIG.get("ministries", []):
+        m = json.loads(json.dumps(m))
+        f = m["feature"]
+        if f["kind"] == "memory":
+            f["weeks"] = [{"ref": r, "q": q, "text": kjv(r)} for r, q in f["weeks"]]
+        elif f["kind"] == "hymn":
+            f["weeks"] = [{"title": t, "by": b, "ref": r, "text": kjv(r)} for t, b, r in f["weeks"]]
+        else:
+            f["weeks"] = [{"title": t, "ref": r, "text": kjv(r)} for t, r in f["weeks"]]
+        bad = [w["ref"] for w in f["weeks"] if not w["text"]]
+        if bad: print(f"ministry {m['slug']}: could not read verses:", bad)
+        pat, seen, vids = re.compile(m.get("videos") or "^$", re.I), set(), []
+        for v in arch:
+            t = v["title"]
+            if pat.search(t) and not (m["slug"] in ("men", "brothers") and re.search("women", t, re.I)) and t.lower() not in seen:
+                seen.add(t.lower()); vids.append({"id": v["id"], "title": re.sub(r"^[^\w“\"']+", "", t)})
+        m["vids"] = vids[:6]
+        mine = sorted((o for o in own if o["slug"].lower() == m["slug"] and (o["from"] or "") <= today), key=lambda o: o["from"] or "")
+        m["own"] = mine[-1] if mine else None
+        if m["own"] and m["own"]["ref"]:
+            m["own"]["verse"] = kjv(m["own"]["ref"])
+        out.append(m)
+    return out
+
 # ---------------------------------------------------------------- main
 def main():
     if SITE.exists():
@@ -277,6 +321,14 @@ def main():
             for e in calendar_sync.recent(evs, dt.datetime.now(TZ).date())]
     render("thisweek.html", "thisweek/index.html", EVENTS=past + lite)
     render("special.html", "special/index.html", EVENTS=lite, FAST=fast_info())
+    mins = ministries()
+    short = [{**{k: m[k] for k in ("slug", "name", "motto", "accent", "deep", "art")},
+              "photo": (m["leaders"] or [{}])[0].get("photo", ""), "pos": (m["leaders"] or [{}])[0].get("pos", "")} for m in mins]
+    for m in mins:
+        render("ministry.html", f"ministry/{m['slug']}/index.html", M=m, EVENTS=lite, ALLM=short)
+        p = SITE / "ministry" / m["slug"] / "index.html"
+        p.write_text(p.read_text().replace("__MNAME__", m["name"]))
+    render("ministries.html", "ministry/index.html", ALLM=short)
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
     render("verse.html", "verse/index.html", VERSES=verses)
     render("bible.html", "bible/index.html", BOOKS=json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text()),

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__MNAME__ · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+/* One living page per ministry: next meeting from the calendar, a weekly feature, leader, videos, join */
+html,body{background:#0a0f1e!important;margin:0}
+body{padding:0 0 24px;color:#fff;font-family:Inter,-apple-system,sans-serif}
+.wrap{max-width:560px;margin:0 auto}
+.hero{position:relative;padding:150px 18px 16px;overflow:hidden;background:radial-gradient(320px 220px at 80% 0,color-mix(in srgb,var(--a) 45%,transparent),transparent),linear-gradient(170deg,var(--a2),#0a0f1e 85%)}
+.art{position:absolute;inset:0 0 auto 0;height:170px;overflow:hidden;display:flex;justify-content:center}
+.art svg{height:170px;width:340px}
+.art .f{fill:var(--a);opacity:.55}.art .s{fill:none;stroke:var(--a);stroke-width:3;opacity:.6;stroke-linecap:round;stroke-linejoin:round}
+.dots i{position:absolute;border-radius:50%;opacity:.85}
+.mtag{display:inline-block;font:800 9px Inter,sans-serif;letter-spacing:.2em;color:#0a0f1e;background:var(--a);padding:3px 8px;border-radius:20px;position:relative}
+.hero h1{font:600 31px 'Playfair Display',Georgia,serif;margin:8px 0 4px;position:relative;color:#fff}
+.hero p{margin:0;color:#d9dcea;font:italic 500 14.5px 'Playfair Display',Georgia,serif;position:relative}
+h5{font:800 10.5px Inter,sans-serif;letter-spacing:.18em;color:var(--a);margin:22px 16px 9px;text-transform:uppercase}
+.card{margin:0 12px;border-radius:18px;background:#121a30;padding:14px}
+.nx{margin-top:14px;border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.k{font:800 9.5px Inter,sans-serif;letter-spacing:.16em;color:var(--a);display:flex;align-items:center;gap:6px;text-transform:uppercase}
+.k i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+.k.live{color:#3DDC84}.k.live i{background:#3DDC84;box-shadow:0 0 10px #3DDC84}
+.wh{font:600 21px 'Playfair Display',Georgia,serif;margin-top:6px}.wr{color:#9aa3bd;font-size:12.5px;margin-top:2px}
+.cd{display:flex;gap:8px;margin:12px 0}.cd div{flex:1;text-align:center;padding:7px 0;border-radius:12px;background:#0a0f1e;border:0!important}
+.cd b{display:block;font:600 22px 'Playfair Display',Georgia,serif;color:#fff}.cd span{font:700 8.5px Inter,sans-serif;letter-spacing:.14em;color:#9aa3bd;text-transform:uppercase}
+.bt{display:flex;gap:8px}
+.b{flex:1;display:block;text-align:center;padding:11px 0;border-radius:12px;font:700 13px Inter,sans-serif;border:1px solid rgba(255,255,255,.16);color:#e9ecf5;background:none;text-decoration:none;cursor:pointer}
+.b.w{background:var(--a);color:#0a0f1e;border-color:transparent}
+.pl{height:min(calc((100vw - 24px) * .5625),300px);background:#000;margin:12px -14px;}
+.pl iframe{width:100%;height:100%;border:0;display:block}
+/* weekly features */
+.ft{border:1px solid color-mix(in srgb,var(--a) 35%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--a2) 80%,#121a30),#121a30)}
+.ft .n{font:800 9.5px Inter,sans-serif;letter-spacing:.16em;color:var(--a);text-transform:uppercase}
+.ft .big{display:block;font:500 20px 'Playfair Display',Georgia,serif;line-height:1.3;margin-top:6px;color:#fff}
+.ft .vq{font:500 22px 'Playfair Display',Georgia,serif;line-height:1.3;text-align:center;margin-top:4px}
+.ft .vr{font:800 10px Inter,sans-serif;letter-spacing:.18em;color:var(--a);margin-top:8px;text-align:center;text-transform:uppercase}
+.ft .vt{color:#c9cee0;font-size:13px;line-height:1.5;margin-top:10px}.ft .vt b{color:var(--a);font-weight:700}
+.ft .row{display:flex;align-items:center;gap:10px;margin-top:14px}
+.ft .row span{flex:1;font-size:12px;color:#9aa3bd}
+.tk{font:700 12px Inter,sans-serif;background:var(--a);color:#0a0f1e;padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+.tk.on{background:none;color:var(--a);border:1px solid var(--a)}
+.pc{margin:10px 12px 0;padding:12px 14px;border-radius:16px;background:#121a30;font-size:13px;color:#c9cee0;line-height:1.45}.pc b{display:block;color:#fff;margin-bottom:3px}
+.song{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.song:last-child{border:0}.song i{font:600 18px 'Playfair Display',Georgia,serif;color:var(--a);width:16px;font-style:normal}
+.song div{flex:1}.song b{display:block;font-size:14px}.song span{font-size:11.5px;color:#9aa3bd}
+.song em{font:800 11px Inter,sans-serif;font-style:normal;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;border:1px solid var(--a);color:var(--a)}
+.call{margin:10px 12px 0;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#121a30;color:#fff;text-decoration:none}
+.call>span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0a0f1e;font-size:17px}
+.call b{display:block;font-size:16px}.call small{color:#9aa3bd;font-size:12px}
+/* leaders */
+.lds{display:grid;gap:8px;margin:0 12px}.lds.two{grid-template-columns:1fr 1fr}
+.ld{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#121a30}
+.lds.two .ld{flex-direction:column;text-align:center;gap:8px}
+.av{flex:none;width:56px;height:56px;border-radius:50%;background-size:cover;background-position:center;border:2px solid var(--a)}
+.lds.two .av{width:68px;height:68px;background-size:auto 150%}
+.ld small{display:block;font:800 9px Inter,sans-serif;letter-spacing:.16em;color:var(--a);text-transform:uppercase}
+.ld b{display:block;font:600 17px 'Playfair Display',Georgia,serif}
+.about{margin:10px 12px 0;font-size:13.5px;line-height:1.6;color:#c9cee0}
+.about summary{cursor:pointer;color:var(--a);font:700 12.5px Inter,sans-serif;list-style:none;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);text-align:center}
+.about summary::-webkit-details-marker{display:none}.about[open] summary{display:none}
+.about p{background:#121a30;border-radius:16px;padding:14px;margin:0}
+/* videos */
+.vs{display:flex;gap:8px;padding:0 12px;overflow-x:auto;scrollbar-width:none}.vs::-webkit-scrollbar{display:none}
+.v{flex:none;width:calc(50% - 4px);color:#fff;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.th{aspect-ratio:16/9;border-radius:12px;background-size:cover;background-position:center;display:grid;place-items:center;background-color:#121a30}
+.th span{width:32px;height:32px;border-radius:50%;background:rgba(10,15,30,.72);display:grid;place-items:center;font-size:11px;color:#fff}
+.v b{display:block;font:600 12px Inter,sans-serif;margin-top:5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vp{margin:10px 12px 0;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;display:none}.vp.on{display:block}
+.vp iframe{width:100%;height:100%;border:0}
+/* join */
+.join{margin:22px 12px 0;padding:14px;border-radius:18px;display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--a) 30%,#121a30),#121a30);border:1px solid color-mix(in srgb,var(--a) 50%,transparent);color:#fff;text-decoration:none}
+.join div{flex:1}.join b{display:block;font:600 17px 'Playfair Display',Georgia,serif}.join span{font-size:12px;color:#c9cee0}
+.join .b{flex:none;padding:10px 18px}
+.others{display:flex;gap:6px;flex-wrap:wrap;margin:22px 12px 0}
+.others a{font:700 11px Inter,sans-serif;padding:6px 10px;border-radius:20px;color:#c9cee0;border:1px solid rgba(255,255,255,.14);text-decoration:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:#1d2742;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;transition:.25s;z-index:9}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.backpill,.appbar{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const M = /*__M__*/null;
+const EVENTS = /*__EVENTS__*/null || [];
+const ALL_M = /*__ALLM__*/null || [];
+const IPHONE_APP = typeof NATIVE !== "undefined" && NATIVE && /iPhone|iPad|iPod/.test(navigator.userAgent);
+document.documentElement.style.setProperty("--a", M.accent);
+document.documentElement.style.setProperty("--a2", M.deep);
+const fmtT = ms => { const d = new Date(ms), h = d.getUTCHours(), m = d.getUTCMinutes(); return `${h%12||12}${m?":"+String(m).padStart(2,"0"):""} ${h<12?"AM":"PM"}`; };
+const fmtDay = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long"});
+const fmtD = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"});
+const TELF = CFG.teleconference || "", TEL = TELF.replace(/\D/g,"");
+
+const ART = {
+  wave: `<svg viewBox="0 0 340 170">${[8,14,22,30,18,40,52,34,26,44,58,48,30,20,36,50,62,46,28,16,24,38,30,18,12,20,28,16,10,6].map((h,i)=>`<rect class="f" x="${8+i*11}" y="${85-h}" width="5" height="${2*h}" rx="2.5"/>`).join("")}</svg>`,
+  shield: `<svg viewBox="0 0 340 170"><path class="s" d="M170 18 L232 40 V88 C232 122 206 146 170 158 C134 146 108 122 108 88 V40 Z"/><path class="s" d="M170 44 V132 M140 78 H200"/></svg>`,
+  bloom: `<svg viewBox="0 0 340 170">${[0,60,120,180,240,300].map(r=>`<ellipse class="s" cx="170" cy="56" rx="15" ry="29" transform="rotate(${r} 170 85)"/>`).join("")}<circle class="f" cx="170" cy="85" r="8"/></svg>`,
+  rings: `<svg viewBox="0 0 340 170"><circle class="s" cx="146" cy="85" r="46"/><circle class="s" cx="194" cy="85" r="46"/></svg>`,
+  crown: `<svg viewBox="0 0 340 170"><path class="s" d="M108 128 L118 54 L146 92 L170 40 L194 92 L222 54 L232 128 Z"/><path class="s" d="M108 140 H232"/><circle class="f" cx="170" cy="40" r="6"/><circle class="f" cx="118" cy="54" r="5"/><circle class="f" cx="222" cy="54" r="5"/></svg>`,
+  flame: `<svg viewBox="0 0 340 170"><path class="s" d="M170 22 C186 58 222 74 214 114 C208 144 186 156 170 156 C150 156 128 142 126 114 C124 90 142 78 146 56 C158 70 160 84 160 94 C172 80 176 52 170 22 Z"/></svg>`,
+  dots: `<div class="dots" style="position:absolute;inset:0">${[[8,20,26,"#FFB547"],[78,14,18,"#5BD6A0"],[88,58,30,"#FF7A8A"],[18,66,16,"#6FA8FF"],[60,70,12,"#FFB547"],[44,10,10,"#FF7A8A"],[30,36,8,"#5BD6A0"]].map(([x,y,s,c])=>`<i style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${c}"></i>`).join("")}</div>`,
+  book: `<svg viewBox="0 0 340 170"><path class="s" d="M170 52 C150 40 122 38 100 44 V132 C122 126 150 128 170 140 C190 128 218 126 240 132 V44 C218 38 190 40 170 52 Z M170 52 V140"/></svg>`,
+};
+
+// ---- next meeting from the church calendar
+function nextMeet(now){
+  const m = M.meet || {}, hits = EVENTS.filter(e => e.name.includes(m.match) && W(e.end) > now).sort((a,b)=>a.start<b.start?-1:1);
+  const e = hits[0]; if (!e) return null;
+  return { s: W(e.start), e: W(e.end), name: m.label || e.label || e.name, online: e.online,
+           where: m.where || (e.online ? "Teleconference · " + TELF : "Church · " + (CFG.address||"").split(",")[0]), stream: !!e.stream, url: e.url };
+}
+function cdHTML(ms){
+  const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), mi = Math.floor(ms%36e5/6e4);
+  return [[d,d===1?"Day":"Days"],[h,"Hrs"],[mi,"Min"]].map(([n,u])=>`<div><b>${n}</b><span>${u}</span></div>`).join("");
+}
+
+// ---- weekly feature: the leader's own entry (sheet) when there is one, otherwise this week's rotation
+function weekNo(now){ const d = new Date(now); const j = Date.UTC(d.getUTCFullYear(),0,1); return Math.floor((now - j)/864e5/7) + d.getUTCFullYear()*53; }
+function feature(now){
+  const f = M.feature, own = M.own;
+  const wk = f.weeks[weekNo(now) % f.weeks.length];
+  const store = "min." + M.slug + "." + weekNo(now);
+  if (own && (own.title || own.list)) {
+    const list = (own.list||"").split(/\n|;/).map(s=>s.trim()).filter(Boolean);
+    return `<h5>${esc(own.label || f.label)}</h5><div class="card ft">
+      ${own.title ? `<span class="big">${esc(own.title)}</span>` : ""}
+      ${own.text ? `<div class="vt">${esc(own.text)}</div>` : ""}
+      ${list.length ? `<div style="margin-top:6px">${list.map((s,i)=>{const [a,b,c]=s.split("|").map(x=>x.trim());return `<div class="song"><i>${i+1}</i><div><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:""}</div>${c?`<em>${esc(c)}</em>`:""}</div>`}).join("")}</div>` : ""}
+      ${own.ref ? `<div class="vt">“${esc(own.verse||"")}” <b>${esc(own.ref)}</b></div>` : ""}</div>`;
+  }
+  if (f.kind === "memory") return `<h5>${esc(f.label)}</h5><div class="card ft"><div class="vq">“${esc(wk.text)}”</div><div class="vr">${esc(wk.ref)}</div></div>
+      <div class="pc"><b>Parents' corner</b>At home this week, ask: “${esc(wk.q)}”</div>`;
+  if (f.kind === "hymn") return `<h5>${esc(f.label)}</h5><div class="card ft"><div class="n">Learn it together this week</div>
+      <span class="big">${esc(wk.title)}</span><div class="vt" style="margin-top:2px">${esc(wk.by)}</div>
+      <div class="vt">“${esc(wk.text)}” <b>${esc(wk.ref)}</b></div></div>`;
+  const on = localStorage.getItem(store) === "1";
+  return `<h5>${esc(f.label)}</h5><div class="card ft">${f.kind==="focus"?`<div class="n">Pray with us all week</div>`:""}
+      <span class="big">${esc(wk.title)}</span><div class="vt">“${esc(wk.text)}” <b>${esc(wk.ref)}</b></div>
+      ${f.kind==="challenge"?`<div class="row"><span>${on?"You're in this week. We're praying with you.":"Will you take it this week?"}</span><button class="tk ${on?"on":""}" data-take="${store}">${on?"✓ I'm in":"I'm taking it"}</button></div>`:
+        `<div class="row"><span>${on?"Thank you for praying with us.":"Will you pray with us?"}</span><button class="tk ${on?"on":""}" data-take="${store}">${on?"✓ Praying":"I'll pray"}</button></div>`}</div>`;
+}
+
+let playing = false, key = "";
+function render(){
+  if (playing) return;
+  const now = wallNow(), x = nextMeet(now);
+  const k = (x ? x.s + ":" + Math.floor((x.s-now)/6e4) : "") + ":" + weekNo(now);
+  if (k === key) return; key = k;
+  let nx = "";
+  if (x) {
+    const live = now >= x.s - 10*60e3 && now < x.e;
+    const first = x.online ? (IPHONE_APP ? "" : `<a class="b w" href="tel:+1${TEL}">☎ Join the call</a>`)
+      : x.stream ? `<button class="b w" data-live="1">▶ Watch live</button>`
+      : `<a class="b w" href="https://maps.google.com/?q=${encodeURIComponent(CFG.address||"")}">📍 Directions</a>`;
+    const second = IPHONE_APP ? "" : `<button class="b" data-rem="1">🔔 Remind me</button>`;
+    nx = `<div class="card nx"><div class="k ${live?"live":""}"><i></i>${live?"ON NOW":"NEXT"} · ${esc(x.name)}</div>
+      <div class="wh">${fmtDay(x.s)} · ${fmtT(x.s)}</div><div class="wr">${esc(x.where)}</div>
+      ${live ? "" : `<div class="cd">${cdHTML(x.s-now)}</div>`}
+      <div id="player"></div>
+      ${first||second ? `<div class="bt" style="${live?"margin-top:12px":""}">${first}${second}</div>` : ""}</div>
+      ${x.online && IPHONE_APP ? `<div class="pc" style="text-align:center">Use the <b style="display:inline;color:var(--a)">call button at the top</b> to join the call</div>` : ""}`;
+  }
+  const L = M.leaders || [];
+  const leaders = L.length ? `<h5>${L.length>1?"Our leaders":"Our leader"}</h5><div class="lds ${L.length>1?"two":""}">${L.map(l=>`<div class="ld">
+      <div class="av" style="background-image:url(../../leaders/${l.photo});${l.pos?`background-position:${l.pos}`:""}"></div>
+      <div><small>${esc(l.role)}</small><b>${esc(l.name)}</b></div></div>`).join("")}</div>` : "";
+  const V = M.vids || [];
+  const vids = V.length ? `<h5>From our ministry</h5><div class="vs">${V.map(v=>`<button class="v" data-vid="${v.id}"><div class="th" style="background-image:url(https://i.ytimg.com/vi/${v.id}/mqdefault.jpg)"><span>▶</span></div><b>${esc(v.title)}</b></button>`).join("")}</div><div class="vp" id="vp"></div>` : "";
+  const others = ALL_M.filter(o=>o.slug!==M.slug).map(o=>`<a href="../${o.slug}/${location.search}" style="border-color:${o.accent}55">${esc(o.name)}</a>`).join("");
+  $("app").innerHTML = `<div class="hero"><div class="art">${ART[M.art]||""}</div><span class="mtag">MINISTRY</span><h1>${esc(M.name)}</h1><p>${esc(M.motto)}</p></div>
+    ${nx}
+    ${feature(now)}
+    ${leaders}
+    <details class="about"><summary>About ${/^[A-Z]{3,}$/.test(M.name)?"":"the "}${esc(M.name)} ›</summary><p>${esc(M.about)}</p></details>
+    ${vids}
+    <a class="join" href="${esc(M.join_link)}"><div><b>${esc(M.join)}</b><span>Sign up and we'll connect you with the leader</span></div><span class="b w">I'm in</span></a>
+    <h5>Other ministries</h5><div class="others" style="margin-top:0">${others}</div>`;
+  $("app")._x = x;
+}
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-take],[data-live],[data-rem],[data-vid],[data-close]"); if (!t) return;
+  const x = $("app")._x, now = wallNow();
+  if (t.dataset.take) { const on = localStorage.getItem(t.dataset.take) === "1"; localStorage.setItem(t.dataset.take, on ? "0" : "1"); key = ""; render(); if (!on) toast("God bless you!"); }
+  if (t.dataset.rem && x) ics(new Date(x.s).toISOString().slice(0,16), new Date(x.e).toISOString().slice(0,16), M.name + " · " + x.name, x.where, x.url);
+  if (t.dataset.live && x) {
+    if (now < x.s - 15*60e3) return toast(`Live from ${fmtD(x.s)} at ${fmtT(x.s)}`);
+    playing = true;
+    $("player").innerHTML = `<div class="pl"><iframe src="https://www.youtube.com/embed/live_stream?channel=${CFG.channel_id}&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    t.outerHTML = `<button class="b" data-close="1">✕ Close video</button>`;
+  }
+  if (t.dataset.close) { playing = false; key = ""; render(); }
+  if (t.dataset.vid) {
+    const vp = $("vp"); vp.classList.add("on"); playing = true;
+    vp.innerHTML = `<iframe src="https://www.youtube.com/embed/${t.dataset.vid}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    vp.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+});
+render(); setInterval(render, 20e3);
+</script>
+</body>
+</html>
