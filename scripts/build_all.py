@@ -323,7 +323,7 @@ def main():
     past = [{**{k: e[k] for k in ("start", "end", "name", "where", "online", "kind", "stream", "url")}, **friendly(e)}
             for e in calendar_sync.recent(evs, dt.datetime.now(TZ).date())]
     render("thisweek.html", "thisweek/index.html", EVENTS=past + lite)
-    render("special.html", "special/index.html", EVENTS=lite, FAST=fast_info())
+    render("special.html", "special/index.html", EVENTS=lite, FAST=fast_info(), SEASON=load_json("season.json", {}))
     mins = ministries()
     short = [{**{k: m[k] for k in ("slug", "name", "motto", "accent", "deep", "art")},
               "photo": (m["leaders"] or [{}])[0].get("photo", ""), "pos": (m["leaders"] or [{}])[0].get("pos", "")} for m in mins]

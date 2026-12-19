@@ -57,6 +57,16 @@ body{padding:4px 0 6px}
 .art.xmas{text-decoration:none;display:grid}.art.xmas .kick{background:#F5C542}
 .art .go{position:absolute;right:12px;bottom:9px;font:800 10.5px Inter,-apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:20px;z-index:1}
 .h4l{text-decoration:none;color:inherit}
+.ins{display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,var(--g) 35%,#121a30),#121a30 55%)}
+.ib{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}.ib span{font:800 10px Inter,-apple-system,sans-serif;letter-spacing:.14em;color:var(--a)}
+.bk{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:16px;padding:5px 11px;font:700 12px Inter,-apple-system,sans-serif}
+.isc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 6px}
+.it{font:600 25px 'Playfair Display',Georgia,serif;color:#fff}.is{color:#c9cee0;font-size:13px;margin-top:2px}
+.iv{margin-top:10px;font:italic 500 14px/1.4 'Playfair Display',Georgia,serif;color:#f1ebdd}.iv small{display:block;font:700 10px Inter,-apple-system,sans-serif;font-style:normal;letter-spacing:.1em;color:var(--a);margin-top:4px}
+.isc h5{font:600 16px 'Playfair Display',Georgia,serif;color:#fff;margin:14px 0 6px}
+.ir{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}.ir b{color:var(--a);flex:none;width:78px;font-weight:700}.ir span{flex:1;color:#e6e9f2;font-weight:600}.ir em{font-style:normal;color:#fff;font-weight:800}
+.in{color:#9aa3bd;font-size:11.5px;margin-top:6px}.il{padding:5px 0}.il b{display:block;color:#fff;font-size:13px}.il span{color:#b9c0d4;font-size:12px}
+.isc img{width:100%;border-radius:10px;display:block}.isc p{color:#e6e9f2;font-size:13px;line-height:1.45}
 .msg{margin-top:3px;color:#e9e2cf;font:italic 500 13.5px/1.35 'Playfair Display',Georgia,serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.msg em{font:700 10px Inter,-apple-system,sans-serif;font-style:normal;letter-spacing:.1em;color:#D4B46A;text-transform:uppercase}
 .cd.now.xm{background:linear-gradient(90deg,rgba(214,40,57,.25),rgba(31,111,67,.25));color:#F5C542}
 a.b{text-decoration:none;text-align:center}.h4l h4 span{color:#F5C542}
@@ -76,6 +86,8 @@ a.b{text-decoration:none;text-align:center}.h4l h4 span{color:#F5C542}
 const EVENTS = /*__EVENTS__*/null || [];
 // 21 Days of Fasting & Prayer (config "fast"): off until "start" is filled in. Verse texts are looked up at build time.
 const FAST = /*__FAST__*/null || {};
+// the seasonal page (Christmas → Cross Over → New Year): shown inside the card on the iPhone app, which can't open app pages from here
+const SEASON = /*__SEASON__*/null || {phases:[]};
 // Conventions (config "conventions", e.g. Easter Fri-Sun): each is off until it has a start date AND sessions.
 const CONVS = (CFG.conventions||[]).filter(c => c.start && (c.sessions||[]).length);
 const CROSS = '<svg class="cross" viewBox="0 0 40 60" width="26" height="40"><path d="M17 0h6v16h17v6H23v38h-6V22H0v-6h17z" fill="#f3e3b5"/></svg>';
@@ -159,11 +171,31 @@ function dayCard(x, i, now){
   const on = now >= x.s;
   return `<div class="sp" id="c${i}">${art(x)}<div class="bd">
     <div class="when">${fmtD(x.s)} · ${esc(x.kick||x.name)}</div>
-    <a class="h4l" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top><h4>${on ? "Merry Christmas" : esc(x.name)} <span>›</span></h4></a>
+    <a class="h4l" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top data-in="${i}"><h4>${on ? "Merry Christmas" : esc(x.name)} <span>›</span></h4></a>
     <div class="msg">“${esc(x.msg)}” <em>${esc(x.msg_ref)}</em></div>
     ${on ? `<div class="cd now xm">🎄 TODAY · CHRIST IS BORN 🎄</div>` : cd(x, now)}
-    <div class="acts"><a class="b w" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top>🎄 ${esc(x.page_label||"Open")}</a><button class="b" data-greet="${i}">↗ Send a greeting</button></div></div></div>`;
+    <div class="acts"><a class="b w" href="${esc(CFG.site_url + (x.page||"/season/"))}" data-top data-in="${i}">🎄 ${esc(x.page_label||"Open")}</a><button class="b" data-greet="${i}">↗ Send a greeting</button></div></div></div>`;
 }
+// iPhone app: open the season page's content right here (scrollable), with a Back button
+function inside(i){
+  const now = wallNow(), ph = SEASON.phases.find(p => now >= W(p.from) && now < W(p.until)) || SEASON.phases[0];
+  if (!ph) return;
+  const c = $("c" + i), h = c.offsetHeight, hero = ph.hero || {};
+  const blk = b => b.type==="times" ? `<h5>${esc(b.title)}</h5>${b.items.map(t=>`<div class="ir"><b>${esc(t.when)}</b><span>${esc(t.what)}</span><em>${esc(t.time)}</em></div>`).join("")}${b.note?`<div class="in">${esc(b.note)}</div>`:""}`
+    : b.type==="list" ? `<h5>${esc(b.title)}</h5>${b.items.map(t=>`<div class="il"><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div>`).join("")}`
+    : b.type==="image" ? `${b.title?`<h5>${esc(b.title)}</h5>`:""}<img src="${esc(new URL(b.src, CFG.site_url + "/season/").href)}" alt="${esc(b.alt||"")}">`
+    : b.type==="message" && b.approved && (b.paragraphs||[]).length ? `<h5>${esc(b.title)}</h5>${b.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}<div class="in">— ${esc(b.from_line)}</div>` : "";
+  playing = true;
+  c.innerHTML = `<div class="ins" style="height:${h}px;--g:${ph.theme?.glow||"#D62839"};--a:${ph.theme?.accent||"#F5C542"}"><div class="ib"><button class="bk" data-close="1">‹ Back</button><span>${esc(hero.kicker||"")}</span></div>
+    <div class="isc"><div class="it">${esc(hero.title||"")}</div><div class="is">${esc(hero.sub||"")}</div>
+    ${hero.verse?`<div class="iv">“${esc(hero.verse)}”<small>${esc(hero.verse_ref||"")}</small></div>`:""}${ph.blocks.map(blk).join("")}
+    <div class="acts" style="margin:12px 0 4px"><button class="b w" data-close="1">‹ Back to Coming Up</button></div></div></div>`;
+  c.querySelector(".isc").scrollTop = 0;
+}
+window.addEventListener("click", e => {   // runs before embed.js: on the iPhone app keep people in the app
+  const a = e.target.closest("[data-in]"); if (!a || !NATIVE) return;
+  e.preventDefault(); e.stopImmediatePropagation(); inside(+a.dataset.in);
+}, true);
 function render(){
   if (playing) return;
   const now = wallNow(), xs = pick(now);
