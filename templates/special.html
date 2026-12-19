@@ -192,8 +192,9 @@ function inside(i){
     <div class="acts" style="margin:12px 0 4px"><button class="b w" data-close="1">‹ Back to Coming Up</button></div></div></div>`;
   c.querySelector(".isc").scrollTop = 0;
 }
-window.addEventListener("click", e => {   // runs before embed.js: on the iPhone app keep people in the app
-  const a = e.target.closest("[data-in]"); if (!a || !NATIVE) return;
+window.addEventListener("click", e => {   // runs before embed.js: on any phone keep people in the app
+  const a = e.target.closest("[data-in]"); if (!a || !EMBED) return;
+  if (WEBAPP && !/iPhone|iPad|iPod|Android/.test(navigator.userAgent)) return;   // computer: open the full page
   e.preventDefault(); e.stopImmediatePropagation(); inside(+a.dataset.in);
 }, true);
 function render(){
