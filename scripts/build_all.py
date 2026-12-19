@@ -12,7 +12,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import ROOT, CONFIG, load_json, save_json, update_archive, dedupe, fetch
+from common import ROOT, CONFIG, load_json, save_json, update_archive, dedupe, fetch, speaker_name
 import calendar_sync, reading_plan
 from xml.sax.saxutils import escape as xesc
 from email.utils import format_datetime
@@ -63,7 +63,9 @@ def render(tpl, out, **data):
     html = html.replace("/*__EMBED_JS__*/", (TPL / "embed.js").read_text())
     if tpl in ("ministry.html", "ministries.html"):   # self-styled pages: fonts only
         html = html.replace("</head>", FONTS + "</head>", 1)
-    elif tpl not in ("weekly-card.html", "weekly.html", "home.html"):   # premium theme on the member pages
+    elif tpl == "weekly-card.html":   # the share picture: church fonts, no page theme
+        html = html.replace("</head>", FONTS.replace(":wght@400;500;600;700&", ":wght@400;500;600;700;800;900&") + "</head>", 1)
+    elif tpl not in ("home.html",):   # premium theme on the member pages
         html = html.replace("</style>", (TPL / "theme.css").read_text() + "</style>", 1)
         html = html.replace("</head>", FONTS + "</head>", 1)
     if tpl == "home.html":   # the Today hub gets its own premium layer
@@ -88,7 +90,8 @@ def render(tpl, out, **data):
 def videos():
     vids = load_json("archive.json", []) if OFFLINE else update_archive()
     vids = dedupe(vids)
-    return [{k: v[k] for k in ("id", "title", "speaker", "tag", "kind", "published", "dur", "approx") if k in v} for v in vids]
+    return [{**{k: v[k] for k in ("id", "title", "speaker", "tag", "kind", "published", "dur", "approx") if k in v},
+             "speaker": speaker_name(v.get("speaker", ""))} for v in vids]
 
 
 # ---------------------------------------------------------------- announcements

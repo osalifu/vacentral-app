@@ -92,6 +92,14 @@ def classify(title, duration=None):
     return kind, tcase(main.strip(" .:-")), tcase(speaker), tcase(tagp)
 
 
+def speaker_name(s):
+    """One spelling for the senior pastor, whatever the video title used (Snr Min., Sr. Min., Pastor ...)."""
+    s = re.sub(r"[\U0001F300-\U0001FAFF]|\bI VA Central Live\b", "", s or "").strip(" |-")
+    if re.search(r"sa\w*e\w*l\s+amp?ong|(pastor|min\w*|snr|sr)\.?,?\s+ampong", s, re.I) and not re.search(r"lady|joyce|elder|kennedy", s, re.I):
+        return "Senior Minister Samuel Ampong"
+    return s
+
+
 DATE_RE = re.compile(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})")
 SPEAKER_RE = re.compile(r"\b(PASTOR|PST|ELDER|BROTHER|SISTER|BRO|SIS|MIN|MINISTER|REV|DEACON|DEACONESS|APOSTLE|PROPHET|PROPHETESS|BISHOP|OVERSEER|EVANG|EVANGELIST|LADY|MRS|MR|DR|SR|SNR)\b\.?", re.I)
 TAG_RE = re.compile(r"SERVICE|CONVENTION|CONFERENCE|PROGRAM|NIGHT|RETREAT|REVIVAL|CRUSADE|SUMMIT|FOCUS 20|PRAYER|FASTING|DAY \d", re.I)

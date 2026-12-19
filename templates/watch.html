@@ -240,7 +240,7 @@ const fmtDay = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",wee
 const pubDate = iso => iso ? new Date(iso).toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric", year: (Date.now()-Date.parse(iso) > 300*864e5) ? "numeric" : undefined}) : "";
 const vdate = v => !v.published ? "" : v.approx ? new Date(v.published).getUTCFullYear() + "" : pubDate(v.published);
 const isNew = iso => (Date.now()-Date.parse(iso))/36e5 < 72;
-const shortSpeaker = s => s.replace(/^Snr Min\.?\s*/i,"");
+const shortSpeaker = s => s || "";
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LABEL = {english:"ENGLISH", twi:"TWI", convention:"CONVENTION", special:"SPECIAL", clip:"CLIP"};
