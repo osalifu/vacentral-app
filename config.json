@@ -107,7 +107,15 @@
     "/news/": "https://vaapoc.chmeetings.com/public/pages/258357",
     "/plan/": "https://vaapoc.chmeetings.com/public/pages/258359",
     "/season/": "https://vaapoc.chmeetings.com/public/pages/258370",
-    "/thisweek/": "https://vaapoc.chmeetings.com/public/pages/258631"
+    "/thisweek/": "https://vaapoc.chmeetings.com/public/pages/258631",
+    "/ministry/men/": "https://vaapoc.chmeetings.com/public/pages/258821",
+    "/ministry/women/": "https://vaapoc.chmeetings.com/public/pages/258824",
+    "/ministry/brothers/": "https://vaapoc.chmeetings.com/public/pages/258827",
+    "/ministry/sisters/": "https://vaapoc.chmeetings.com/public/pages/258829",
+    "/ministry/youth/": "https://vaapoc.chmeetings.com/public/pages/258831",
+    "/ministry/children/": "https://vaapoc.chmeetings.com/public/pages/258833",
+    "/ministry/music/": "https://vaapoc.chmeetings.com/public/pages/258835",
+    "/ministry/aposa/": "https://vaapoc.chmeetings.com/public/pages/258837"
   },
   "goatcounter": "vacentral",
   "radio": [
