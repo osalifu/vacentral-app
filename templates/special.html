@@ -100,7 +100,7 @@ function pick(now){
   return sun ? [sun] : [];
 }
 function art(x){
-  if (x.img) return `<div class="art img" style="background-image:url('${esc(x.img)}')"><span class="kick">${x.special?"SPECIAL":"THIS SUNDAY"}</span></div>`;
+  if (x.img) return `<div class="art img" style="background-image:url('${esc(x.img)}');${x.imgpos?`background-position:${esc(x.imgpos)};`:""}${x.imgsize?`background-size:${esc(x.imgsize)};background-repeat:no-repeat;background-color:#3a0a3f;`:""}"><span class="kick">${x.special?"SPECIAL":"THIS SUNDAY"}</span></div>`;
   const d = new Date(x.s);
   if (x.conv){ const easter = /easter/i.test(x.name);
     const big = easter ? `Easter<small> ${d.getUTCFullYear()}</small>` : esc(d.toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"}));

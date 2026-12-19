@@ -102,12 +102,12 @@ def announcements():
             rows = list(csv.reader(io.StringIO(fetch(CONFIG["announcements_csv"]).decode("utf-8-sig"))))
             items = []
             for r in rows[1:]:
-                r = (r + [""] * 7)[:7]
+                r = (r + [""] * 8)[:8]
                 if not r[0].strip():
                     continue
                 items.append({"title": r[0].strip(), "details": r[1].strip(), "from": r[2].strip(), "until": r[3].strip(),
                               "link": r[4].strip(), "button": r[5].strip() or "Learn more",
-                              "pinned": r[6].strip().lower() in ("yes", "y", "true", "1", "pin")})
+                              "pinned": r[6].strip().lower() in ("yes", "y", "true", "1", "pin"), "img": r[7].strip()})
             save_json("announcements.json", items)
         except Exception as ex:
             print("announcements error (using saved copy):", ex)

@@ -97,7 +97,10 @@
       "name": "Cross Over '26",
       "sub": "31st Night · Bearing Lasting Fruit (John 15:16)",
       "where": "In person & live",
-      "stream": true
+      "stream": true,
+      "img": "https://osalifu.github.io/vacentral-app/flyers/crossover-26.jpg",
+      "imgpos": "center 39%",
+      "imgsize": "auto 470px"
     }
   ],
   "app_pages": {

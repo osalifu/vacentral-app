@@ -70,7 +70,7 @@ function block(b){
     if (!b.approved || !b.paragraphs.length) return "";
     return `<div class="card msg"><h3>${esc(b.title)}</h3>${b.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}<div class="sig">— ${esc(b.from_line)}</div></div>`;
   }
-  if (b.type==="image") return `<div class="card" style="padding:0;overflow:hidden"><img src="${esc(b.src)}" alt="${esc(b.alt||"")}" style="width:100%;display:block"></div>`;
+  if (b.type==="image") return `${b.title?`<div class="card" style="padding:16px 16px 0;overflow:hidden"><h3>${esc(b.title)}</h3>`:`<div class="card" style="padding:0;overflow:hidden">`}<img src="${esc(b.src)}" alt="${esc(b.alt||"")}" style="width:${b.title?"calc(100% + 32px);margin:0 -16px":"100%"};display:block"></div>`;
   if (b.type==="times") return `<div class="card"><h3>${esc(b.title)}</h3>${b.items.map(i=>`<div class="t"><div class="d">${esc(i.when)}</div><div><b>${esc(i.what)}</b></div><div class="h">${esc(i.time)}</div></div>`).join("")}${b.note?`<div class="note">${esc(b.note)}</div>`:""}</div>`;
   if (b.type==="list") return `<div class="card"><h3>${esc(b.title)}</h3>${b.items.map(i=>`<div class="li"><div class="ic">${ICON[i.icon]||""}</div><div><b>${esc(i.title)}</b><p>${esc(i.text)}</p></div></div>`).join("")}</div>`;
   if (b.type==="countdown") return `<div class="card" id="cd" data-to="${b.to}"><h3>${esc(b.title)}</h3><div class="tiles"><div class="tile"><b id="d">0</b><span>DAYS</span></div><div class="tile"><b id="h">0</b><span>HRS</span></div><div class="tile"><b id="m">0</b><span>MIN</span></div><div class="tile"><b id="s">00</b><span>SEC</span></div></div></div>
