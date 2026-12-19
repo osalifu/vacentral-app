@@ -1,17 +1,5 @@
 [
  {
-  "start": "2026-12-18T22:00",
-  "end": "2026-12-18T23:59",
-  "name": "Friday Prayer Service",
-  "where": "In person",
-  "online": false,
-  "kind": "prayer",
-  "stream": false,
-  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/kVY4stBJEiOgts4LuqTwQ/3a008cf834824fb7b9ae80c805d12425.png",
-  "url": "https://vaapoc.chmeetings.com/events/",
-  "checkin": true
- },
- {
   "start": "2026-12-19T18:00",
   "end": "2026-12-19T19:00",
   "name": "Sisters Network Meeting",
@@ -1040,6 +1028,30 @@
   "kind": "fellowship",
   "stream": false,
   "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/ROWDMuxzaEamii74upfX4w/10cc9b028d0e4d028ced8b5c1f38c18d.png",
+  "url": "https://vaapoc.chmeetings.com/events/",
+  "checkin": true
+ },
+ {
+  "start": "2027-02-17T11:00",
+  "end": "2027-02-17T13:00",
+  "name": "Wednesday Prayer Meeting",
+  "where": "In person",
+  "online": false,
+  "kind": "prayer",
+  "stream": false,
+  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/MnJkEVumT0wFJAl5Zbdew/94133434258b4105bb79a41c5ae9c3f7.png",
+  "url": "https://vaapoc.chmeetings.com/events/",
+  "checkin": true
+ },
+ {
+  "start": "2027-02-17T20:00",
+  "end": "2027-02-17T21:30",
+  "name": "Twi Bible Study",
+  "where": "Teleconference",
+  "online": true,
+  "kind": "bible",
+  "stream": false,
+  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/LJysPzKUGKNpAgUiHB5A/4762592f1cb24bdbad0313f946c24d9a.png",
   "url": "https://vaapoc.chmeetings.com/events/",
   "checkin": true
  }
