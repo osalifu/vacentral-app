@@ -4,6 +4,7 @@ The calendar in ChMeetings is the single source of truth for meeting times: chan
 every page (Watch countdown, Events, Today, News "This week", the WhatsApp picture) follows on the next build.
 
 events()      -> dated events for the next ~60 days (saved to data/events.json as a fallback)
+recent(evs)   -> meetings already past this week (the feed drops them)
 weekly(evs)   -> the repeating weekly pattern in the config.json "weekly" format
 """
 import datetime as dt, json, re
@@ -73,6 +74,23 @@ def events(offline=False):
     print(f"calendar: {len(out)} events")
     return out or saved
 
+
+
+def recent(evs, today, days=8):
+    """Meetings that already happened in the last `days` days.
+
+    The ChMeetings feed only lists meetings still to come, so without this the This Week page loses
+    each day's meetings once the day is over. We keep our own short history in data/events_recent.json
+    (the build saves data/ back to GitHub) and return the past ones that are no longer in the feed.
+    """
+    cutoff = (today - dt.timedelta(days=days)).isoformat()
+    key = lambda e: (e["start"], e["name"])
+    keep = {key(e): e for e in load_json("events_recent.json", [])}
+    keep.update({key(e): e for e in evs if e["start"][:10] <= today.isoformat()})
+    hist = sorted((e for e in keep.values() if e["start"][:10] >= cutoff), key=lambda e: e["start"])
+    save_json("events_recent.json", hist)
+    now_keys = {key(e) for e in evs}
+    return [e for e in hist if key(e) not in now_keys]
 
 def _match(cal_name, day, conf):
     """Find the config.json entry for the same meeting, to keep its friendlier name and subtitle."""

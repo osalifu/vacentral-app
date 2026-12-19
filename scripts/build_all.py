@@ -273,7 +273,9 @@ def main():
     render("plan.html", "plan/index.html", PLAN=plan)
     render("watch.html", "watch/index.html", VIDEOS=vids, RECAPS=recaps)
     render("news.html", "news/index.html", NEWS=news)
-    render("thisweek.html", "thisweek/index.html", EVENTS=lite)
+    past = [{**{k: e[k] for k in ("start", "end", "name", "where", "online", "kind", "stream", "url")}, **friendly(e)}
+            for e in calendar_sync.recent(evs, dt.datetime.now(TZ).date())]
+    render("thisweek.html", "thisweek/index.html", EVENTS=past + lite)
     render("special.html", "special/index.html", EVENTS=lite, FAST=fast_info())
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
     render("verse.html", "verse/index.html", VERSES=verses)
