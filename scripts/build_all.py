@@ -334,6 +334,7 @@ def main():
     render("ministries.html", "ministry/index.html", ALLM=short)
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
     render("verse.html", "verse/index.html", VERSES=verses)
+    render("map.html", "map/index.html")
     render("bible.html", "bible/index.html", BOOKS=json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text()),
        TWI_BOOKS=json.loads((ROOT / "static" / "bible" / "twi" / "books.json").read_text(encoding="utf-8")))
     weekly(news, vids)
