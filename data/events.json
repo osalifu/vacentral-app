@@ -1,17 +1,5 @@
 [
  {
-  "start": "2026-12-20T11:30",
-  "end": "2026-12-20T13:30",
-  "name": "Sunday Twi Service",
-  "where": "In person",
-  "online": false,
-  "kind": "service",
-  "stream": true,
-  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/ETFl5NZCskKc6JImu2uw0A/b2971f5f864b451e94352445eb6206ee.png",
-  "url": "https://vaapoc.chmeetings.com/events/F68E9B854B3E023D",
-  "checkin": true
- },
- {
   "start": "2026-12-21T19:00",
   "end": "2026-12-21T20:00",
   "name": "Monday Prayer Meeting",
