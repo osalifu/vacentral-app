@@ -1,17 +1,5 @@
 [
  {
-  "start": "2026-12-20T09:30",
-  "end": "2026-12-20T11:00",
-  "name": "Sunday International Service",
-  "where": "In person",
-  "online": false,
-  "kind": "service",
-  "stream": true,
-  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/8o2Ojho10KQ8iiWox34vg/5609bb91955b4eacaae597284fee9945.png",
-  "url": "https://vaapoc.chmeetings.com/events/8E294B557FA37435",
-  "checkin": true
- },
- {
   "start": "2026-12-20T11:30",
   "end": "2026-12-20T13:30",
   "name": "Sunday Twi Service",
