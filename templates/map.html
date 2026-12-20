@@ -22,7 +22,6 @@ html,body{margin:0;background:#0a0f1e}
     <button data-v="map" class="on" role="tab" aria-selected="true">Map</button>
     <button data-v="sat" role="tab" aria-selected="false">Satellite</button>
     <button data-v="hyb" role="tab" aria-selected="false">Hybrid</button>
-    <button data-v="ter" role="tab" aria-selected="false">Terrain</button>
     <button data-v="street" role="tab" aria-selected="false">Street View</button>
   </div>
   <iframe id="f" title="Map to VA Central Assembly" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -37,7 +36,6 @@ const VIEWS = {
   map:    `https://maps.google.com/maps?q=${q}&ll=${ll}&z=17&t=m&output=embed`,
   sat:    `https://maps.google.com/maps?q=${q}&ll=${ll}&z=18&t=k&output=embed`,
   hyb:    `https://maps.google.com/maps?q=${q}&ll=${ll}&z=18&t=h&output=embed`,
-  ter:    `https://maps.google.com/maps?q=${q}&ll=${ll}&z=15&t=p&output=embed`,
   street: `https://maps.google.com/maps?layer=c&cbll=${M.street_lat || M.lat},${M.street_lng || M.lng}&cbp=11,${M.heading || 0},0,0,0&output=svembed`,
 };
 $("go").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
