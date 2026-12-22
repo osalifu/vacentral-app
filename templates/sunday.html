@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sunday · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+/* ---------- Sunday companion ---------- */
+.sd-hero{position:relative;margin:4px 16px 0;padding:26px 22px 22px;border-radius:26px;overflow:hidden;
+  background:radial-gradient(380px 220px at 100% 0,rgba(212,180,106,.22),transparent 70%),linear-gradient(160deg,#141C36,#0B1022 70%);border:1px solid rgba(212,180,106,.22)}
+.sd-hero h1{margin:12px 0 6px;font:600 clamp(32px,9vw,40px)/1.06 var(--serif);letter-spacing:-.015em}
+.sd-hero h1 em{color:var(--gold)}
+.sd-hero p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.sd-count{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.sd-count div{padding:14px 0 11px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);text-align:center}
+.sd-count b{display:block;font:600 34px/1 var(--serif);color:var(--txt)}
+.sd-count span{display:block;margin-top:6px;font:600 10.5px var(--sans);letter-spacing:.2em;color:var(--mute)}
+.sd-svc{display:grid;gap:8px;margin-top:14px}
+.sd-row{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.sd-row .tm{min-width:74px;font:600 20px var(--serif);color:var(--gold)}
+.sd-row .tm small{font:600 11px var(--sans);color:var(--mute);margin-left:2px}
+.sd-row b{display:block;font-size:15px}.sd-row span{font-size:12.5px;color:var(--mute)}
+.sd-row .next{margin-left:auto;padding:4px 9px;border-radius:999px;background:rgba(212,180,106,.14);color:var(--gold);font:700 10.5px var(--sans);letter-spacing:.12em}
+.sd-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.sd-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.16);font:600 14px var(--sans);color:var(--txt)}
+.sd-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.sd-btn.gold{background:linear-gradient(135deg,#E6CD8C,#C9A24F 55%,#B8913F);border:0;color:#17120A;box-shadow:0 10px 26px rgba(212,180,106,.22)}
+.sd-btn.wide{grid-column:1/-1}
+
+.sd-card{margin:16px 16px 0;padding:20px 18px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.sd-card h3{margin:10px 0 4px;font:600 21px/1.25 var(--serif)}
+.sd-card p{margin:6px 0 0;color:var(--mute);font-size:14px;line-height:1.55}
+.sd-quote{margin-top:12px;font:italic 500 17px/1.55 var(--serif);color:#E9E1CF}
+.sd-quote small{display:block;margin-top:8px;font:600 11px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--gold)}
+
+/* live */
+.sd-player{position:relative;margin:4px 0 0;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px rgba(229,72,77,.6),0 18px 50px rgba(0,0,0,.5)}
+.sd-player iframe,.sd-player img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.sd-live{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;background:var(--red);font:800 11px var(--sans);letter-spacing:.14em;color:#fff;z-index:2}
+.sd-live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:sdp 1.3s infinite}
+@keyframes sdp{50%{opacity:.25}}
+.sd-now{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 18px 0}
+.sd-now b{display:block;font:600 20px var(--serif)}.sd-now span{font-size:13px;color:var(--mute)}
+.sd-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);margin:14px 16px 0;padding:4px;border-radius:14px;background:rgba(10,15,30,.9);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.sd-tabs button{padding:11px 0;border-radius:10px;font:600 13.5px var(--sans);color:var(--mute)}
+.sd-tabs button.on{background:rgba(255,255,255,.1);color:var(--txt)}
+.sd-lang{display:flex;gap:6px;margin:14px 18px 0}
+.sd-lang button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font:600 12.5px var(--sans);color:var(--mute)}
+.sd-lang button.on{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+.sd-verse{margin:10px 16px 0;padding:18px 18px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(243,238,228,.06),rgba(243,238,228,.02));border:1px solid var(--line)}
+.sd-verse .ref{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--sans);letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.sd-verse .ref button{padding:5px 10px;border-radius:9px;border:1px solid var(--line);font:600 11.5px var(--sans);letter-spacing:0;color:var(--mute);text-transform:none}
+.sd-verse .tx{margin-top:10px;font:500 17px/1.6 var(--serif);color:var(--txt)}
+.sd-verse.new{animation:sdn .6s both}
+@keyframes sdn{from{opacity:0;transform:translateY(10px)}}
+.sd-notes{margin:14px 16px 0;padding:16px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.sd-notes .hd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
+.sd-notes .hd b{font:600 15px var(--serif);color:var(--txt)}
+.sd-notes textarea{width:100%;min-height:220px;margin-top:10px;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--txt);font:400 15.5px/1.65 var(--sans);resize:vertical;outline:0;
+  background-image:repeating-linear-gradient(transparent 0 24.6px,rgba(255,255,255,.05) 24.6px 25.6px);background-position:0 13px}
+.sd-notes textarea:focus{border-color:rgba(212,180,106,.5)}
+.sd-saved{color:var(--green)}
+.sd-givebox{margin:14px 16px 0;padding:22px 18px;border-radius:22px;text-align:center;background:radial-gradient(300px 160px at 50% 0,rgba(212,180,106,.18),transparent 70%),rgba(255,255,255,.03);border:1px solid rgba(212,180,106,.25)}
+.sd-givebox h3{margin:8px 0 6px;font:600 24px var(--serif)}
+.sd-givebox p{margin:0 auto 16px;max-width:30ch;color:var(--mute);font-size:14px;line-height:1.5}
+
+/* after */
+.sd-word{position:relative;display:block;margin:4px 16px 0;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.sd-word img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sd-word{background:rgba(255,255,255,.03)}
+.sd-word .cap{padding:16px 18px 18px}
+.sd-word .cap b{display:block;margin-top:8px;font:600 22px/1.2 var(--serif)}
+.sd-word .cap span{font-size:13px;color:var(--mute)}
+.sd-play{position:absolute;right:14px;top:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:1;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.sd-play svg{width:18px;height:18px;fill:#0A0F1E;margin-left:3px}
+.sd-pts{counter-reset:p;margin:10px 0 0;padding:0;list-style:none}
+.sd-pts li{counter-increment:p;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.sd-pts li:first-child{border-top:0}
+.sd-pts li::before{content:counter(p);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(212,180,106,.45);color:var(--gold);font:600 15px/30px var(--serif);text-align:center}
+.sd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sd-chips a{padding:8px 12px;border-radius:11px;border:1px solid var(--line);font:600 13px var(--sans)}
+.sd-chips a small{color:var(--gold);margin-left:6px}
+.sd-qs{margin:12px 0 0;padding:0;list-style:none}
+.sd-qs li{padding:12px 14px;margin-top:8px;border-radius:14px;background:rgba(143,163,209,.08);border:1px solid rgba(143,163,209,.16);font-size:14.5px;line-height:1.5}
+.sd-mine{white-space:pre-wrap;margin-top:12px;padding:14px;border-radius:14px;background:rgba(0,0,0,.22);font-size:14px;line-height:1.6;color:#DCD6C8}
+.sd-sample{margin:16px 16px 0;padding:10px 14px;border-radius:12px;background:rgba(229,72,77,.12);border:1px dashed rgba(229,72,77,.5);font-size:12.5px;color:#F2B8BA;text-align:center}
+.sd-foot{margin:24px 20px 0;text-align:center;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Sunday</b></div></div>
+  <div id="app"></div>
+  <p class="sd-foot" id="foot"></p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const LATEST = /*__LATEST__*/null;     // latest Sunday sermon + its notes (if written)
+const SUNDAY = /*__SUNDAY__*/null;     // this Sunday's scriptures, entered by the media team
+const DEMO = Q.get("demo") === "1";
+if (DEMO) {                            // preview only: example notes for the design pictures
+  LATEST.recap = LATEST.recap || {
+    points: ["God lifts up those who bow low: humility comes before honour (1 Peter 5:6).",
+             "Jesus is our pattern: He emptied Himself, took the form of a servant and obeyed to the cross.",
+             "Because He humbled Himself, God highly exalted Him; the way up in the Kingdom is down.",
+             "Humility is a daily choice: in our homes, at work and in how we serve the church."],
+    questions: ["Where is God asking you to take the lower seat this week?",
+                "What does Philippians 2:5–9 teach about how we treat one another?",
+                "Share a time when God lifted you after a season of humbling."],
+    scriptures: SUNDAY.scriptures.map(s => s.ref)};
+}
+const EARLY = 10*60e3, LATE = 15*60e3;
+const STREAM = CFG.weekly.filter(w => w.stream);
+const store = { get(k,d){ try { return JSON.parse(localStorage.getItem("sd."+k)) ?? d } catch(e){ return d } }, set(k,v){ try { localStorage.setItem("sd."+k, JSON.stringify(v)) } catch(e){} } };
+const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"});
+const fmtD = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"});
+const ymd = ms => new Date(ms).toISOString().slice(0,10);
+function services(now){
+  const out = [], d0 = new Date(now); d0.setUTCHours(0,0,0,0);
+  for (let i = -1; i < 9; i++) { const d = new Date(d0.getTime() + i*864e5), day = ymd(d.getTime());
+    for (const w of STREAM) if (d.getUTCDay() === w.day) out.push({...w, s: W(day+"T"+w.start), e: W(day+"T"+w.end)}); }
+  return out.sort((a,b) => a.s - b.s);
+}
+function phase(){
+  const now = wallNow(), all = services(now);
+  const live = all.find(x => now >= x.s - EARLY && now < x.e + LATE);
+  const next = all.find(x => x.s > now && x !== live);
+  const forced = Q.get("state");
+  const dow = new Date(now).getUTCDay();
+  const p = forced || (live ? "live" : (dow === 6 || dow === 0) ? "before" : "after");
+  return {p, now, live: live || all.find(x => x.s > now), next};
+}
+const lang = () => store.get("lang", "kjv");
+const notesKey = () => "notes." + (SUNDAY.date || ymd(wallNow()));
+const ICON = {
+  cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+  gift:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></svg>'};
+
+/* ---------------- before: countdown and services ---------------- */
+function before(st){
+  const day = st.live, rows = services(st.now).filter(x => ymd(x.s) === ymd(day.s));
+  const verse = SUNDAY.scriptures.filter(s => s.kjv).sort((a,b) => a.kjv.length - b.kjv.length)[0];
+  return `
+  <section class="sd-hero">
+    <div class="kicker">${esc(fmtD(day.s).toUpperCase().replace(",", " ·"))}</div>
+    <h1>Come, let us <em>worship</em></h1>
+    <p>In person at 8002 Haute Court, or live here in the app.</p>
+    <div class="sd-count" id="count"></div>
+    <div class="sd-svc">${rows.map(x => `<div class="sd-row"><div class="tm">${fmtT(x.s).replace(/ (AM|PM)/," <small>$1</small>")}</div><div><b>${esc(x.name)}</b><span>${esc(x.sub)}</span></div>${x === day ? '<span class="next">NEXT</span>' : ""}</div>`).join("")}</div>
+    <div class="sd-acts">
+      <button class="sd-btn gold" data-cal>${ICON.cal}Remind me</button>
+      <a class="sd-btn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CFG.address)}" target="_blank" rel="noopener">${ICON.pin}Directions</a>
+    </div>
+  </section>
+  ${verse ? `<section class="sd-card"><div class="kicker">PREPARE YOUR HEART</div><h3>${esc(SUNDAY.theme || "This Sunday's word")}</h3><div class="sd-quote">“${esc(verse.kjv)}”<small>${esc(verse.ref.toUpperCase())}</small></div></section>` : ""}
+  ${LATEST ? lastWordMini() : ""}`;
+}
+function tickCount(){
+  const el = $("count"); if (!el) return;
+  const st = phase(), ms = Math.max(0, st.live.s - st.now);
+  const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4);
+  el.innerHTML = [[d,"DAYS"],[h,"HOURS"],[m,"MINS"]].map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+function lastWordMini(){
+  return `<a class="sd-card" style="display:flex;gap:14px;align-items:center" href="?state=after${DEMO?"&demo=1":""}">
+    <img src="https://i.ytimg.com/vi/${LATEST.id}/mqdefault.jpg" alt="" style="width:96px;border-radius:12px;aspect-ratio:16/9;object-fit:cover">
+    <div><div class="kicker">LAST SUNDAY</div><b style="display:block;margin-top:6px;font:600 16px/1.3 var(--serif)">${esc(LATEST.title)}</b><span style="font-size:12.5px;color:var(--mute)">Notes &amp; questions ›</span></div></a>`;
+}
+
+/* ---------------- live: player, scripture, notes, give ---------------- */
+let tab = Q.get("tab") || "word";
+function live(st){
+  const x = st.live;
+  const player = DEMO
+    ? `<img src="https://i.ytimg.com/vi/${LATEST.id}/maxresdefault.jpg" alt="">`
+    : `<iframe src="https://www.youtube.com/embed/live_stream?channel=${CFG.channel_id}&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  return `
+  <div class="sd-player"><span class="sd-live"><i></i>LIVE</span>${player}</div>
+  <div class="sd-now"><div><b>${esc(x.name)}</b><span>${esc(x.sub)} · started ${fmtT(x.s)}</span></div>
+    <button class="sd-btn" data-share style="padding:10px 12px">${ICON.share}</button></div>
+  <div class="sd-tabs">${[["word","Scripture"],["notes","My notes"],["give","Give"]].map(([k,t]) => `<button class="${tab===k?"on":""}" data-tab="${k}">${t}</button>`).join("")}</div>
+  <div id="pane">${pane()}</div>`;
+}
+function pane(){
+  if (tab === "notes") {
+    const v = store.get(notesKey(), "");
+    return `<div class="sd-notes"><div class="hd"><b>${esc(fmtD(wallNow()))}</b><span id="saved" class="${v?"sd-saved":""}">${v?"Saved on this phone":"Notes stay on this phone"}</span></div>
+      <textarea id="notes" placeholder="What is God saying to you today?">${esc(v)}</textarea>
+      <div class="sd-acts"><button class="sd-btn" data-copy-notes>Copy</button><button class="sd-btn" data-share-notes>${ICON.share}Share</button></div></div>`;
+  }
+  if (tab === "give") return `<div class="sd-givebox"><div class="kicker" style="justify-content:center">OFFERING</div><h3>Give as you worship</h3>
+      <p>Your tithe or offering, in under a minute. Secure, with an emailed receipt.</p>
+      <div class="sd-acts"><a class="sd-btn gold" href="${link("give")}" target="_blank" rel="noopener">${ICON.gift}Offering</a><a class="sd-btn" href="${link("give")}" target="_blank" rel="noopener">Tithe</a></div></div>`;
+  const L = lang();
+  if (!SUNDAY.scriptures.length) return `<div class="sd-card"><p>Scriptures appear here as the preacher reads them.</p></div>`;
+  return `<div class="sd-lang">${[["kjv","English · KJV"],["twi","Twi"]].map(([k,t]) => `<button class="${L===k?"on":""}" data-lang="${k}">${t}</button>`).join("")}</div>` +
+    SUNDAY.scriptures.map((s,i) => `<div class="sd-verse ${i===SUNDAY.scriptures.length-1?"new":""}"><div class="ref">${esc(L==="twi" ? s.twiRef || s.ref : s.ref)}<button data-copyv="${i}">Copy</button></div><div class="tx">${esc(L==="twi" ? s.twi || s.kjv : s.kjv)}</div></div>`).reverse().join("");
+}
+
+/* ---------------- after: last Sunday's word ---------------- */
+function after(st){
+  const r = LATEST.recap, mine = store.get("notes." + (LATEST.date || ""), "");
+  const next = st.next;
+  return `
+  <a class="sd-word" href="${CFG.site_url}/watch/?v=${LATEST.id}">
+    <img src="https://i.ytimg.com/vi/${LATEST.id}/maxresdefault.jpg" alt="">
+    <span class="sd-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+    <div class="cap"><div class="kicker">LAST SUNDAY'S WORD</div><b>${esc(LATEST.title)}</b><span>${esc(LATEST.speaker)}${LATEST.when ? " · " + esc(LATEST.when) : ""}</span></div></a>
+  ${r ? `
+  <section class="sd-card"><div class="kicker">KEY POINTS</div><ol class="sd-pts">${r.points.map(p => `<li>${esc(p)}</li>`).join("")}</ol></section>
+  ${r.scriptures && r.scriptures.length ? `<section class="sd-card"><div class="kicker">SCRIPTURES</div><div class="sd-chips">${r.scriptures.map(x => `<a href="${CFG.site_url}/bible/?ref=${encodeURIComponent(x)}">${esc(x)}<small>KJV · Twi</small></a>`).join("")}</div></section>` : ""}
+  <section class="sd-card"><div class="kicker">FOR REFLECTION &amp; SMALL GROUPS</div><ul class="sd-qs">${r.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul></section>`
+  : `<section class="sd-card"><p>Sermon notes appear here on Monday.</p></section>`}
+  <section class="sd-card"><div class="kicker">MY NOTES FROM SUNDAY</div>${mine ? `<div class="sd-mine">${esc(mine)}</div>` : `<p>Take notes during the live service: they're kept here for the week.</p>`}</section>
+  <div class="sd-acts" style="margin:16px 16px 0">
+    <button class="sd-btn gold" data-share-recap>${ICON.share}Share this word</button>
+    <button class="sd-btn" data-cal>${ICON.cal}${next ? "Next Sunday" : "Remind me"}</button>
+  </div>`;
+}
+
+/* ---------------- draw and events ---------------- */
+function draw(){
+  const st = phase();
+  $("app").innerHTML = (DEMO ? `<div class="sd-sample">Design preview: example sermon notes</div>` : "") +
+    (st.p === "live" ? live(st) : st.p === "before" ? before(st) : after(st));
+  $("foot").textContent = st.p === "live" ? "" : "VA Central Assembly · Springfield, Virginia";
+  tickCount();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tab],[data-lang],[data-cal],[data-share],[data-copyv],[data-copy-notes],[data-share-notes],[data-share-recap]"); if (!b) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; $("pane").innerHTML = pane(); document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === tab)); return; }
+  if (b.dataset.lang) { store.set("lang", b.dataset.lang); $("pane").innerHTML = pane(); return; }
+  if (b.dataset.copyv) { const s = SUNDAY.scriptures[+b.dataset.copyv], t = lang()==="twi" ? s.twi : s.kjv; navigator.clipboard && navigator.clipboard.writeText(`${t} (${lang()==="twi" ? s.twiRef : s.ref})`); toast("Verse copied"); return; }
+  if (b.hasAttribute("data-cal")) { const x = phase(); const n = x.p === "after" ? x.next : x.live; const iso = ms => new Date(ms).toISOString().slice(0,16);
+    ics(iso(n.s), iso(n.e), `${n.name} · VA Central`, CFG.address, CFG.site_url + "/sunday/"); return; }
+  if (b.hasAttribute("data-share")) { shareIt({title:"We're live", text:"Join VA Central Assembly live now", url: CFG.site_url + "/sunday/"}); return; }
+  if (b.hasAttribute("data-copy-notes")) { navigator.clipboard && navigator.clipboard.writeText($("notes").value); toast("Notes copied"); return; }
+  if (b.hasAttribute("data-share-notes")) { shareIt({title:"My sermon notes", text: $("notes").value}); return; }
+  if (b.hasAttribute("data-share-recap")) { const r = LATEST.recap;
+    shareIt({title: LATEST.title, text: `${LATEST.title}${LATEST.speaker ? " · " + LATEST.speaker : ""}\n\n` + (r ? r.points.map((p,i) => `${i+1}. ${p}`).join("\n") + "\n\n" : ""), url: CFG.site_url + "/sunday/"}); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id !== "notes") return;
+  store.set(notesKey(), e.target.value); const s = $("saved"); s.textContent = "Saved on this phone"; s.className = "sd-saved";
+});
+if (DEMO && Q.get("notes")) store.set(notesKey(), "Humility before honour: 1 Peter 5:6\n\n• The way up is down\n• Jesus took the servant's towel\n• Pray for a teachable heart this week");
+draw(); setInterval(() => phase().p === "before" && tickCount(), 20e3);
+</script>
+</body>
+</html>

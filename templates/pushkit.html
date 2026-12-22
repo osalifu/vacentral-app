@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>This week's notifications · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.pk-hero{margin:4px 16px 0;padding:22px 20px;border-radius:24px;background:linear-gradient(160deg,#141C36,#0B1022 70%);border:1px solid var(--line)}
+.pk-hero h1{margin:10px 0 6px;font:600 28px/1.12 var(--serif)}
+.pk-hero p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.pk-steps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pk-steps i{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font:600 11.5px var(--sans);font-style:normal;color:#C8CEDC}
+.pk-day{margin:22px 20px 8px;font:600 11px var(--sans);letter-spacing:.2em;color:var(--gold)}
+.pk-c{margin:0 16px 10px;padding:14px 14px 12px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.pk-c.done{opacity:.5}
+.pk-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.pk-meta b{padding:4px 9px;border-radius:9px;background:rgba(212,180,106,.14);color:var(--gold);font:700 12px var(--sans)}
+.pk-meta .k{margin-left:auto;padding:3px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px}
+.pk-phone{margin-top:10px;padding:12px 14px;border-radius:16px;background:rgba(240,240,245,.92);color:#111}
+.pk-phone .ap{display:flex;align-items:center;gap:8px;font:600 11.5px -apple-system,Arial;color:#555}
+.pk-phone .ap i{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#E6CD8C,#B8913F);font:800 8px/18px Arial;font-style:normal;text-align:center;color:#17120A}
+.pk-phone b{display:block;margin-top:6px;font:700 14.5px -apple-system,Arial}
+.pk-phone p{margin:2px 0 0;font:400 14px/1.4 -apple-system,Arial}
+.pk-link{margin-top:8px;font-size:12px;color:var(--mute);word-break:break-all}
+.pk-acts{display:flex;gap:8px;margin-top:10px}
+.pk-btn{flex:1;padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.16);font:600 13px var(--sans);color:var(--txt)}
+.pk-btn.gold{background:linear-gradient(135deg,#E6CD8C,#C9A24F 55%,#B8913F);border:0;color:#17120A}
+.pk-foot{margin:22px 22px 0;text-align:center;font-size:12px;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY · STAFF</span><b>Notifications</b></div></div>
+  <section class="pk-hero"><div class="kicker">THIS WEEK</div><h1>Ready-to-send notifications</h1>
+    <p>Written for you from the church calendar. At each time, copy the message into ChMeetings and send.</p>
+    <div class="pk-steps"><i>1 · Copy</i><i>2 · ChMeetings › Notifications › Send push</i><i>3 · Paste title, message and link</i><i>4 · Send</i></div></section>
+  <div id="list"></div>
+  <p class="pk-foot">At most one a day, plus Sunday's live alerts. Keep them short and warm: people switch off apps that shout.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const EVENTS = /*__EVENTS__*/null;
+const LATEST = /*__LATEST__*/null;
+const DAYMS = 864e5, now = wallNow();
+const fmtT = ms => new Date(ms).toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"});
+const fmtD = ms => new Date(ms).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"short",day:"numeric"});
+const S = CFG.site_url, done = new Set(JSON.parse(localStorage.getItem("pk.done") || "[]"));
+function build(){
+  const out = [], end = now + 7*DAYMS, evs = EVENTS.map(e => ({...e, s: W(e.start)})).filter(e => e.s > now && e.s < end);
+  const sundays = evs.filter(e => e.stream).sort((a,b) => a.s - b.s);
+  const byDay = {}; sundays.forEach(e => (byDay[e.start.slice(0,10)] ||= []).push(e));
+  for (const [day, list] of Object.entries(byDay)) {
+    const first = list[0], sat = first.s - DAYMS;   // evening before
+    out.push({at: Math.floor(sat/DAYMS)*DAYMS + 18*36e5, kind:"Sunday", title:"Come, let us worship 🙏",
+      text: list.map(e => `${e.label} ${fmtT(e.s)}`).join(" · ") + ". In person or live in the app.", link: S + "/sunday/"});
+    list.forEach(e => out.push({at: e.s - 10*6e4, kind:"Live", title:`${e.label} begins in 10 minutes`, text:"Join us in person, or tap to watch live in the app.", link: S + "/sunday/"}));
+    const mon = W(day) + DAYMS + 8*36e5;
+    if (LATEST) out.push({at: mon, kind:"Recap", title:"Last Sunday's word 📖", text:`${LATEST.title}${LATEST.speaker ? ", " + LATEST.speaker : ""}. Key points and questions for your week.`, link: S + "/sunday/"});
+  }
+  evs.filter(e => !e.stream && !e.online && !/prayer|bible study|movement/i.test(e.label)).slice(0,2).forEach(e =>
+    out.push({at: Math.floor(e.s/DAYMS)*DAYMS - DAYMS + 18*36e5, kind:"Event", title:`Tomorrow: ${e.label}`, text:`${fmtT(e.s)} at ${!e.where || /^in person/i.test(e.where) ? "the church" : e.where}. We'd love to see you there.`, link: e.url || S + "/events/"}));
+  const wed = (() => { let d = Math.floor(now/DAYMS)*DAYMS; while (new Date(d).getUTCDay() !== 3 || d + 12*36e5 < now) d += DAYMS; return d + 12*36e5; })();
+  return out.filter(x => x.at > now - 36e5).sort((a,b) => a.at - b.at);
+}
+function draw(){
+  let last = "";
+  $("list").innerHTML = build().map((x,i) => { const day = fmtD(x.at), id = x.kind + x.at, h = day !== last ? `<div class="pk-day">${day.toUpperCase()}</div>` : ""; last = day;
+    return h + `<article class="pk-c ${done.has(id)?"done":""}"><div class="pk-meta"><b>${fmtT(x.at)}</b><span>Send at</span><span class="k">${x.kind}</span></div>
+      <div class="pk-phone"><div class="ap"><i>VA</i>VA CENTRAL ASSEMBLY · now</div><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>
+      <div class="pk-link">Link: ${esc(x.link)}</div>
+      <div class="pk-acts"><button class="pk-btn gold" data-copy="${i}">Copy message</button><button class="pk-btn" data-done="${id}">${done.has(id) ? "Sent ✓" : "Mark sent"}</button></div></article>`; }).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy],[data-done]"); if (!b) return;
+  if (b.dataset.copy) { const x = build()[+b.dataset.copy]; navigator.clipboard && navigator.clipboard.writeText(`${x.title}\n${x.text}\n${x.link}`); toast("Copied: paste into ChMeetings"); return; }
+  const id = b.dataset.done; done.has(id) ? done.delete(id) : done.add(id); localStorage.setItem("pk.done", JSON.stringify([...done])); draw();
+});
+draw();
+</script>
+</body>
+</html>

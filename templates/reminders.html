@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Reminders · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.rm-hero{margin:4px 16px 0;padding:24px 22px 22px;border-radius:26px;background:radial-gradient(320px 200px at 100% 0,rgba(212,180,106,.2),transparent 70%),linear-gradient(160deg,#141C36,#0B1022 70%);border:1px solid rgba(212,180,106,.22)}
+.rm-hero h1{margin:12px 0 6px;font:600 clamp(30px,8.6vw,38px)/1.08 var(--serif);letter-spacing:-.01em}
+.rm-hero h1 em{color:var(--gold)}
+.rm-hero p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.rm-list{display:grid;gap:10px;margin:16px 16px 0}
+.rm-c{padding:16px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.rm-c.on{border-color:rgba(212,180,106,.4);background:linear-gradient(180deg,rgba(212,180,106,.07),rgba(212,180,106,.02))}
+.rm-top{display:flex;align-items:center;gap:14px}
+.rm-ico{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,.06)}
+.rm-top .t{flex:1;min-width:0}.rm-top b{display:block;font:600 16.5px var(--serif)}.rm-top span{display:block;margin-top:2px;font-size:12.5px;color:var(--mute);line-height:1.4}
+.rm-sw{flex:none;position:relative;width:52px;height:31px;border-radius:999px;background:rgba(255,255,255,.14);transition:background .2s}
+.rm-sw::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .2s}
+.rm-sw.on{background:linear-gradient(135deg,#E6CD8C,#B8913F)}.rm-sw.on::after{transform:translateX(21px)}
+.rm-when{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rm-when i{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font:600 11.5px var(--sans);font-style:normal;color:#C8CEDC}
+.rm-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rm-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border-radius:13px;border:1px solid rgba(255,255,255,.16);font:600 13.5px var(--sans);color:var(--txt)}
+.rm-btn.gold{background:linear-gradient(135deg,#E6CD8C,#C9A24F 55%,#B8913F);border:0;color:#17120A}
+.rm-btn img{width:16px;height:16px}
+.rm-h2{margin:26px 20px 10px;font:600 20px var(--serif)}
+.rm-how{margin:0 16px;padding:4px 16px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.rm-how details{border-top:1px solid var(--line)}.rm-how details:first-child{border-top:0}
+.rm-how summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font:600 14.5px var(--sans);cursor:pointer}
+.rm-how summary::after{content:"+";font-size:20px;color:var(--gold)}.rm-how details[open] summary::after{content:"–"}
+.rm-how ol{margin:0 0 14px;padding-left:20px;color:#C8CEDC;font-size:13.5px;line-height:1.7}
+.rm-how b{color:var(--txt)}
+.rm-quiet{display:flex;gap:12px;align-items:flex-start;margin:14px 16px 0;padding:14px 16px;border-radius:16px;background:rgba(143,163,209,.08);border:1px solid rgba(143,163,209,.18);font-size:13px;color:#C9D4F0;line-height:1.5}
+.rm-foot{margin:22px 22px 0;text-align:center;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Reminders</b></div></div>
+  <section class="rm-hero"><div class="kicker">REMINDERS</div><h1>Never miss a <em>moment</em></h1>
+    <p>Choose what you'd like a gentle nudge for. Times update by themselves when the church calendar changes.</p></section>
+  <div class="rm-list" id="list"></div>
+  <div class="rm-quiet"><span>🔕</span><span>We keep it gentle: a handful of reminders a week, never late at night. To stop calendar reminders, remove the VA Central calendar in your phone's calendar settings.</span></div>
+  <h2 class="rm-h2">Not seeing alerts?</h2>
+  <div class="rm-how">
+    <details><summary>iPhone</summary><ol><li>Tap <b>Add to calendar</b>, then <b>Subscribe</b>.</li><li>On the next screen turn <b>Remove Alerts</b> off, then tap <b>Add</b>.</li><li>Already added? Settings › Calendar › Accounts › Subscribed Calendars › turn <b>Remove Alerts</b> off.</li></ol></details>
+    <details><summary>Android / Google Calendar</summary><ol><li>Tap <b>Google Calendar</b>, then <b>Add</b>.</li><li>In Google Calendar open Settings › the VA Central calendar › <b>Notifications</b>.</li><li>Add <b>10 minutes before</b> (services) or <b>1 day before</b> (events).</li></ol></details>
+    <details><summary>Notifications from the church app</summary><ol><li>Open phone Settings › Notifications › <b>VA Central Assembly</b> (ChMeetings).</li><li>Turn on <b>Allow notifications</b>.</li></ol></details>
+  </div>
+  <p class="rm-foot">Calendar reminders work on any phone, with no account needed.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const FEED = n => CFG.site_url.replace(/^https?:/, "webcal:") + "/feeds/" + n + ".ics";
+const GCAL = n => "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(FEED(n));
+const ITEMS = [
+  {id:"services", ico:"⛪", bg:"rgba(212,180,106,.16)", title:"Sunday services", sub:"10 minutes before First Service and the Twi Service", when:["Sun 9:20 AM","Sun 11:20 AM"], feed:"services"},
+  {id:"daily", ico:"🍞", bg:"rgba(157,191,158,.16)", title:"Daily Bread", sub:"Your five minutes with God, every morning", when:["Every day 6:30 AM"], feed:"daily"},
+  {id:"events", ico:"📅", bg:"rgba(143,163,209,.16)", title:"Events & prayer meetings", sub:"The day before, and 1 hour before. Call-in meetings 15 minutes before.", when:["Day before","1 hour before"], feed:"events"},
+  {id:"push", ico:"🔔", bg:"rgba(229,72,77,.14)", title:"We're live & new sermons", sub:"Sent by the church through the app: live services, last Sunday's notes, special news", when:["A few a week"], app:true}];
+const store = { get(k,d){ try { return JSON.parse(localStorage.getItem("rm."+k)) ?? d } catch(e){ return d } }, set(k,v){ try { localStorage.setItem("rm."+k, JSON.stringify(v)) } catch(e){} } };
+const on = new Set(store.get("on", Q.get("demo") ? ["services","daily"] : []));
+function draw(){
+  $("list").innerHTML = ITEMS.map(x => `<section class="rm-c ${on.has(x.id)?"on":""}">
+    <div class="rm-top"><div class="rm-ico" style="background:${x.bg}">${x.ico}</div><div class="t"><b>${x.title}</b><span>${x.sub}</span></div>
+      <button class="rm-sw ${on.has(x.id)?"on":""}" data-sw="${x.id}" role="switch" aria-checked="${on.has(x.id)}" aria-label="${x.title}"></button></div>
+    <div class="rm-when">${x.when.map(w => `<i>${w}</i>`).join("")}</div>
+    ${on.has(x.id) ? (x.app
+      ? `<div class="rm-sub"><a class="rm-btn gold" href="#how" data-how>Turn on app notifications</a><a class="rm-btn" href="${CFG.site_url}/sunday/">See this Sunday</a></div>`
+      : `<div class="rm-sub"><a class="rm-btn gold" href="${FEED(x.feed)}" data-top>Add to calendar</a><a class="rm-btn" href="${GCAL(x.feed)}" target="_blank" rel="noopener">Google Calendar</a></div>`) : ""}
+  </section>`).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sw],[data-how]"); if (!b) return;
+  if (b.dataset.sw) { const id = b.dataset.sw; on.has(id) ? on.delete(id) : on.add(id); store.set("on", [...on]); draw();
+    if (on.has(id)) toast(ITEMS.find(x => x.id === id).app ? "Now turn on notifications for the app" : "Tap Add to calendar to finish"); return; }
+  if (b.hasAttribute("data-how")) { e.preventDefault(); const d = document.querySelectorAll(".rm-how details")[2]; d.open = true; d.scrollIntoView({behavior:"smooth", block:"center"}); }
+});
+draw();
+</script>
+</body>
+</html>

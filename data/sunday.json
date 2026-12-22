@@ -1,0 +1,6 @@
+{
+  "_help": "Before each Sunday: set the date, a theme and the scriptures the preacher will read. They show in the app's Sunday page (KJV and Twi). Leave theme and scriptures empty when unknown.",
+  "date": "",
+  "theme": "",
+  "scriptures": []
+}

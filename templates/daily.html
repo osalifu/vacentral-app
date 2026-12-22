@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Daily Bread · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+/* ---------- Daily Bread ---------- */
+.db-head{display:flex;align-items:center;gap:16px;margin:4px 16px 0;padding:22px 20px;border-radius:26px;
+  background:radial-gradient(320px 200px at 100% 0,rgba(212,180,106,.22),transparent 70%),linear-gradient(160deg,#141C36,#0B1022 70%);border:1px solid rgba(212,180,106,.22)}
+.db-head .t{flex:1;min-width:0}
+.db-head h1{margin:10px 0 4px;font:600 30px/1.1 var(--serif);letter-spacing:-.01em}
+.db-head h1 em{color:var(--gold)}
+.db-head p{margin:0;font-size:13.5px;color:var(--mute)}
+.db-ring{position:relative;flex:none;width:96px;height:96px}
+.db-ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.db-ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.db-ring .bg{stroke:rgba(255,255,255,.08)}.db-ring .fg{stroke:url(#g);transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.db-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.db-ring b{font:600 30px/1 var(--serif)}.db-ring span{margin-top:3px;font:600 9.5px var(--sans);letter-spacing:.16em;color:var(--mute)}
+.db-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 16px 0;padding:14px 12px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.db-week div{text-align:center}
+.db-week span{display:block;font:600 10.5px var(--sans);letter-spacing:.1em;color:var(--mute)}
+.db-week i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:7px auto 0;border-radius:50%;border:1px dashed rgba(255,255,255,.16);font-style:normal;font-size:14px}
+.db-week i.on{border:0;background:linear-gradient(135deg,#E6CD8C,#B8913F);color:#17120A;font-weight:800}
+.db-week i.today{border:1.5px solid var(--gold)}
+.db-next{margin:10px 18px 0;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mute)}
+.db-bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.db-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#E6CD8C,#B8913F)}
+
+.db-step{position:relative;margin:14px 16px 0;padding:18px 18px 16px 18px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:all .3s}
+.db-step.done{border-color:rgba(157,191,158,.35);background:linear-gradient(180deg,rgba(157,191,158,.07),rgba(157,191,158,.02))}
+.db-sh{display:flex;align-items:center;gap:10px}
+.db-num{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(212,180,106,.5);display:flex;align-items:center;justify-content:center;font:600 13px var(--serif);color:var(--gold)}
+.db-step.done .db-num{border:0;background:var(--green);color:#0E1A10;font:800 14px var(--sans)}
+.db-sh small{font:600 11px var(--sans);letter-spacing:.2em;color:var(--mute)}
+.db-sh .min{margin-left:auto;font-size:11.5px;color:var(--mute)}
+.db-verse{margin-top:14px;font:500 19px/1.55 var(--serif);color:var(--txt)}
+.db-ref{margin-top:10px;font:600 11.5px var(--sans);letter-spacing:.2em;color:var(--gold)}
+.db-read{margin-top:12px;font:600 21px/1.3 var(--serif)}
+.db-read + p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.db-pray{margin-top:12px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.22);font:italic 500 17px/1.55 var(--serif);color:#E9E1CF}
+.db-acts{display:flex;gap:8px;margin-top:14px}
+.db-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 10px;border-radius:13px;border:1px solid rgba(255,255,255,.16);font:600 14px var(--sans);color:var(--txt)}
+.db-btn.gold{background:linear-gradient(135deg,#E6CD8C,#C9A24F 55%,#B8913F);border:0;color:#17120A}
+.db-btn.ok{background:rgba(157,191,158,.14);border-color:rgba(157,191,158,.4);color:var(--green)}
+.db-btn.sm{flex:none;padding:12px 14px}
+
+.db-done{margin:14px 16px 0;padding:24px 20px;border-radius:24px;text-align:center;background:radial-gradient(300px 160px at 50% 0,rgba(212,180,106,.25),transparent 70%),rgba(255,255,255,.03);border:1px solid rgba(212,180,106,.35);animation:dbin .5s both}
+@keyframes dbin{from{opacity:0;transform:scale(.97)}}
+.db-done .big{font-size:40px}
+.db-done h3{margin:6px 0 4px;font:600 24px var(--serif)}
+.db-done p{margin:0 0 14px;color:var(--mute);font-size:14px}
+
+.db-h2{margin:26px 20px 10px;font:600 20px var(--serif)}
+.db-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px}
+.db-badge{padding:14px 4px 12px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);text-align:center}
+.db-badge .m{width:48px;height:48px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,.05);filter:grayscale(1);opacity:.45}
+.db-badge.on .m{filter:none;opacity:1;background:radial-gradient(circle at 30% 30%,#F3DFA6,#B8913F);box-shadow:0 6px 18px rgba(212,180,106,.35)}
+.db-badge b{display:block;margin-top:8px;font:600 13px var(--serif)}
+.db-badge span{display:block;font-size:11px;color:var(--mute)}
+.db-rem{display:flex;align-items:center;gap:14px;margin:14px 16px 0;padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(143,163,209,.12),rgba(143,163,209,.03));border:1px solid rgba(143,163,209,.22)}
+.db-rem .t{flex:1}.db-rem b{display:block;font:600 16px var(--serif)}.db-rem span{font-size:12.5px;color:var(--mute)}
+.db-rem select{appearance:none;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:var(--txt);font:600 13.5px var(--sans)}
+.db-sample{margin:0 16px 10px;padding:10px 14px;border-radius:12px;background:rgba(229,72,77,.12);border:1px dashed rgba(229,72,77,.5);font-size:12.5px;color:#F2B8BA;text-align:center}
+.db-foot{margin:22px 22px 0;text-align:center;font-size:12px;color:var(--mute)}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:30}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Daily Bread</b></div></div>
+  <div id="app"></div>
+  <p class="db-foot">Your streak is saved on this phone.</p>
+</div>
+<canvas class="burst" id="burst"></canvas>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const VERSES = /*__VERSES__*/null || [];
+const PLAN = /*__PLAN__*/null;           // {start, names, plans:{bible:[label], nt:[label]}}
+const PRAYERS = ["Lord, let this word take root in my heart today.","Father, help me to trust You in everything I face today.","Holy Spirit, guide my steps and guard my words today.",
+  "Lord, make me a blessing to someone today.","Jesus, thank You for Your faithfulness. Strengthen me today.","Father, give me peace where there is worry, and faith where there is fear.",
+  "Lord, open my eyes to see Your goodness today."];
+const BADGES = [[7,"🌱","Faithful","7 days"],[30,"🔥","Rooted","30 days"],[100,"⭐","Steadfast","100 days"],[365,"👑","Crowned","A full year"]];
+const DEMO = Q.get("demo") === "1";
+const dayNo = ms => Math.floor(ms / 864e5);
+const today = dayNo(wallNow());
+const KEY = "db.v1";
+let S = JSON.parse(localStorage.getItem(KEY) || "null") || {days:{}, remind:"06:30"};
+// carry over what members already did on the verse page and the reading plan
+(function merge(){
+  try { (JSON.parse(localStorage.getItem("vs.days")) || []).forEach(d => { if (d < today) S.days[d] = S.days[d] || ["verse","read","pray"]; }); } catch(e){}
+  try { const p = JSON.parse(localStorage.getItem("plan.v1")); if (p) p.done.forEach(i => { const d = Math.floor(W(p.start)/864e5) + i; if (d < today) S.days[d] = ["verse","read","pray"]; }); } catch(e){}
+})();
+if (DEMO) { S = {days:{}, remind:"06:30"}; for (let i = 1; i <= 12; i++) S.days[today-i] = ["verse","read","pray"]; S.days[today] = Q.get("all") ? ["verse","read","pray"] : ["verse"]; }
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const v = VERSES[((today % VERSES.length) + VERSES.length) % VERSES.length] || {text:"", ref:"", usfm:""};
+const prayer = PRAYERS[((today % PRAYERS.length) + PRAYERS.length) % PRAYERS.length];
+function reading(){
+  let p = null; try { p = JSON.parse(localStorage.getItem("plan.v1")); } catch(e){}
+  const plan = (p && p.plan) || "bible", start = Math.floor(W((p && p.start) || PLAN.start)/864e5), i = today - start, L = PLAN.plans[plan];
+  if (i < 0) return {label: L[0], note: `Day 1 of ${PLAN.names[plan]} · we start together ${new Date(start*864e5).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric"})}`, catchup: false};
+  const r = L[Math.min(i, L.length-1)];
+  return {label: r, note: `Day ${i+1} of ${L.length} · ${PLAN.names[plan]}`, catchup: r === "Catch-up day"};
+}
+const R = reading();
+const steps = () => ["verse", ...(R.catchup ? [] : ["read"]), "pray"];
+const doneToday = () => S.days[today] || [];
+const complete = d => { const x = S.days[d] || []; return d === today ? steps().every(s => x.includes(s)) : x.length > 0; };
+function streak(){ let n = 0, d = complete(today) ? today : today - 1; while (complete(d)) { n++; d--; } return n; }
+
+function ring(n){
+  const goal = (BADGES.find(b => b[0] > n) || BADGES[3])[0], f = Math.min(1, n/goal), C = 2*Math.PI*42;
+  return `<div class="db-ring"><svg viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0DCA0"/><stop offset="1" stop-color="#B8913F"/></linearGradient></defs>
+    <circle class="bg" cx="48" cy="48" r="42"/><circle class="fg" cx="48" cy="48" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}"/></svg>
+    <div><b>${n}</b><span>DAY${n===1?"":"S"} 🔥</span></div></div>`;
+}
+function week(){
+  const dow = new Date(today*864e5).getUTCDay(), monday = today - ((dow + 6) % 7);
+  return `<div class="db-week">${["MON","TUE","WED","THU","FRI","SAT","SUN"].map((l,i) => { const d = monday + i, on = complete(d);
+    return `<div><span>${l}</span><i class="${on?"on":""} ${d===today && !on?"today":""}">${on ? "✓" : d > today ? "" : d === today ? "•" : ""}</i></div>`; }).join("")}</div>`;
+}
+function step(id, n, title, mins, body){
+  const done = doneToday().includes(id);
+  return `<section class="db-step ${done?"done":""}"><div class="db-sh"><span class="db-num">${done ? "✓" : n}</span><small>${title}</small><span class="min">${mins}</span></div>${body(done)}</section>`;
+}
+function draw(){
+  const n = streak(), next = BADGES.find(b => b[0] > n), d = doneToday(), all = steps().every(s => d.includes(s));
+  const hr = new Date(wallNow()).getUTCHours(), hello = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const date = new Date(today*864e5).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"});
+  $("app").innerHTML = (DEMO ? `<div class="db-sample">Design preview: example 12-day streak</div>` : "") + `
+  <section class="db-head"><div class="t"><div class="kicker">DAILY BREAD</div><h1>${hello}, <em>beloved</em></h1><p>${date} · 5 minutes with God</p></div>${ring(n)}</section>
+  ${week()}
+  ${next ? `<div class="db-next"><span>${next[1]}</span><div class="db-bar"><i style="width:${Math.round(n/next[0]*100)}%"></i></div><span>${next[0]-n} day${next[0]-n===1?"":"s"} to <b style="color:var(--txt)">${next[2]}</b></span></div>` : ""}
+  ${all ? `<div class="db-done"><div class="big">🍞</div><h3>Today's bread is complete</h3><p>${n}-day streak. See you tomorrow morning.</p>
+    <button class="db-btn gold" data-sharestreak style="width:100%">Share my streak</button></div>` : ""}
+  ${step("verse", 1, "VERSE OF THE DAY", "1 min", done => `<div class="db-verse">“${esc(v.text)}”</div><div class="db-ref">${esc(v.ref.toUpperCase())} · KJV</div>
+    <div class="db-acts">${done ? `<span class="db-btn ok">✓ Amen</span>` : `<button class="db-btn gold" data-do="verse">Amen 🙏</button>`}
+      <a class="db-btn sm" href="${CFG.site_url}/bible/?v=asw&ref=${esc(v.usfm.split(".").slice(0,2).join("."))}">Twi</a><button class="db-btn sm" data-share>Share</button></div>`)}
+  ${R.catchup ? "" : step("read", 2, "TODAY'S READING", "3 min", done => `<div class="db-read">${esc(R.label)}</div><p>${esc(R.note)}</p>
+    <div class="db-acts"><a class="db-btn ${done?"":"gold"}" href="${CFG.site_url}/plan/">${done ? "Read again" : "Start reading"}</a>${done ? `<span class="db-btn ok">✓ Read</span>` : `<button class="db-btn" data-do="read">I've read it</button>`}</div>`)}
+  ${step("pray", R.catchup ? 2 : 3, "PRAY", "1 min", done => `<div class="db-pray">${esc(prayer)}</div>
+    <div class="db-acts">${done ? `<span class="db-btn ok">✓ Prayed</span>` : `<button class="db-btn gold" data-do="pray">I prayed 🙏</button>`}<a class="db-btn" href="${link("prayer")}" target="_blank" rel="noopener">Prayer request</a></div>`)}
+  <h2 class="db-h2">Your badges</h2>
+  <div class="db-badges">${BADGES.map(([k,e,t,s]) => `<div class="db-badge ${n>=k?"on":""}"><div class="m">${e}</div><b>${t}</b><span>${s}</span></div>`).join("")}</div>
+  <div class="db-rem"><div class="t"><b>Morning reminder</b><span>A gentle nudge on your phone's calendar</span></div>
+    <select id="rem">${["05:30","06:00","06:30","07:00","08:00","20:00"].map(t => `<option ${S.remind===t?"selected":""}>${t}</option>`).join("")}</select>
+    <button class="db-btn sm gold" data-remind>Add</button></div>`;
+}
+function burst(){
+  const c = $("burst"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#E6CD8C","#B8913F","#F3EEE4","#9DBF9E","#8FA3D1"];
+  const ps = [...Array(90)].map(() => ({x:innerWidth/2, y:innerHeight*.4, vx:(Math.random()-.5)*12, vy:-Math.random()*12-3, r:Math.random()*5+2, c:cols[Math.random()*5|0]}));
+  let f = 0; (function tick(){ x.clearRect(0,0,c.width,c.height); ps.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.35; x.fillStyle=p.c; x.fillRect(p.x,p.y,p.r,p.r); }); if (++f < 90) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height); })();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-do],[data-share],[data-sharestreak],[data-remind]"); if (!b) return;
+  if (b.dataset.do) {
+    const d = S.days[today] = [...new Set([...(S.days[today] || []), b.dataset.do])]; save();
+    try { const vs = JSON.parse(localStorage.getItem("vs.days")) || []; if (!vs.includes(today)) localStorage.setItem("vs.days", JSON.stringify([...vs, today])); } catch(e){}
+    draw(); if (steps().every(s => d.includes(s))) { burst(); toast(`🔥 ${streak()}-day streak!`); } else toast("Well done"); return; }
+  if (b.hasAttribute("data-share")) return shareIt({title:"Verse of the day", text:`“${v.text}” (${v.ref}, KJV)\n\nDaily Bread from VA Central Assembly`, url: CFG.site_url + "/daily/"});
+  if (b.hasAttribute("data-sharestreak")) return shareIt({title:"Daily Bread", text:`🔥 ${streak()} days in a row with God's Word on the VA Central Assembly app. Join me!`, url: CFG.site_url + "/daily/"});
+  if (b.hasAttribute("data-remind")) { S.remind = $("rem").value; save();
+    const day = new Date((today+1)*864e5).toISOString().slice(0,10), m = S.remind.split(":")[1];
+    const f = (dd, t) => dd.replace(/-/g,"") + "T" + t.replace(":","") + "00";
+    const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VA Central Assembly//Daily Bread//EN","BEGIN:VEVENT","UID:daily-bread@vacentral",
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART;TZID=${TZ}:${f(day,S.remind)}`,`DTEND;TZID=${TZ}:${f(day,S.remind.slice(0,3)+String(+m+10).padStart(2,"0"))}`,
+      "RRULE:FREQ=DAILY","SUMMARY:Daily Bread 🍞",`DESCRIPTION:Five minutes with God: ${CFG.site_url}/daily/`,
+      "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Time for your Daily Bread","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], {type:"text/calendar"})); a.download = "daily-bread.ics"; a.click();
+    toast(`Reminder set for ${S.remind} every day`); }
+});
+draw();
+</script>
+</body>
+</html>

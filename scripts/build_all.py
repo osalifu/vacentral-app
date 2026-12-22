@@ -217,6 +217,58 @@ def feeds(vids, news, evs, recaps):
         "img": e.get("img", "")} for e in evs if e["start"] >= NOW.strftime("%Y-%m-%dT%H:%M")][:12])
 
 
+def ics_feeds(evs):
+    """Live calendars members subscribe to once (feeds/services.ics, events.ics, daily.ics); rebuilt every run."""
+    site, stamp = CONFIG["site_url"], NOW.astimezone(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    def esc_t(t): return str(t or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    def cal(name, items):
+        out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//VA Central Assembly//Reminders//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+               f"X-WR-CALNAME:{esc_t(name)}", f"X-WR-TIMEZONE:{CONFIG['timezone']}", "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H",
+               "BEGIN:VTIMEZONE", "TZID:America/New_York", "BEGIN:DAYLIGHT", "TZOFFSETFROM:-0500", "TZOFFSETTO:-0400", "TZNAME:EDT",
+               "DTSTART:19700308T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU", "END:DAYLIGHT", "BEGIN:STANDARD", "TZOFFSETFROM:-0400",
+               "TZOFFSETTO:-0500", "TZNAME:EST", "DTSTART:19701101T020000", "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU", "END:STANDARD", "END:VTIMEZONE"]
+        for it in items:
+            out += ["BEGIN:VEVENT", f"UID:{it['uid']}@vacentral", f"DTSTAMP:{stamp}", f"DTSTART;TZID={CONFIG['timezone']}:{it['s']}",
+                    f"DTEND;TZID={CONFIG['timezone']}:{it['e']}", f"SUMMARY:{esc_t(it['title'])}", f"LOCATION:{esc_t(it.get('where', ''))}",
+                    f"DESCRIPTION:{esc_t(it.get('desc', ''))}", f"URL:{it.get('url', site)}"]
+            if it.get("rrule"): out.append(f"RRULE:{it['rrule']}")
+            for trig, msg in it.get("alarms", []):
+                out += ["BEGIN:VALARM", f"TRIGGER:{trig}", "ACTION:DISPLAY", f"DESCRIPTION:{esc_t(msg)}", "END:VALARM"]
+            out.append("END:VEVENT")
+        out.append("END:VCALENDAR")
+        (SITE / "feeds").mkdir(parents=True, exist_ok=True)
+        def fold(line):   # RFC 5545: lines of at most 75 bytes, continued with a leading space
+            b, parts = line.encode(), []
+            while len(b) > 75:
+                cut = 75 if not parts else 74
+                while (b[cut] & 0xC0) == 0x80: cut -= 1
+                parts.append(b[:cut].decode()); b = b[cut:]
+            return "\r\n ".join(parts + [b.decode()])
+        return "\r\n".join(fold(l) for l in out) + "\r\n"
+    f = lambda iso: iso.replace("-", "").replace(":", "")[:13] + "00"
+    svc, other = [], []
+    for e in evs:
+        if e["start"] < NOW.strftime("%Y-%m-%dT%H:%M"): continue
+        base = {"uid": f"{f(e['start'])}-{re.sub(r'\W', '', e['name'])}", "s": f(e["start"]), "e": f(e["end"]), "title": e.get("label") or e["name"]}
+        if e.get("online"):
+            other.append({**base, "where": "Teleconference " + CONFIG["teleconference"], "desc": f"Call in: {CONFIG['teleconference']}",
+                          "alarms": [("-PT15M", f"{base['title']} starts in 15 minutes. Call {CONFIG['teleconference']}")]})
+        elif e.get("stream"):
+            svc.append({**base, "where": CONFIG["address"], "desc": f"In person, or watch live: {site}/sunday/", "url": f"{site}/sunday/",
+                        "alarms": [("-PT10M", f"{base['title']} begins in 10 minutes. Join in person or live in the app")]})
+        else:
+            other.append({**base, "where": e.get("where") or CONFIG["address"], "desc": f"{site}/events/", "url": e.get("url") or f"{site}/events/",
+                          "alarms": [("-P1D", f"Tomorrow: {base['title']}"), ("-PT1H", f"{base['title']} starts in 1 hour")]})
+    first = (NOW.date() + dt.timedelta(days=1)).strftime("%Y%m%d")
+    daily = [{"uid": "daily-bread", "s": first + "T063000", "e": first + "T064000", "title": "Daily Bread 🍞", "rrule": "FREQ=DAILY",
+              "desc": f"Five minutes with God: {site}/daily/", "url": f"{site}/daily/", "alarms": [("PT0M", "Time for your Daily Bread 🍞")]}]
+    for fn, name, items in (("services.ics", "VA Central · Sunday services", svc), ("events.ics", "VA Central · Events & prayer meetings", other),
+                            ("daily.ics", "VA Central · Daily Bread", daily)):
+        (SITE / "feeds").mkdir(parents=True, exist_ok=True)
+        (SITE / "feeds" / fn).write_text(cal(name, items))
+    return {"services": len(svc), "events": len(other)}
+
+
 def pwa():
     (SITE / "manifest.webmanifest").write_text(json.dumps({
         "name": CONFIG["church"], "short_name": "VA Central", "start_url": BASE + "home/", "scope": BASE, "display": "standalone",
@@ -240,6 +292,24 @@ def kjv(ref):
     c, a = int(m[2]), int(m[3]); b = int(m[4] or a)
     try: return " ".join(ch[c-1][v-1] for v in range(a, b+1))
     except IndexError: return ""
+
+
+def bible(ref):
+    """'1 Peter 5:6' -> {ref, kjv, twi, twiRef} from the Bibles in static/bible (empty texts if the reference can't be read)."""
+    out = {"ref": ref, "kjv": kjv(ref), "twi": "", "twiRef": ref}
+    m = re.match(r"\s*(.+?)\s+(\d+):(\d+)(?:\s*[-–]\s*(\d+))?\s*$", ref or "")
+    if not m: return out
+    books = json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text())
+    name = m[1].lower().replace("psalm ", "psalms ").strip()
+    code = next((b[0] for b in books if b[1].lower() in (name, name.rstrip("s")) or b[1].lower() == name + "s" or b[0].lower() == name), None)
+    tw = ROOT / "static" / "bible" / "twi" / f"{code}.json"
+    if not code or not tw.exists(): return out
+    ch = json.loads(tw.read_text(encoding="utf-8")); c, a = int(m[2]), int(m[3]); b = int(m[4] or a)
+    try: out["twi"] = " ".join(ch[c-1][v-1] for v in range(a, b+1))
+    except IndexError: return out
+    tb = {x[0]: x[1] for x in json.loads((ROOT / "static" / "bible" / "twi" / "books.json").read_text(encoding="utf-8"))}
+    out["twiRef"] = f"{tb.get(code, m[1])} {c}:{a}" + (f"-{b}" if b != a else "")
+    return out
 
 
 def fast_info():
@@ -335,11 +405,25 @@ def main():
     render("season.html", "season/index.html", SEASON=load_json("season.json", {}))
     render("verse.html", "verse/index.html", VERSES=verses)
     render("map.html", "map/index.html")
+    render("daily.html", "daily/index.html", VERSES=verses,
+           PLAN={"start": plan["start"], "names": plan["names"], "plans": {k: [d["r"] for d in v] for k, v in plan["plans"].items()}})
+    sd = load_json("sunday.json", {})
+    sermon = next((v for v in vids if v["kind"] not in ("clip", "convention") and v.get("speaker")), None)
+    late = None
+    if sermon:
+        when = dt.datetime.fromisoformat(sermon["published"].replace("Z", "+00:00")).astimezone(TZ) if sermon.get("published") else None
+        late = {"id": sermon["id"], "title": sermon["title"], "speaker": sermon.get("speaker", ""), "recap": recaps.get(sermon["id"]),
+                "when": when.strftime("%b %-d") if when else "", "date": when.strftime("%Y-%m-%d") if when else ""}
+    render("sunday.html", "sunday/index.html", LATEST=late,
+           SUNDAY={"date": sd.get("date", ""), "theme": sd.get("theme", ""), "scriptures": [bible(r) for r in sd.get("scriptures", [])]})
+    render("reminders.html", "reminders/index.html")
+    render("pushkit.html", "staff/notifications/index.html", EVENTS=lite, LATEST=late)
     render("bible.html", "bible/index.html", BOOKS=json.loads((ROOT / "static" / "bible" / "kjv" / "books.json").read_text()),
        TWI_BOOKS=json.loads((ROOT / "static" / "bible" / "twi" / "books.json").read_text(encoding="utf-8")))
     weekly(news, vids)
     render("index.html", "index.html", STATS={"videos": len(vids), "built": NOW.strftime("%b %-d, %Y %-I:%M %p ET")})
     feeds(vids, news, evs, recaps)
+    ics_feeds(lite)
     pwa()
     (SITE / ".nojekyll").touch()
     print(f"built _site: {len(vids)} videos, {len(news)} announcements, {len(evs)} calendar events")
