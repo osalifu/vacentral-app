@@ -50,11 +50,14 @@ def captions(video_id):
     """Plain text of YouTube's English captions, or None."""
     ytdlp = shutil.which("yt-dlp") or str(Path(sys.executable).parent / "yt-dlp")
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run([ytdlp, "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,en",
-                        "--sub-format", "vtt", "-o", f"{d}/%(id)s.%(ext)s", f"https://www.youtube.com/watch?v={video_id}"],
-                       capture_output=True, text=True, timeout=300)
+        run = subprocess.run([ytdlp, "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,en",
+                              "--sub-format", "vtt", "-o", f"{d}/%(id)s.%(ext)s", f"https://www.youtube.com/watch?v={video_id}"],
+                             capture_output=True, text=True, timeout=300)
         files = sorted(Path(d).glob("*.vtt"))
         if not files:
+            if run.returncode != 0:   # YouTube refused (often blocks cloud servers): try again on a later run
+                print("  YouTube refused the download:", (run.stderr.strip().splitlines() or ["?"])[-1][:200])
+                return "retry"
             return None
         out, last = [], ""
         for line in files[0].read_text(errors="ignore").splitlines():
@@ -116,6 +119,8 @@ def main():
     for v in todo[: args.max]:
         print("sermon:", v["title"], v["id"])
         text = captions(v["id"])
+        if text == "retry":
+            continue
         if not text:
             print("  no usable captions")
             skipped[v["id"]] = "no captions"
