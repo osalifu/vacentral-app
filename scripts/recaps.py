@@ -6,18 +6,19 @@ a short recap (summary, scriptures, key points, small-group questions) → data/
     python3 scripts/recaps.py [--max 3] [--id VIDEO_ID]
 
 Twi services are skipped: YouTube's automatic captions only understand English.
+YouTube blocks caption downloads from GitHub, so the church Mac uploads them first (scripts/fetch_captions.py).
 Cost: roughly $0.20–0.40 per sermon (a 2–3 hour service is ~30–50k tokens of captions).
 """
-import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, datetime as dt, json, os, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import load_json, save_json
+from captions import SAVED, download, old_enough, pending, saved
 
 import anthropic
 
 MODEL = "claude-opus-5-5"
-KINDS = {"english", "convention", "special"}
 
 SCHEMA = {
     "type": "object",
@@ -44,31 +45,6 @@ Find the main sermon and write notes that are faithful to what the preacher actu
 - questions: 3 reflection questions suitable for a small group or personal devotion.
 Never invent quotes, stories or scriptures that are not in the captions. If there is no clear sermon
 (for example only worship or a prayer meeting), set found to false and leave the other fields empty."""
-
-
-def captions(video_id):
-    """Plain text of YouTube's English captions, or None."""
-    ytdlp = shutil.which("yt-dlp") or str(Path(sys.executable).parent / "yt-dlp")
-    with tempfile.TemporaryDirectory() as d:
-        run = subprocess.run([ytdlp, "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,en",
-                              "--sub-format", "vtt", "-o", f"{d}/%(id)s.%(ext)s", f"https://www.youtube.com/watch?v={video_id}"],
-                             capture_output=True, text=True, timeout=300)
-        files = sorted(Path(d).glob("*.vtt"))
-        if not files:
-            if run.returncode != 0:   # YouTube refused (often blocks cloud servers): try again on a later run
-                print("  YouTube refused the download:", (run.stderr.strip().splitlines() or ["?"])[-1][:200])
-                return "retry"
-            return None
-        out, last = [], ""
-        for line in files[0].read_text(errors="ignore").splitlines():
-            if "-->" in line or not line.strip() or line.startswith(("WEBVTT", "Kind:", "Language:")):
-                continue
-            line = re.sub(r"<[^>]+>", "", line).replace("&gt;", ">").replace("&amp;", "&").strip()
-            if line and line != last:
-                out.append(line)
-                last = line
-        text = " ".join(out)
-        return text if len(text.split()) > 1500 else None
 
 
 def recap(client, video, text):
@@ -105,10 +81,7 @@ def main():
     recaps = load_json("recaps.json", {})
     skipped = load_json("recaps_skipped.json", {})
     archive = load_json("archive.json", [])
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=args.days)).isoformat()
-    todo = [v for v in archive if (args.id and v["id"] == args.id) or
-            (not args.id and v["kind"] in KINDS and (v.get("published") or "") >= cutoff
-             and v["id"] not in recaps and v["id"] not in skipped and (v.get("dur") or 3600) >= 1800)]
+    todo = [v for v in archive if v["id"] == args.id] if args.id else pending(archive, recaps, skipped, args.days)
     if not todo:
         print("no new sermons to summarize")
         return
@@ -118,12 +91,13 @@ def main():
     client = anthropic.Anthropic()
     for v in todo[: args.max]:
         print("sermon:", v["title"], v["id"])
-        text = captions(v["id"])
+        text = saved(v["id"]) or download(v["id"])   # saved = uploaded by the church Mac (scripts/fetch_captions.py)
         if text == "retry":
             continue
         if not text:
             print("  no usable captions")
-            skipped[v["id"]] = "no captions"
+            if old_enough(v):
+                skipped[v["id"]] = "no captions"
             continue
         try:
             r = recap(client, v, text)
@@ -138,6 +112,7 @@ def main():
         if r.get("found"):
             recaps[v["id"]] = {k: r[k] for k in ("summary", "scriptures", "points", "questions")}
             recaps[v["id"]]["made"] = dt.date.today().isoformat()
+            (SAVED / f"{v['id']}.txt").unlink(missing_ok=True)   # notes made: the captions aren't needed any more
         else:
             skipped[v["id"]] = "no sermon found"
     save_json("recaps.json", recaps)
