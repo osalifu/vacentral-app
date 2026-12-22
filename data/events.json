@@ -1,17 +1,5 @@
 [
  {
-  "start": "2026-12-21T19:00",
-  "end": "2026-12-21T20:00",
-  "name": "Monday Prayer Meeting",
-  "where": "Teleconference",
-  "online": true,
-  "kind": "prayer",
-  "stream": false,
-  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/eE0IO8cq3EqGY88Z8I6zJQ/d7e9cd866c8c4cf8b6e22ebb3210dfa3.png",
-  "url": "https://vaapoc.chmeetings.com/events/",
-  "checkin": true
- },
- {
   "start": "2026-12-21T21:00",
   "end": "2026-12-21T22:20",
   "name": "International Service Bible Study",
