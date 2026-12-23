@@ -215,7 +215,9 @@ function after(st){
   ${r ? `
   <section class="sd-card"><div class="kicker">KEY POINTS</div><ol class="sd-pts">${r.points.map(p => `<li>${esc(p)}</li>`).join("")}</ol></section>
   ${r.scriptures && r.scriptures.length ? `<section class="sd-card"><div class="kicker">SCRIPTURES</div><div class="sd-chips">${r.scriptures.map(x => `<a href="${CFG.site_url}/bible/?ref=${encodeURIComponent(x)}">${esc(x)}<small>KJV · Twi</small></a>`).join("")}</div></section>` : ""}
-  <section class="sd-card"><div class="kicker">FOR REFLECTION &amp; SMALL GROUPS</div><ul class="sd-qs">${r.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul></section>`
+  <section class="sd-card"><div class="kicker">FOR REFLECTION &amp; SMALL GROUPS</div><ul class="sd-qs">${r.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul></section>
+  <a class="sd-card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border-color:rgba(212,180,106,.3)" href="${CFG.site_url}/quiz/">
+    <span style="font-size:30px">🧠</span><div style="flex:1"><div class="kicker">WEEKLY BIBLE QUIZ</div><b style="display:block;margin-top:6px;font:600 16px/1.3 var(--serif)">How well were you listening?</b><span style="font-size:12.5px;color:var(--mute)">5 questions · 2 minutes ›</span></div></a>`
   : `<section class="sd-card"><p>Sermon notes appear here on Monday.</p></section>`}
   <section class="sd-card"><div class="kicker">MY NOTES FROM SUNDAY</div>${mine ? `<div class="sd-mine">${esc(mine)}</div>` : `<p>Take notes during the live service: they're kept here for the week.</p>`}</section>
   <div class="sd-acts" style="margin:16px 16px 0">

@@ -20,6 +20,10 @@ jobs:
         continue-on-error: true
         env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
         run: python scripts/recaps.py --max 2
+      - name: Weekly Bible quiz (only runs when a sermon has new notes)
+        continue-on-error: true
+        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+        run: python scripts/quiz.py --max 1
       - name: Build all pages
         run: python scripts/build_all.py
       - name: Save updated data (also keeps the schedule active)

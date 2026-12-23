@@ -4,7 +4,13 @@
   "timezone": "America/New_York",
   "site_url": "https://osalifu.github.io/vacentral-app",
   "address": "8002 Haute Court, Springfield VA 22150",
-  "map": {"lat": 38.7410616, "lng": -77.1940428, "street_lat": 38.7407483, "street_lng": -77.1939123, "heading": 327},
+  "map": {
+    "lat": 38.7410616,
+    "lng": -77.1940428,
+    "street_lat": 38.7407483,
+    "street_lng": -77.1939123,
+    "heading": 327
+  },
   "teleconference": "951-799-9913",
   "announcements_csv": "https://docs.google.com/spreadsheets/d/1vNwiFSSacLLReyKpcrcXF4l5YbnBAw83KsNyyRFaxvs/export?format=csv",
   "links": {
@@ -719,5 +725,14 @@
       "msg_ref": "Luke 2:11",
       "greet": "Merry Christmas! “For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” Luke 2:11 (KJV). With love from VA Central Assembly."
     }
-  ]
+  ],
+  "building_fund": {
+    "_how": "The treasurer updates goal and raised (whole dollars) and updated (YYYY-MM-DD). goal 0 hides the numbers.",
+    "title": "Building our church home",
+    "goal": 0,
+    "raised": 0,
+    "updated": "",
+    "story": "",
+    "verse": "Nehemiah 2:18"
+  }
 }

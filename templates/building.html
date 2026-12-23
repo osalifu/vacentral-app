@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Building Fund · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+/* ---------- Building Fund ---------- */
+.bf-hero{position:relative;margin:4px 16px 0;padding:24px 20px 22px;border-radius:26px;overflow:hidden;
+  background:radial-gradient(340px 220px at 100% 0,rgba(212,180,106,.24),transparent 70%),linear-gradient(160deg,#141C36,#0B1022 70%);border:1px solid rgba(212,180,106,.25)}
+.bf-hero h1{margin:10px 0 4px;font:600 28px/1.15 var(--serif);letter-spacing:-.01em}
+.bf-hero h1 em{color:var(--gold)}
+.bf-hero p{margin:0;font-size:13.5px;color:var(--mute)}
+.bf-pct{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.bf-pct b{font:600 58px/1 var(--serif)}
+.bf-pct span{font:600 12px var(--sans);letter-spacing:.16em;color:var(--mute)}
+.bf-bar{position:relative;height:16px;margin-top:14px;border-radius:16px;background:rgba(255,255,255,.08);overflow:visible}
+.bf-bar > i{display:block;height:100%;width:0;border-radius:16px;background:linear-gradient(90deg,#B8913F,#E6CD8C);box-shadow:0 0 18px rgba(212,180,106,.45);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bf-bar s{position:absolute;top:-3px;width:2px;height:22px;background:rgba(255,255,255,.18);text-decoration:none}
+.bf-nums{display:flex;justify-content:space-between;margin-top:12px;font-size:13.5px;color:var(--mute)}
+.bf-nums b{display:block;font:600 19px var(--serif);color:var(--txt)}
+.bf-nums div:last-child{text-align:right}
+.bf-mile{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 16px 0}
+.bf-mile div{padding:14px 4px 12px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);text-align:center}
+.bf-mile .m{width:46px;height:46px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;background:rgba(255,255,255,.05);filter:grayscale(1);opacity:.45}
+.bf-mile .on .m{filter:none;opacity:1;background:radial-gradient(circle at 30% 30%,#F3DFA6,#B8913F);box-shadow:0 6px 18px rgba(212,180,106,.35)}
+.bf-mile b{display:block;margin-top:8px;font:600 14px var(--serif)}
+.bf-mile span{display:block;font-size:11px;color:var(--mute)}
+.bf-card{margin:14px 16px 0;padding:20px 18px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.bf-card p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#E2DCCF}
+.bf-verse{margin-top:12px;font:500 18px/1.55 var(--serif)}
+.bf-ref{margin-top:8px;font:600 11.5px var(--sans);letter-spacing:.2em;color:var(--gold)}
+.bf-btn{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:none;font:600 15px var(--sans);color:var(--txt);cursor:pointer;text-decoration:none}
+.bf-btn.gold{background:linear-gradient(135deg,#E6CD8C,#C9A24F 55%,#B8913F);border:0;color:#17120A}
+.bf-acts{display:flex;gap:8px;margin:16px 16px 0}
+.bf-sample{margin:0 16px 10px;padding:10px 14px;border-radius:12px;background:rgba(229,72,77,.12);border:1px dashed rgba(229,72,77,.5);font-size:12.5px;color:#F2B8BA;text-align:center}
+.bf-foot{margin:22px 22px 0;text-align:center;font-size:12px;color:var(--mute)}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:30}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>Building Fund</b></div></div>
+  <div id="app"></div>
+  <p class="bf-foot" id="foot"></p>
+</div>
+<canvas class="burst" id="burst"></canvas>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+const FUND = /*__FUND__*/null || {};   // config "building_fund": {title, goal, raised, updated, story, verse:{ref, text}}
+const DEMO = Q.get("demo") === "1";
+if (Q.get("still")) document.head.insertAdjacentHTML("beforeend", "<style>*,*::before,*::after{animation:none!important;transition:none!important}</style>");
+const F = DEMO ? {...FUND, goal: 500000, raised: +(Q.get("raised") || 320000), updated: todayISO()} : FUND;
+const MILES = [[25,"🧱","Foundation"],[50,"🏗️","Walls"],[75,"🪟","Roof"],[100,"⛪","Home!"]];
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const pct = F.goal ? Math.min(100, Math.floor(F.raised / F.goal * 100)) : 0;
+
+function draw(){
+  if (!F.goal) { $("app").innerHTML = `<section class="bf-card"><p>The Building Fund goal will appear here soon.</p></section>`; return; }
+  const upd = F.updated ? new Date(W(F.updated)).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric"}) : "";
+  const next = MILES.find(m => m[0] > pct);
+  $("app").innerHTML = (DEMO ? `<div class="bf-sample">Design preview: example numbers</div>` : "") + `
+  <section class="bf-hero"><div class="kicker">BUILDING FUND</div><h1>${esc(F.title || "Building our church home")}</h1>
+    <p>${next ? `${money(F.goal * next[0] / 100 - F.raised)} more to reach <b style="color:var(--txt)">${next[2]}</b>` : "Goal reached. Thank you, church family!"}</p>
+    <div class="bf-pct"><b id="pct">0%</b><span>RAISED</span></div>
+    <div class="bf-bar"><i id="fill"></i>${[25,50,75].map(m => `<s style="left:${m}%"></s>`).join("")}</div>
+    <div class="bf-nums"><div><b>${money(F.raised)}</b>raised</div><div><b>${money(F.goal)}</b>goal</div></div></section>
+  <div class="bf-mile">${MILES.map(([m, e, t]) => `<div class="${pct >= m ? "on" : ""}"><div class="m">${e}</div><b>${t}</b><span>${m}%</span></div>`).join("")}</div>
+  ${F.story ? `<section class="bf-card"><div class="kicker">THE VISION</div><p>${esc(F.story)}</p></section>` : ""}
+  ${F.verse && F.verse.text ? `<section class="bf-card"><div class="kicker">OUR WORD</div><div class="bf-verse">“${esc(F.verse.text)}”</div><div class="bf-ref">${esc(F.verse.ref.toUpperCase())} · KJV</div></section>` : ""}
+  <div class="bf-acts"><a class="bf-btn gold" href="${link("give")}">Give to the Building Fund</a><button class="bf-btn" data-share style="flex:none;padding:14px 18px">Share</button></div>`;
+  $("foot").textContent = upd ? `Updated ${upd} by the church treasurer.` : "";
+  if (Q.get("still")) { $("fill").style.width = pct + "%"; $("pct").textContent = pct + "%"; return; }
+  requestAnimationFrame(() => setTimeout(() => {
+    $("fill").style.width = pct + "%";
+    const t0 = performance.now(); (function count(t){ const f = Math.min(1, (t - t0) / 1400); $("pct").textContent = Math.round(pct * (1 - Math.pow(1 - f, 3))) + "%"; if (f < 1) requestAnimationFrame(count); })(t0);
+  }, 150));
+  // celebrate a milestone the first time this phone sees it
+  const seen = +(localStorage.getItem("bf.seen") || 0), reached = (MILES.filter(m => pct >= m[0]).pop() || [0])[0];
+  if (reached > seen || (DEMO && Q.get("celebrate"))) {
+    setTimeout(() => { burst(); toast(reached === 100 ? "⛪ We did it! Goal reached!" : `🎉 We passed ${reached}%!`); }, 1500);
+    if (!DEMO) localStorage.setItem("bf.seen", reached);
+  }
+}
+function burst(){
+  const c = $("burst"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#E6CD8C","#B8913F","#F3EEE4","#9DBF9E","#8FA3D1"];
+  const ps = [...Array(110)].map(() => ({x:innerWidth/2, y:innerHeight*.35, vx:(Math.random()-.5)*13, vy:-Math.random()*13-3, r:Math.random()*5+2, c:cols[Math.random()*5|0]}));
+  let f = 0; (function tick(){ x.clearRect(0,0,c.width,c.height); ps.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.35; x.fillStyle=p.c; x.fillRect(p.x,p.y,p.r,p.r); }); if (++f < 100) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height); })();
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-share]")) shareIt({title: "Building Fund", text: `We're ${pct}% of the way to building our church home at ${CFG.church}! Join us.`, url: CFG.site_url + "/building/"});
+});
+draw();
+</script>
+</body>
+</html>
