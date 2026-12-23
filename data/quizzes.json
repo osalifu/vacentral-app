@@ -128,5 +128,70 @@
     "ref": "Leviticus 25:25"
    }
   ]
+ },
+ "jxBxrVXMfd0": {
+  "made": "2026-12-23",
+  "questions": [
+   {
+    "q": "According to the sermon, what is humility?",
+    "options": [
+     "A feeling that comes when we pray for it",
+     "A daily decision to choose God's will over our own",
+     "Something others must force on us",
+     "A gift given only to leaders"
+    ],
+    "answer": 1,
+    "why": "The sermon taught that humility is not something we wait for, but a daily choice to put God's will first, depend on Him and serve others.",
+    "ref": ""
+   },
+   {
+    "q": "Why did the sermon mention Pharaoh and Nebuchadnezzar?",
+    "options": [
+     "As examples of faithful servants",
+     "As kings who built the temple",
+     "As examples of being humbled by others or God, which comes with disgrace",
+     "As men who served tables"
+    ],
+    "answer": 2,
+    "why": "They showed that when God or others have to humble us, it comes with disgrace, so it is better to humble ourselves.",
+    "ref": ""
+   },
+   {
+    "q": "In God's kingdom, the sermon said the way up is...",
+    "options": [
+     "Through greatness",
+     "Through wealth",
+     "Through defending our rights",
+     "Down, through service"
+    ],
+    "answer": 3,
+    "why": "Like Stephen and Philip, who served tables before their extraordinary encounters with God, we should pursue service rather than greatness.",
+    "ref": ""
+   },
+   {
+    "q": "In James 4:10, what does the Lord promise to those who humble themselves in His sight?",
+    "options": [
+     "He shall lift you up",
+     "He shall give you riches",
+     "He shall make you a king",
+     "He shall give you rest"
+    ],
+    "answer": 0,
+    "why": "James 4:10 promises, \"Humble yourselves in the sight of the Lord, and he shall lift you up.\"",
+    "ref": "James 4:10"
+   },
+   {
+    "q": "In Acts 7:55-56, what did Stephen see when he looked up into heaven?",
+    "options": [
+     "An angel with a sword",
+     "A great white throne",
+     "Jesus standing on the right hand of God",
+     "A chariot of fire"
+    ],
+    "answer": 2,
+    "why": "Full of the Holy Ghost, Stephen saw the glory of God and Jesus standing on the right hand of God, a wonderful encounter for a man who had served tables.",
+    "ref": "Acts 7:55-56"
+   }
+  ]
  }
 }
