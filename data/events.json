@@ -970,5 +970,29 @@
   "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/MXdjQjtLTkqZSPtEivrA/de611b296a2444d4b76680d978ef4a56.png",
   "url": "https://vaapoc.chmeetings.com/events/",
   "checkin": true
+ },
+ {
+  "start": "2027-02-21T09:30",
+  "end": "2027-02-21T11:00",
+  "name": "Sunday International Service",
+  "where": "In person",
+  "online": false,
+  "kind": "service",
+  "stream": true,
+  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/8o2Ojho10KQ8iiWox34vg/5609bb91955b4eacaae597284fee9945.png",
+  "url": "https://vaapoc.chmeetings.com/events/",
+  "checkin": true
+ },
+ {
+  "start": "2027-02-21T11:30",
+  "end": "2027-02-21T13:30",
+  "name": "Sunday Twi Service",
+  "where": "In person",
+  "online": false,
+  "kind": "service",
+  "stream": true,
+  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/ETFl5NZCskKc6JImu2uw0A/b2971f5f864b451e94352445eb6206ee.png",
+  "url": "https://vaapoc.chmeetings.com/events/",
+  "checkin": true
  }
 ]

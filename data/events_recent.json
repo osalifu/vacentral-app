@@ -1,29 +1,5 @@
 [
  {
-  "start": "2026-12-14T19:00",
-  "end": "2026-12-14T20:00",
-  "name": "Monday Prayer Meeting",
-  "where": "Teleconference",
-  "online": true,
-  "kind": "prayer",
-  "stream": false,
-  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/eE0IO8cq3EqGY88Z8I6zJQ/d7e9cd866c8c4cf8b6e22ebb3210dfa3.png",
-  "url": "https://vaapoc.chmeetings.com/events/6D6530655EB8620F",
-  "checkin": true
- },
- {
-  "start": "2026-12-14T21:00",
-  "end": "2026-12-14T22:20",
-  "name": "International Service Bible Study",
-  "where": "Teleconference",
-  "online": true,
-  "kind": "bible",
-  "stream": false,
-  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/dIjXBsnU6ul9eeIyyGcA/bf5ce735bd834dafa1163a58a3d50905.png",
-  "url": "https://vaapoc.chmeetings.com/events/A11613559C62C4C0",
-  "checkin": true
- },
- {
   "start": "2026-12-15T20:00",
   "end": "2026-12-15T21:00",
   "name": "Women's Movement Meeting",
@@ -152,6 +128,30 @@
   "kind": "fellowship",
   "stream": false,
   "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/ROWDMuxzaEamii74upfX4w/10cc9b028d0e4d028ced8b5c1f38c18d.png",
+  "url": "https://vaapoc.chmeetings.com/events/",
+  "checkin": true
+ },
+ {
+  "start": "2026-12-23T11:00",
+  "end": "2026-12-23T13:00",
+  "name": "Wednesday Prayer Meeting",
+  "where": "In person",
+  "online": false,
+  "kind": "prayer",
+  "stream": false,
+  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/MnJkEVumT0wFJAl5Zbdew/94133434258b4105bb79a41c5ae9c3f7.png",
+  "url": "https://vaapoc.chmeetings.com/events/",
+  "checkin": true
+ },
+ {
+  "start": "2026-12-23T20:00",
+  "end": "2026-12-23T21:30",
+  "name": "Twi Bible Study",
+  "where": "Teleconference",
+  "online": true,
+  "kind": "bible",
+  "stream": false,
+  "img": "https://cdne-chmeetings-content.azureedge.net/images/748892/attachments/LJysPzKUGKNpAgUiHB5A/4762592f1cb24bdbad0313f946c24d9a.png",
   "url": "https://vaapoc.chmeetings.com/events/",
   "checkin": true
  }
