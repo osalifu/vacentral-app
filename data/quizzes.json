@@ -258,5 +258,70 @@
     "ref": "Philippians 2:5-8"
    }
   ]
+ },
+ "nl8XGW8TVN0": {
+  "made": "2026-12-23",
+  "questions": [
+   {
+    "q": "According to the sermon, why did Jesus become poor?",
+    "options": [
+     "He lost His authority",
+     "He lacked power",
+     "Because He loves us",
+     "He was forced by others"
+    ],
+    "answer": 2,
+    "why": "Pastor Owusu stressed that Jesus' coming was a divine decision rooted in love and God's plan of redemption, not weakness.",
+    "ref": ""
+   },
+   {
+    "q": "What riches did the sermon say we receive through Jesus' poverty?",
+    "options": [
+     "Guaranteed wealth and possessions",
+     "Salvation, relationship with God, and being His children",
+     "Fame and recognition",
+     "Earthly positions of power"
+    ],
+    "answer": 1,
+    "why": "The sermon taught that His riches are not automatic earthly possessions but salvation, relationship with God and the right to be His children.",
+    "ref": ""
+   },
+   {
+    "q": "What did the sermon compare to people who feel rejected or stuck?",
+    "options": [
+     "A lost sheep",
+     "A broken jar",
+     "A tied-up colt",
+     "A fig tree"
+    ],
+    "answer": 2,
+    "why": "Just as the disciples untied, cleaned and brought the colt to carry Jesus, He calls, cleanses and uses people who feel stuck.",
+    "ref": ""
+   },
+   {
+    "q": "In Luke 2:7, why was baby Jesus laid in a manger?",
+    "options": [
+     "Because there was no room for them in the inn",
+     "Because the shepherds asked",
+     "Because it was warmer",
+     "Because Herod was searching"
+    ],
+    "answer": 0,
+    "why": "Luke 2:7 says Mary laid Him in a manger because there was no room for them in the inn.",
+    "ref": "Luke 2:7"
+   },
+   {
+    "q": "According to Mark 10:45, the Son of man came not to be ministered unto, but to...",
+    "options": [
+     "Rule the nations",
+     "Minister, and give His life a ransom for many",
+     "Judge the world",
+     "Build a kingdom on earth"
+    ],
+    "answer": 1,
+    "why": "Mark 10:45 shows Jesus came to serve and give His life a ransom for many, the heart of His self-emptying.",
+    "ref": "Mark 10:45"
+   }
+  ]
  }
 }
