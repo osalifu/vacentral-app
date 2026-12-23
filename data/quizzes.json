@@ -193,5 +193,70 @@
     "ref": "Acts 7:55-56"
    }
   ]
+ },
+ "cVX2CkE9d_k": {
+  "made": "2026-12-23",
+  "questions": [
+   {
+    "q": "According to the sermon, what is humility?",
+    "options": [
+     "A gift we wait for God to give",
+     "A daily choice to lay down our own will",
+     "A feeling that comes during worship",
+     "Something only pastors need"
+    ],
+    "answer": 1,
+    "why": "The sermon taught that humility is not a gift we wait for but a decision we make each day, with God's help to keep making it.",
+    "ref": ""
+   },
+   {
+    "q": "How did the sermon describe pride in the biblical sense?",
+    "options": [
+     "Being proud of your achievements",
+     "Dressing too nicely for church",
+     "Doing things our own way instead of God's",
+     "Talking too much about yourself"
+    ],
+    "answer": 2,
+    "why": "We heard that biblical pride is choosing our own will or comfort over God's command, like refusing to forgive, give or pray.",
+    "ref": ""
+   },
+   {
+    "q": "What did the sermon say about being saved?",
+    "options": [
+     "Being saved is not the end; we must walk with God",
+     "Once saved, nothing more is required",
+     "Salvation depends on how humble we are",
+     "Only the humble can be saved"
+    ],
+    "answer": 0,
+    "why": "The message reminded us that after salvation we must walk with God, and that walk requires humility and obedience.",
+    "ref": ""
+   },
+   {
+    "q": "In Luke 22:42, what did Jesus pray in Gethsemane after asking the Father to remove the cup?",
+    "options": [
+     "Give me strength to escape",
+     "Let my enemies be scattered",
+     "Forgive them, for they know not what they do",
+     "Nevertheless not my will, but thine, be done"
+    ],
+    "answer": 3,
+    "why": "Even in great pain, Jesus chose the Father's will, and an angel appeared from heaven to strengthen Him.",
+    "ref": "Luke 22:42-43"
+   },
+   {
+    "q": "According to Philippians 2:8, how far did Jesus' obedience go after He humbled Himself?",
+    "options": [
+     "Obedient unto the temple",
+     "Obedient unto death, even the death of the cross",
+     "Obedient unto the law of Moses",
+     "Obedient unto His disciples"
+    ],
+    "answer": 1,
+    "why": "Philippians 2 shows Jesus made Himself of no reputation and became obedient unto death, even the death of the cross, which is the mind we are called to share.",
+    "ref": "Philippians 2:5-8"
+   }
+  ]
  }
 }
