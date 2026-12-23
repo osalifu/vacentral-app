@@ -2,11 +2,131 @@
  "Xsk3Q5srZNk": {
   "made": "2026-12-23",
   "questions": [
-   {"q": "According to the sermon, how should a church worker measure the value of their service?", "options": ["By how many people notice it", "By whether they are thanked", "By the fact that God sees every act of service, public or hidden", "By how long they have served"], "answer": 2, "why": "God sees and remembers every act of service, so our value never depends on human recognition.", "ref": ""},
-   {"q": "Hebrews 6:10 says God is not unrighteous to forget your work and labour of…", "options": ["love", "faith", "patience", "sacrifice"], "answer": 0, "why": "“Your work and labour of love, which ye have shewed toward his name.”", "ref": "Hebrews 6:10"},
-   {"q": "What does God weigh when we serve, according to the sermon?", "options": ["Only what we do", "Why we serve, not only what we do", "How skilled we are", "How busy we are"], "answer": 1, "why": "True ministry is love in action: God looks at the heart behind the service.", "ref": ""},
-   {"q": "Galatians 6:9 promises that “in due season we shall reap, if we…”", "options": ["give more", "pray more", "faint not", "work harder"], "answer": 2, "why": "“Let us not be weary in well doing: for in due season we shall reap, if we faint not.”", "ref": "Galatians 6:9"},
-   {"q": "In Mark 12, why did Jesus say the poor widow gave more than everyone else?", "options": ["She gave the largest coins", "She gave first", "She gave in secret", "She gave all that she had, even all her living"], "answer": 3, "why": "The rich gave out of their abundance; she gave out of her want. God remembers generous giving as worship.", "ref": "Mark 12:41-44"}
+   {
+    "q": "According to the sermon, how should a church worker measure the value of their service?",
+    "options": [
+     "By how many people notice it",
+     "By whether they are thanked",
+     "By the fact that God sees every act of service, public or hidden",
+     "By how long they have served"
+    ],
+    "answer": 2,
+    "why": "God sees and remembers every act of service, so our value never depends on human recognition.",
+    "ref": ""
+   },
+   {
+    "q": "Hebrews 6:10 says God is not unrighteous to forget your work and labour of…",
+    "options": [
+     "love",
+     "faith",
+     "patience",
+     "sacrifice"
+    ],
+    "answer": 0,
+    "why": "“Your work and labour of love, which ye have shewed toward his name.”",
+    "ref": "Hebrews 6:10"
+   },
+   {
+    "q": "What does God weigh when we serve, according to the sermon?",
+    "options": [
+     "Only what we do",
+     "Why we serve, not only what we do",
+     "How skilled we are",
+     "How busy we are"
+    ],
+    "answer": 1,
+    "why": "True ministry is love in action: God looks at the heart behind the service.",
+    "ref": ""
+   },
+   {
+    "q": "Galatians 6:9 promises that “in due season we shall reap, if we…”",
+    "options": [
+     "give more",
+     "pray more",
+     "faint not",
+     "work harder"
+    ],
+    "answer": 2,
+    "why": "“Let us not be weary in well doing: for in due season we shall reap, if we faint not.”",
+    "ref": "Galatians 6:9"
+   },
+   {
+    "q": "In Mark 12, why did Jesus say the poor widow gave more than everyone else?",
+    "options": [
+     "She gave the largest coins",
+     "She gave first",
+     "She gave in secret",
+     "She gave all that she had, even all her living"
+    ],
+    "answer": 3,
+    "why": "The rich gave out of their abundance; she gave out of her want. God remembers generous giving as worship.",
+    "ref": "Mark 12:41-44"
+   }
+  ]
+ },
+ "J6VbwijstgE": {
+  "made": "2026-12-23",
+  "questions": [
+   {
+    "q": "According to the sermon, what is the difference between Jesus as our Redeemer and our Redemption?",
+    "options": [
+     "Redeemer is His name; Redemption is His church",
+     "Redeemer is the One who saves; Redemption is the price He paid",
+     "Redeemer is for Christmas; Redemption is for Easter",
+     "There is no difference at all"
+    ],
+    "answer": 1,
+    "why": "The sermon taught that Jesus is both the One who saves us and the price itself, His own blood.",
+    "ref": ""
+   },
+   {
+    "q": "What does it mean to 'redeem' something, as explained in the sermon?",
+    "options": [
+     "To sell it for a profit",
+     "To give it away freely",
+     "To buy back what was sold and restore it to its original state",
+     "To throw away what is broken"
+    ],
+    "answer": 2,
+    "why": "The sermon explained that redeeming means buying back what was sold and restoring it, just as Jesus did for us.",
+    "ref": ""
+   },
+   {
+    "q": "According to the sermon, what keeps us in Christ?",
+    "options": [
+     "Faithful, continuous obedience to God's Word",
+     "Simply coming to church",
+     "Celebrating Christmas each year",
+     "Avoiding all hardship"
+    ],
+    "answer": 0,
+    "why": "The sermon reminded us that church attendance is not the guarantee; we must remain in Christ through faithful obedience without compromise.",
+    "ref": ""
+   },
+   {
+    "q": "In Ephesians 1:7, through what do we have redemption?",
+    "options": [
+     "Through the law",
+     "Through our good works",
+     "Through his blood",
+     "Through the temple"
+    ],
+    "answer": 2,
+    "why": "Ephesians 1:7 says we have redemption through his blood, the forgiveness of sins, according to the riches of his grace.",
+    "ref": "Ephesians 1:7"
+   },
+   {
+    "q": "In Leviticus 25:25, who could come to redeem what a poor brother had sold?",
+    "options": [
+     "A stranger from another land",
+     "Any of his kin",
+     "The king of Israel",
+     "The man who bought it"
+    ],
+    "answer": 1,
+    "why": "Leviticus 25:25 says that if any of his kin come to redeem it, he shall redeem what his brother sold, a picture of Jesus becoming our close relative.",
+    "ref": "Leviticus 25:25"
+   }
   ]
  }
 }
