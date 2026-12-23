@@ -417,6 +417,7 @@ def main():
     render("sunday.html", "sunday/index.html", LATEST=late,
            SUNDAY={"date": sd.get("date", ""), "theme": sd.get("theme", ""), "scriptures": [bible(r) for r in sd.get("scriptures", [])]})
     render("reminders.html", "reminders/index.html")
+    render("guide.html", "guide/index.html")
     quizzes, when = load_json("quizzes.json", {}), {v["id"]: v for v in vids}
     qlist = sorted(([vid, q] for vid, q in quizzes.items() if vid in when), key=lambda x: when[x[0]].get("published") or "", reverse=True)
     render("quiz.html", "quiz/index.html", QUIZZES=[{"id": vid, "title": when[vid]["title"], "speaker": when[vid].get("speaker", ""),

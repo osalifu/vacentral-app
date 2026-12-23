@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>What's in our church app · VA Central Assembly</title>
+<style>
+/*__BASE_CSS__*/
+.g-hero{margin:4px 16px 0;padding:24px 22px 22px;border-radius:26px;background:radial-gradient(320px 200px at 100% 0,rgba(212,180,106,.2),transparent 70%),linear-gradient(160deg,#141C36,#0B1022 70%);border:1px solid rgba(212,180,106,.22)}
+.g-hero h1{margin:12px 0 8px;font:600 clamp(30px,8.6vw,38px)/1.08 var(--serif);letter-spacing:-.01em}
+.g-hero h1 em{color:var(--gold)}
+.g-hero p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
+.g-start{display:grid;gap:8px;margin:14px 16px 0;padding:16px 18px;border-radius:20px;background:rgba(143,163,209,.08);border:1px solid rgba(143,163,209,.18)}
+.g-start>b{font:600 16px var(--serif)}.g-start li b{color:var(--txt)}
+.g-start ol{margin:0;padding-left:20px;color:#C9D4F0;font-size:13.5px;line-height:1.65}
+.g-h2{margin:26px 20px 4px;font:600 21px var(--serif)}
+.g-note{margin:0 20px 10px;font-size:12.5px;color:var(--mute);line-height:1.5}
+.g-list{display:grid;gap:9px;margin:0 16px}
+.g-c{display:flex;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);break-inside:avoid}
+.g-c.new{border-color:rgba(212,180,106,.38);background:linear-gradient(180deg,rgba(212,180,106,.07),rgba(212,180,106,.015))}
+.g-ico{flex:none;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.06)}
+.g-c b{display:block;font:600 16px var(--serif)}
+.g-c b i{margin-left:6px;padding:2px 7px;border-radius:999px;background:rgba(212,180,106,.18);color:var(--gold);font:700 9.5px var(--sans);letter-spacing:.12em;font-style:normal;vertical-align:2px}
+.g-c p{margin:3px 0 0;font-size:13.5px;color:#C8CEDC;line-height:1.5}
+.g-c p em{font-style:normal;color:var(--txt);font-weight:600}
+.g-tips{margin:0 16px;padding:6px 18px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.g-tips p{margin:10px 0;font-size:13.5px;color:#C8CEDC;line-height:1.55}.g-tips p b{color:var(--txt)}
+.g-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 16px 0}
+.g-btn{display:flex;align-items:center;justify-content:center;padding:13px 8px;border-radius:13px;border:1px solid rgba(255,255,255,.16);font:600 14px var(--sans);color:var(--txt);background:none;cursor:pointer}
+.g-btn.gold{background:linear-gradient(135deg,#E6CD8C,#C9A24F 55%,#B8913F);border:0;color:#17120A}
+.g-foot{margin:22px 22px 0;text-align:center;font-size:12px;color:var(--mute);line-height:1.6}
+.g-print{display:none}
+@media print{
+  @page{size:letter;margin:.5in .55in}
+  html,body{background:#fff!important;color:#111!important}
+  body *{color:#111!important;box-shadow:none!important;text-shadow:none!important}
+  .wrap{max-width:none!important;padding:0!important}
+  .top,.g-acts,.toast,.demo{display:none!important}
+  .g-print{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #B8913F;padding-bottom:8px;margin-bottom:10px}
+  .g-print span{font:700 9pt var(--sans);letter-spacing:.18em;color:#8A6A24!important}
+  .g-print b{font:600 9pt var(--sans)}
+  .g-hero{margin:0;padding:0 0 4px;background:none!important;border:0;border-radius:0}
+  .g-hero .kicker{display:none}
+  .g-hero h1{margin:0 0 4px;font-size:24pt}.g-hero h1 em{color:#8A6A24!important}
+  .g-hero p{font-size:10.5pt}
+  .g-start{margin:8px 0 0;padding:8px 12px;background:#F6F1E4!important;border:0;border-radius:8px}
+  .g-start ol{font-size:9.5pt;line-height:1.5}
+  .g-h2{margin:12px 0 2px;font-size:13pt;color:#16233F!important;break-after:avoid}
+  .g-note{margin:0 0 5px;font-size:9pt}
+  .g-list{display:block;columns:2;column-gap:14px;margin:0}
+  .g-c{margin:0 0 6px;padding:6px 8px;border:1px solid #E3DCCB;border-radius:8px;background:none!important;gap:8px}
+  .g-ico{width:24px;height:24px;font-size:13px;border-radius:6px;background:#F6F1E4!important}
+  .g-c b{font-size:10.5pt}.g-c b i{background:#F1E4C2!important;font-size:6.5pt}
+  .g-c p{font-size:9pt;line-height:1.4}
+  .g-tips{margin:0;padding:2px 10px;border:1px solid #E3DCCB;border-radius:8px;background:none!important;columns:2;column-gap:18px}
+  .g-tips p{font-size:9pt;margin:5px 0;break-inside:avoid}
+  .g-foot{margin:10px 0 0;font-size:8.5pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="g-print"><span>VA CENTRAL ASSEMBLY · CHURCH APP</span><b>onelink.to/vaapoc</b></div>
+  <div class="top dup"><div class="logo">VA</div><div class="brand"><span>VA CENTRAL ASSEMBLY</span><b>App guide</b></div></div>
+  <section class="g-hero"><div class="kicker">APP GUIDE</div><h1>What's in our <em>church app</em></h1>
+    <p>Everything on the home screen, top to bottom: what it does and how to use it. Most of it works without signing in, and nothing you do in it is shared unless you choose to.</p></section>
+
+  <div class="g-start"><b>Getting started</b><ol>
+    <li>No app yet? Open your phone's camera and point it at the church QR code, or visit <b>onelink.to/vaapoc</b>. It's free on iPhone and Android.</li>
+    <li>Members: sign in with the email or phone number the church has for you. Guests can look around without signing in.</li>
+    <li>When the app asks, tap <b>Allow</b> for notifications. That's how you'll hear when we're live.</li></ol></div>
+
+  <h2 class="g-h2">At the top</h2>
+  <div class="g-list">
+    <div class="g-c"><div class="g-ico">⏱️</div><div><b>Greeting and countdown</b><p>A good-morning greeting and the time left to the next service. During a service it says <em>LIVE NOW</em>.</p></div></div>
+    <div class="g-c"><div class="g-ico">💬</div><div><b>A word from our pastor</b><p>A welcome from Senior Minister Samuel Ampong. Tap to meet our pastors and read about our church.</p></div></div>
+    <div class="g-c"><div class="g-ico">▶️</div><div><b>Latest Message</b><p>Last Sunday's sermon. Press play to watch right there, or tap <em>All sermons</em> for the full library.</p></div></div>
+    <div class="g-c"><div class="g-ico">✨</div><div><b>Coming Up</b><p>Special services and events, like Cross Over night or a convention, with a countdown. Swipe sideways to see more. Tap <em>All events</em> for the full calendar.</p></div></div>
+  </div>
+
+  <h2 class="g-h2">The tiles</h2>
+  <p class="g-note">Tap any tile to open it. Use the back arrow at the top to return home.</p>
+  <div class="g-list">
+    <div class="g-c"><div class="g-ico">📺</div><div><b>Watch Live</b><p>Watch Sunday services live when you can't be with us: 9:30 AM International (English) and 11:30 AM Twi. A countdown shows when the next one starts.</p></div></div>
+    <div class="g-c"><div class="g-ico">💛</div><div><b>Give</b><p>Give your tithes and offerings. The page shows how to give with Cash App or Zelle.</p></div></div>
+    <div class="g-c"><div class="g-ico">🙏</div><div><b>Prayer request</b><p>Send a prayer request to our prayer team, or tap to call the prayer line.</p></div></div>
+    <div class="g-c"><div class="g-ico">👥</div><div><b>Groups</b><p>Our ministries: Men, Women, Brothers, Sisters, Youth, Children, Music and APOSA. Each has its own page with its next meeting and a <em>Join</em> button.</p></div></div>
+    <div class="g-c"><div class="g-ico">📖</div><div><b>Bible</b><p>The whole Bible in the King James Version and in Asante Twi. Switch between them with one tap.</p></div></div>
+    <div class="g-c"><div class="g-ico">📞</div><div><b>Contact</b><p>Service times, our address with a map and Street View, directions, phone numbers and email.</p></div></div>
+    <div class="g-c"><div class="g-ico">👋</div><div><b>I'm New</b><p>First time with us? Fill in the short welcome form so we can greet you, and see what to expect on Sunday.</p></div></div>
+    <div class="g-c"><div class="g-ico">📅</div><div><b>Events</b><p>Every meeting for the next few weeks. Add one to your calendar, get directions, dial in to phone meetings, or check in.</p></div></div>
+    <div class="g-c"><div class="g-ico">🎞️</div><div><b>Sermons</b><p>Every sermon since 2020. Search by title or preacher, switch between English and Twi, save favourites with ♡, and pick up where you left off.</p></div></div>
+    <div class="g-c new"><div class="g-ico">🍞</div><div><b>Daily Bread<i>NEW</i></b><p>Five minutes with God every morning: a verse, a short Bible reading and a prayer. Tap <em>Amen</em>, <em>I've read it</em> and <em>I prayed</em> to keep your streak growing.</p></div></div>
+    <div class="g-c new"><div class="g-ico">⛪</div><div><b>Sunday<i>NEW</i></b><p>Everything for the service: watch live and read the day's scriptures in KJV and Twi. After service, find the sermon notes and questions to talk about at home.</p></div></div>
+    <div class="g-c new"><div class="g-ico">🔔</div><div><b>Reminders<i>NEW</i></b><p>Choose what you'd like a reminder for: Sunday service, Daily Bread, or events and prayer meetings. Tap <em>Add to calendar</em>; the times update by themselves.</p></div></div>
+    <div class="g-c new"><div class="g-ico">🧠</div><div><b>Bible Quiz<i>NEW</i></b><p>Five questions on Sunday's sermon, every week. Each answer is explained. Take it after service and keep your weekly streak going.</p></div></div>
+    <div class="g-c"><div class="g-ico">📰</div><div><b>News</b><p>Church announcements. Tap <em>Share</em> to send one to family and friends.</p></div></div>
+    <div class="g-c"><div class="g-ico">🗓️</div><div><b>This Week</b><p>All of this week's meetings at a glance, with tonight's at the top. Phone meetings have a <em>Call in</em> button.</p></div></div>
+  </div>
+
+  <h2 class="g-h2">At the bottom</h2>
+  <div class="g-list">
+    <div class="g-c"><div class="g-ico">🌐</div><div><b>YouTube, Facebook and the Pastor's Desk</b><p>Follow us on YouTube and Facebook, and read the latest letter from the Pastor's Desk.</p></div></div>
+  </div>
+
+  <h2 class="g-h2">Good to know</h2>
+  <div class="g-tips">
+    <p><b>Your streaks, saved sermons and quiz scores</b> stay on your own phone. Nobody else sees them, and you don't need to sign in for them.</p>
+    <p><b>Phone meetings:</b> tap <em>Call in</em> in Events or This Week, or dial __TELF__.</p>
+    <p><b>Not getting notifications?</b> Open your phone's Settings › Notifications › VA Central Assembly and turn on Allow notifications.</p>
+    <p><b>Something looks out of date?</b> Close the app completely and open it again.</p>
+    <p><b>Share the app:</b> send onelink.to/vaapoc to family and friends. It works on any phone.</p>
+    <p><b>Need help?</b> Ask a greeter after service, or use the Contact tile.</p>
+  </div>
+
+  <div class="g-acts"><button class="g-btn gold" id="share">Share this guide</button><button class="g-btn" id="print">Print or save PDF</button></div>
+  <p class="g-foot">VA Central Assembly · The Apostolic Church International<br>8002 Haute Court, Springfield, VA · Sundays 9:30 AM International · 11:30 AM Twi</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__BASE_JS__*/
+$("share").onclick = () => shareIt({title: "What's in our church app", text: "A quick guide to the VA Central Assembly church app:", url: CFG.site_url + "/guide/"});
+$("print").onclick = () => window.print();
+</script>
+</body>
+</html>
