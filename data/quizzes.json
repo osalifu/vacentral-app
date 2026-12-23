@@ -323,5 +323,70 @@
     "ref": "Mark 10:45"
    }
   ]
+ },
+ "qWnSAbTbIqs": {
+  "made": "2026-12-23",
+  "questions": [
+   {
+    "q": "According to the sermon, what is the greatest model of humility?",
+    "options": [
+     "Moses leading Israel",
+     "The eternal Son of God becoming a man",
+     "David serving his generation",
+     "The disciples leaving their nets"
+    ],
+    "answer": 1,
+    "why": "Elder Djan reminded us that Christmas is about the eternal Son of God becoming a man, the clearest picture of humility.",
+    "ref": ""
+   },
+   {
+    "q": "How did the sermon describe true humility?",
+    "options": [
+     "Thinking less of yourself",
+     "Being weak and quiet",
+     "Thinking of yourself less",
+     "Avoiding leadership"
+    ],
+    "answer": 2,
+    "why": "The sermon taught that humility is not weakness or thinking less of yourself, but thinking of yourself less.",
+    "ref": ""
+   },
+   {
+    "q": "Which example from Jesus' life did the sermon use to show humble service?",
+    "options": [
+     "Calming the storm",
+     "Feeding the five thousand",
+     "Turning water into wine",
+     "Washing His disciples' feet"
+    ],
+    "answer": 3,
+    "why": "The sermon pointed to Jesus washing His disciples' feet to show that no task is too high or too low for us to serve.",
+    "ref": ""
+   },
+   {
+    "q": "In Philippians 2:5-8 (KJV), Jesus became obedient unto death, even the death of what?",
+    "options": [
+     "The cross",
+     "The sword",
+     "The grave",
+     "The lions' den"
+    ],
+    "answer": 0,
+    "why": "Philippians 2:8 says He humbled himself and became obedient unto death, even the death of the cross.",
+    "ref": "Philippians 2:8"
+   },
+   {
+    "q": "According to Numbers 12:3 (KJV), who was very meek, above all the men on the face of the earth?",
+    "options": [
+     "Aaron",
+     "Joshua",
+     "Moses",
+     "David"
+    ],
+    "answer": 2,
+    "why": "Numbers 12:3 says the man Moses was very meek, above all the men upon the face of the earth.",
+    "ref": "Numbers 12:3"
+   }
+  ]
  }
 }
