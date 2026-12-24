@@ -27,7 +27,7 @@
 .g-tips{margin:0 16px;padding:6px 18px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
 .g-tips p{margin:10px 0;font-size:13.5px;color:#C8CEDC;line-height:1.55}.g-tips p b{color:var(--txt)}
 .g-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 16px 0}
-.g-btn{display:flex;align-items:center;justify-content:center;padding:13px 8px;border-radius:13px;border:1px solid rgba(255,255,255,.16);font:600 14px var(--sans);color:var(--txt);background:none;cursor:pointer}
+.g-btn{display:flex;text-decoration:none;align-items:center;justify-content:center;padding:13px 8px;border-radius:13px;border:1px solid rgba(255,255,255,.16);font:600 14px var(--sans);color:var(--txt);background:none;cursor:pointer}
 .g-btn.gold{background:linear-gradient(135deg,#E6CD8C,#C9A24F 55%,#B8913F);border:0;color:#17120A}
 .g-foot{margin:22px 22px 0;text-align:center;font-size:12px;color:var(--mute);line-height:1.6}
 .g-print{display:none}
@@ -114,14 +114,13 @@
     <p><b>Need help?</b> Ask a greeter after service, or use the Contact tile.</p>
   </div>
 
-  <div class="g-acts"><button class="g-btn gold" id="share">Share this guide</button><button class="g-btn" id="print">Print or save PDF</button></div>
+  <div class="g-acts"><button class="g-btn gold" id="share">Share this guide</button><a class="g-btn" id="print" href="guide.pdf" target="_blank" rel="noopener">Print or save PDF</a></div>
   <p class="g-foot">VA Central Assembly · The Apostolic Church International<br>8002 Haute Court, Springfield, VA · Sundays 9:30 AM International · 11:30 AM Twi</p>
 </div>
 <div class="toast" id="toast"></div>
 <script>
 /*__BASE_JS__*/
 $("share").onclick = () => shareIt({title: "What's in our church app", text: "A quick guide to the VA Central Assembly church app:", url: CFG.site_url + "/guide/"});
-$("print").onclick = () => window.print();
 </script>
 </body>
 </html>
