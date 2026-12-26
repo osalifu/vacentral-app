@@ -518,5 +518,70 @@
     "ref": "Romans 8:11"
    }
   ]
+ },
+ "GLkqiowum_A": {
+  "made": "2026-12-26",
+  "questions": [
+   {
+    "q": "According to the sermon, what is our relationship to everything we have?",
+    "options": [
+     "We are owners who earned it",
+     "We are stewards, not owners",
+     "We are partners with equal share",
+     "We are borrowers from the church"
+    ],
+    "answer": 1,
+    "why": "Elder Ampong reminded us that our time, money, jobs, strength and gifts all belong to God, and we are His stewards, not owners.",
+    "ref": ""
+   },
+   {
+    "q": "What picture did Elder Ampong use to describe living ready to meet the Master?",
+    "options": [
+     "A runner resting before a race",
+     "A farmer waiting for rain",
+     "A student who prepared well and looks forward to the exam",
+     "A traveler packing at the last minute"
+    ],
+    "answer": 2,
+    "why": "He encouraged us to be like a well-prepared student who looks forward to the exam instead of fearing it.",
+    "ref": ""
+   },
+   {
+    "q": "What did the sermon teach about partial obedience?",
+    "options": [
+     "It is still disobedience",
+     "It is good enough for God",
+     "It only matters for leaders",
+     "It can be fixed by giving more"
+    ],
+    "answer": 0,
+    "why": "Using Adam, Moses and Saul as examples, the sermon taught that partial obedience is still disobedience.",
+    "ref": ""
+   },
+   {
+    "q": "In Luke 15, what job was the younger son given in the far country?",
+    "options": [
+     "Keeping sheep",
+     "Working in a vineyard",
+     "Carrying water",
+     "Feeding swine"
+    ],
+    "answer": 3,
+    "why": "The verse says the citizen of that country sent him into his fields to feed swine.",
+    "ref": "Luke 15:15"
+   },
+   {
+    "q": "How does Ephesians 5:16 finish: \"Redeeming the time, because...\"?",
+    "options": [
+     "the Lord is near",
+     "the days are evil",
+     "the night is coming",
+     "life is short"
+    ],
+    "answer": 1,
+    "why": "The KJV reads, \"Redeeming the time, because the days are evil,\" which the sermon used to urge us to use our hours wisely.",
+    "ref": "Ephesians 5:16"
+   }
+  ]
  }
 }
