@@ -1,5 +1,5 @@
 {
- "_help": "Each phase shows between 'from' and 'until' (Eastern time). Blocks: hero, countdown, times, list, message, buttons. A message block only shows when approved is true.",
+ "_help": "Each phase shows between 'from' and 'until' (Eastern time). Blocks: hero, countdown, times, list, message, buttons, image, videos (items: {id: YouTube id, title}; vertical Shorts, tap to play). A message block only shows when approved is true.",
  "fallback": "../news/",
  "phases": [
   {
@@ -136,6 +136,21 @@
      "title": "Cross Over '26 begins in",
      "live_text": "Cross Over '26 is happening now",
      "live_href": "../watch/"
+    },
+    {
+     "type": "videos",
+     "title": "Watch: Cross Over '26",
+     "items": [
+      {
+       "id": "jPpR3i4TNzo",
+       "title": "It's time to cross over"
+      },
+      {
+       "id": "bKqXTpYlSmY",
+       "title": "Cross Over '26 invitation"
+      }
+     ],
+     "note": "Share them with someone you'd love to see there."
     },
     {
      "type": "times",

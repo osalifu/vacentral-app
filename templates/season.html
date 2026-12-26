@@ -38,6 +38,13 @@ body{background:var(--sbg,#070B18);transition:background .6s}
 .tile span{font-size:10px;letter-spacing:.14em;color:var(--mute);font-weight:700}
 .livenow{display:block;text-align:center;padding:16px;border-radius:16px;background:var(--red);font-weight:800;font-size:17px;box-shadow:0 0 40px rgba(255,45,85,.5)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#1A1200}
+.vids{display:flex;gap:10px}
+.vid{position:relative;flex:1;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000 center/cover no-repeat;border:1px solid var(--line);cursor:pointer;padding:0;color:#fff;font:inherit;text-align:left}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85))}
+.vid .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;z-index:1}
+.vid .pl:before{content:"";margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vid b{position:absolute;left:12px;right:10px;bottom:11px;z-index:1;font-size:14px;line-height:1.25}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
 </style>
 </head>
 <body>
@@ -74,6 +81,7 @@ function block(b){
     if (!b.approved || !b.paragraphs.length) return "";
     return `<div class="card msg"><h3>${esc(b.title)}</h3>${b.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}<div class="sig">— ${esc(b.from_line)}</div></div>`;
   }
+  if (b.type==="videos") return `<div class="card">${b.title?`<h3>${esc(b.title)}</h3>`:""}<div class="vids">${b.items.map(v=>`<button class="vid" data-vid="${esc(v.id)}" style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/oardefault.jpg')" aria-label="Play: ${esc(v.title)}"><span class="pl"></span><b>${esc(v.title)}</b></button>`).join("")}</div>${b.note?`<div class="note">${esc(b.note)}</div>`:""}</div>`;
   if (b.type==="image") return `${b.title?`<div class="card" style="padding:16px 16px 0;overflow:hidden"><h3>${esc(b.title)}</h3>`:`<div class="card" style="padding:0;overflow:hidden">`}<img src="${esc(b.src)}" alt="${esc(b.alt||"")}" style="width:${b.title?"calc(100% + 32px);margin:0 -16px":"100%"};display:block"></div>`;
   if (b.type==="times") { const live=b.items.filter(i=>!pastDay(i.when)); const its=live.length?live:b.items; return `<div class="card"><h3>${esc(b.title)}</h3>${its.map(i=>`<div class="t"><div class="d">${esc(i.when)}</div><div><b>${esc(i.what)}</b></div><div class="h">${esc(i.time)}</div></div>`).join("")}${b.note?`<div class="note">${esc(b.note)}</div>`:""}</div>`; }
   if (b.type==="list") return `<div class="card"><h3>${esc(b.title)}</h3>${b.items.map(i=>`<div class="li"><div class="ic">${ICON[i.icon]||""}</div><div><b>${esc(i.title)}</b><p>${esc(i.text)}</p></div></div>`).join("")}</div>`;
@@ -109,6 +117,10 @@ else {
     ${phase.blocks.map(block).join("")}`;
   document.title = `${h.title} · VA Central Assembly`;
   sky(phase);
+  // Tap a clip to play it in place (YouTube Shorts are 9:16); only one plays at a time.
+  document.querySelectorAll(".vid").forEach(v => v.onclick = () => {
+    document.querySelectorAll(".vid iframe").forEach(f => f.remove());
+    v.insertAdjacentHTML("beforeend", `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.vid}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`); });
   document.querySelectorAll("[data-ics]").forEach(b => b.onclick = () => { const x = JSON.parse(b.dataset.ics); ics(x.start, x.end, x.title, null, CFG.site_url + "/watch/"); });
   const cd = $("cd");
   if (cd){
