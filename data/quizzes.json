@@ -583,5 +583,70 @@
     "ref": "Ephesians 5:16"
    }
   ]
+ },
+ "A_NHX-pBYqE": {
+  "made": "2026-12-26",
+  "questions": [
+   {
+    "q": "According to the sermon, what does mere talk lead to?",
+    "options": [
+     "Wisdom",
+     "Poverty",
+     "Profit",
+     "Peace"
+    ],
+    "answer": 1,
+    "why": "Pastor Kofi opened from Proverbs 14:23, teaching that hard work brings profit but mere talk leads only to poverty.",
+    "ref": ""
+   },
+   {
+    "q": "What change in thinking did the sermon encourage believers to make?",
+    "options": [
+     "From profit thinking to salary thinking",
+     "From saving to spending",
+     "From salary thinking to profit thinking",
+     "From working to waiting"
+    ],
+    "answer": 2,
+    "why": "Drawing on the parable of the talents, the pastor urged the church to move beyond a salary toward profit, multiplying what God has placed in our hands.",
+    "ref": ""
+   },
+   {
+    "q": "Which of these did the sermon say making profit requires?",
+    "options": [
+     "Luck and good timing",
+     "Wisdom and understanding",
+     "Only a large salary",
+     "Avoiding all customers"
+    ],
+    "answer": 1,
+    "why": "The sermon taught that making profit is hard work requiring wisdom, understanding and courage, like knowing the terrain and serving customers well.",
+    "ref": ""
+   },
+   {
+    "q": "In the parable, what did the servant with one talent do with it?",
+    "options": [
+     "Traded with it",
+     "Gave it to the poor",
+     "Put it with the exchangers",
+     "Hid it in the earth"
+    ],
+    "answer": 3,
+    "why": "Matthew 25 says he 'went and digged in the earth, and hid his lord's money' because he was afraid.",
+    "ref": "Matthew 25:14-30"
+   },
+   {
+    "q": "According to Acts 16:14, what did Lydia sell?",
+    "options": [
+     "Purple",
+     "Tents",
+     "Spices",
+     "Linen"
+    ],
+    "answer": 0,
+    "why": "Acts 16:14 describes Lydia as 'a seller of purple, of the city of Thyatira,' one of the entrepreneurs highlighted in the sermon.",
+    "ref": "Acts 16:14"
+   }
+  ]
  }
 }
