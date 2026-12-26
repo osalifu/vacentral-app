@@ -388,5 +388,70 @@
     "ref": "Numbers 12:3"
    }
   ]
+ },
+ "nN7u4_3_90M": {
+  "made": "2026-12-26",
+  "questions": [
+   {
+    "q": "What was the lumberman's problem in the sermon's illustration?",
+    "options": [
+     "His axe was too dull",
+     "He never started his chainsaw",
+     "He worked in the wrong forest",
+     "He had no helpers"
+    ],
+    "answer": 1,
+    "why": "Deacon Kwame used the lumberman who never started his chainsaw to show how many of us struggle in our own strength when God's power is already available.",
+    "ref": ""
+   },
+   {
+    "q": "According to the sermon, what does being filled with the Spirit mean?",
+    "options": [
+     "Feeling emotional only on Sundays",
+     "Taking an occasional sip of the Spirit",
+     "Letting God's wisdom dominate how you see every area of life",
+     "Attending more church events"
+    ],
+    "answer": 2,
+    "why": "The sermon taught that being filled means seeing and responding to all of life through God's lens, not being a 'part-time' or 'social drinker' of the Spirit.",
+    "ref": ""
+   },
+   {
+    "q": "Why did the sermon compare us to a car at the filling station?",
+    "options": [
+     "Because yesterday's filling cannot carry us through tomorrow",
+     "Because cars need regular washing",
+     "Because we should travel to church often",
+     "Because fuel is expensive"
+    ],
+    "answer": 0,
+    "why": "Just as we refuel a car and eat every day, the sermon urged daily dependence on the Holy Spirit through prayer and fellowship.",
+    "ref": ""
+   },
+   {
+    "q": "In Acts 1:8, when did Jesus say the disciples would receive power?",
+    "options": [
+     "After forty days of fasting",
+     "After they built a temple",
+     "After they went to Samaria",
+     "After the Holy Ghost is come upon them"
+    ],
+    "answer": 3,
+    "why": "Acts 1:8 says, \"Ye shall receive power, after that the Holy Ghost is come upon you,\" the promise at the heart of this sermon.",
+    "ref": "Acts 1:8"
+   },
+   {
+    "q": "In Zechariah 4:6, to whom was the word of the LORD given: \"Not by might, nor by power, but by my spirit\"?",
+    "options": [
+     "Joshua",
+     "Zerubbabel",
+     "Nehemiah",
+     "Ezra"
+    ],
+    "answer": 1,
+    "why": "Zechariah 4:6 says this is \"the word of the LORD unto Zerubbabel,\" reminding us that God's work is done by His Spirit, not our strength.",
+    "ref": "Zechariah 4:6"
+   }
+  ]
  }
 }
