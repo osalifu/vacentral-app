@@ -648,5 +648,70 @@
     "ref": "Acts 16:14"
    }
   ]
+ },
+ "dIyNUcQDkh8": {
+  "made": "2026-12-26",
+  "questions": [
+   {
+    "q": "According to the sermon, where does a salary come from, and where does profit come from?",
+    "options": [
+     "Salary from luck; profit from hard work alone",
+     "Salary from what you know; profit from how you apply it",
+     "Salary from your boss; profit from bank interest",
+     "Salary from prayer; profit from saving"
+    ],
+    "answer": 1,
+    "why": "Pastor Kofi taught that salaries are earned from what you know, while profits are created by how you apply it with wisdom and understanding.",
+    "ref": ""
+   },
+   {
+    "q": "What did the sermon say God's blessing brings along with it?",
+    "options": [
+     "Permission to relax",
+     "An end to all work",
+     "More responsibility to step out, build and serve",
+     "A guarantee of no effort needed"
+    ],
+    "answer": 2,
+    "why": "The sermon taught that God's blessing cancels failure but brings more responsibility, not permission to be idle.",
+    "ref": ""
+   },
+   {
+    "q": "When the results you want are missing, what did the sermon encourage you to examine?",
+    "options": [
+     "Your input",
+     "Your feelings",
+     "Other people's success",
+     "Your bank's interest rate"
+    ],
+    "answer": 0,
+    "why": "Since all hard work brings a profit, the sermon said your results reveal whether your input is enough, so check your input when output is missing.",
+    "ref": ""
+   },
+   {
+    "q": "In Proverbs 14:23 (KJV), what does 'the talk of the lips' tend only to?",
+    "options": [
+     "Riches",
+     "Honour",
+     "Sorrow",
+     "Penury"
+    ],
+    "answer": 3,
+    "why": "The verse says that in all labour there is profit, but mere talk tends only to penury, or poverty.",
+    "ref": "Proverbs 14:23"
+   },
+   {
+    "q": "In the parable of the talents, what did the servant with one talent do with it?",
+    "options": [
+     "Traded with it and doubled it",
+     "Gave it to the poor",
+     "Digged in the earth and hid it",
+     "Put it with the exchangers"
+    ],
+    "answer": 2,
+    "why": "Out of fear he hid his lord's money in the earth, and it was taken from him, just as the sermon warned that what God gives must be used or it will be lost.",
+    "ref": "Matthew 25:18"
+   }
+  ]
  }
 }
