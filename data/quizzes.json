@@ -778,5 +778,70 @@
     "ref": "Exodus 31:3"
    }
   ]
+ },
+ "fB0tGecwbBM": {
+  "made": "2026-12-28",
+  "questions": [
+   {
+    "q": "According to the sermon, what are the three kinds of peace Christ gives?",
+    "options": [
+     "Peace with God, within ourselves, and with others",
+     "Peace at home, at work, and at church",
+     "Peace with nations, leaders, and neighbours",
+     "Peace in the morning, noon, and night"
+    ],
+    "answer": 0,
+    "why": "Pastor Ampong taught that the Prince of Peace gives us peace with God, peace within ourselves in hard times, and grace to live at peace with others.",
+    "ref": ""
+   },
+   {
+    "q": "What did the sermon say should be our first resolution as the year closes?",
+    "options": [
+     "Attending church more often",
+     "Spending more time online",
+     "Our relationship with Jesus",
+     "Buying better gifts"
+    ],
+    "answer": 2,
+    "why": "We were called to make our relationship with Jesus our first resolution, with real time in prayer and the Word.",
+    "ref": ""
+   },
+   {
+    "q": "How did the sermon describe the right place of technology in our lives?",
+    "options": [
+     "It should be avoided completely",
+     "It should be a servant, not a master",
+     "It is the best way to pray",
+     "It should replace quiet time"
+    ],
+    "answer": 1,
+    "why": "The sermon reminded us that technology should serve us, while a real relationship with Jesus needs personal time with God.",
+    "ref": ""
+   },
+   {
+    "q": "In Isaiah 9:6, which of these is one of the names given to the child?",
+    "options": [
+     "The Good Shepherd",
+     "The Lamb of God",
+     "The Bright Morning Star",
+     "The Prince of Peace"
+    ],
+    "answer": 3,
+    "why": "Isaiah 9:6 says His name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.",
+    "ref": "Isaiah 9:6"
+   },
+   {
+    "q": "According to Romans 5:1, being justified by faith, what do we have through our Lord Jesus Christ?",
+    "options": [
+     "Riches and honour",
+     "Peace with God",
+     "A long life",
+     "Power over nations"
+    ],
+    "answer": 1,
+    "why": "Romans 5:1 says that being justified by faith, we have peace with God through our Lord Jesus Christ.",
+    "ref": "Romans 5:1"
+   }
+  ]
  }
 }
