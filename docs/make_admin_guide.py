@@ -58,7 +58,7 @@ and approve the <b>Saturday batch of push messages</b> (section 3). Everything e
 <table><tr><th>Tool</th><th>Address</th><th>What it does</th><th>Its content comes from</th></tr>
 <tr><td><b>Watch</b></td><td><code>/watch/</code></td><td>Next live service with countdown, latest message, every sermon since 2020, search, preachers, short clips viewer, Continue watching, Saved, English&#8596;Twi switch, sermon notes</td><td>YouTube channel (automatic)</td></tr>
 <tr><td><b>Season</b></td><td><code>/season/</code></td><td>Christmas, then 31st Night with countdown, then New Year. Switches by date on its own</td><td><code>data/season.json</code></td></tr>
-<tr><td><b>News</b></td><td><code>/news/</code></td><td>Current announcements (pinned first) with share buttons, plus this week's schedule</td><td>Google Sheet</td></tr>
+<tr><td><b>News</b></td><td><code>/news/</code></td><td>Current announcements (pinned first) with share buttons, plus this week's schedule</td><td><a href="{SHEET}">Google Sheet</a></td></tr>
 <tr><td><b>Bible</b></td><td><code>/bible/</code></td><td>Bible reader inside the app: King James Version and Asante Twi (Nkwa As&#603;m), switch with one tap, every book and chapter</td><td>Stored on the site (<code>static/bible/</code>)</td></tr>
 <tr><td><b>Verse</b></td><td><code>/verse/</code></td><td>Verse of the day (KJV), Twi link, shareable verse picture, prayer, daily streak</td><td><code>data/verses.json</code> (159 verses)</td></tr>
 <tr><td><b>Daily Bread</b></td><td><code>/daily/</code></td><td>Five minutes with God each morning: verse, the day's reading from the 2027 plan, a prayer; streak and badges</td><td>Verse list + reading plan (automatic)</td></tr>
@@ -128,6 +128,7 @@ open the Watch page on that tab. <code>/news/</code> can also go in a push notif
 
 <h2>3. Weekly tasks: announcements, Sunday, push messages</h2>
 <h3>Announcements</h3>
+<p><b>Open the sheet:</b> <a href="{SHEET}" style="word-break:break-all">{SHEET}</a></p>
 <p>Announcements live in the Google Sheet <b>"VA Central app &ndash; Announcements (edit me)"</b>. One row = one announcement.
 Changes show in the app within 30 minutes.</p>
 <table><tr><th>Column</th><th>What to type</th><th>Example</th></tr>
@@ -423,7 +424,7 @@ Push to <code>main</code> to publish.</p>
 <table><tr><th>What</th><th>Where</th></tr>
 <tr><td>Live site</td><td>{SITE}/</td></tr>
 <tr><td>Code and automation</td><td>{REPO} (Actions tab for run history)</td></tr>
-<tr><td>Announcements sheet</td><td>Google Drive: "VA Central app &ndash; Announcements (edit me)"</td></tr>
+<tr><td>Announcements sheet</td><td><a href="{SHEET}">VA Central app &ndash; Announcements (edit me)</a> (Google Sheet)</td></tr>
 <tr><td>Visitor counts</td><td>vacentral.goatcounter.com</td></tr>
 <tr><td>Form pages</td><td>ChMeetings &rarr; Forms (Prayer 125402, Groups 125428, Contact 135496, Give 125442, I'm New 125406, Pastor 125418)</td></tr>
 <tr><td>App builder</td><td>ChMeetings &rarr; Member Access &rarr; Builder</td></tr>
