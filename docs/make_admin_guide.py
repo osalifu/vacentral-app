@@ -7,6 +7,8 @@ HERE = pathlib.Path(__file__).parent
 OUT = HERE / "admin-guide.pdf"
 SITE = "https://osalifu.github.io/vacentral-app"
 REPO = "https://github.com/osalifu/vacentral-app"
+JOBS = "https://docs.google.com/spreadsheets/d/1UnCcHK7-VYOmPNjiNP7AIYKSyVi1bmZc8m7Rcaedl8M/edit"
+JOBFORM = "https://docs.google.com/forms/d/1A45HdMU4blTGTnZFDBncmGl3QLUhLKRKT7bdQdfE6-U/edit"
 SHEET = "https://docs.google.com/spreadsheets/d/1vNwiFSSacLLReyKpcrcXF4l5YbnBAw83KsNyyRFaxvs/edit"
 PREVIEW = (HERE.parent / "preview" / "preview-all-tools.png").resolve().as_uri()
 
@@ -40,7 +42,7 @@ pre{{background:#0F172A;color:#E2E8F0;border-radius:8px;padding:10px 12px;white-
 
 <div class="band"><div class="ov">VA CENTRAL ASSEMBLY &middot; CHURCH APP</div>
 <h1>Custom tools: admin guide</h1>
-<div class="sub">For the app editors who look after the church app &middot; updated December 23, 2026</div></div>
+<div class="sub">For the app editors who look after the church app &middot; updated December 29, 2026</div></div>
 
 <p>The church app runs on ChMeetings. Next to it we built our own set of pages that do things ChMeetings cannot:
 a full sermon library, a Bible reader in English and Asante Twi, seasonal pages, announcements that expire on their own,
@@ -51,10 +53,17 @@ a weekly WhatsApp picture and visitor counts. We also redesigned the church's Ch
 Your weekly jobs: keep the <b>Announcements sheet</b> up to date, fill in <b>Sunday's theme and scriptures</b> before each Sunday,
 and approve the <b>Saturday batch of push messages</b> (section 3). Everything else is a once-a-season edit.</div>
 
+<h3>Files you edit online</h3>
+<table><tr><th>File (click to open)</th><th>What it updates</th><th>What you do</th></tr>
+<tr><td><a href="{SHEET}"><b>Announcements sheet</b></a></td><td>The News page</td><td>Add one row per announcement</td></tr>
+<tr><td><a href="{JOBS}"><b>VA Central Job Board sheet</b></a></td><td>The Job Opportunities page</td><td>Tick <b>Approved</b> for genuine jobs</td></tr>
+<tr><td><a href="{JOBFORM}"><b>Share a Job Opening form</b></a></td><td>The form members use to send in jobs</td><td>Only open it to change the questions</td></tr></table>
+<p>Sign in to Google with an account that has edit access. If you can't edit a file, ask the app editor to share it with you as an Editor. Steps are in section 3.</p>
+
 <div class="toc">
 <div>1. The tools at a glance</div><div>2. Where they appear in the app</div><div>3. Weekly tasks: announcements, Sunday, push messages</div><div>4. Service times and special events</div><div>5. Seasonal pages and the pastor's message</div><div>6. Sermon library</div><div>7. Sermon notes and the Bible quiz</div><div>8. Bible reader and verse of the day</div><div>9. Daily Bread, Sunday and Reminders</div><div>10. Ministry pages, This Week and Find us</div><div>11. Building Fund page</div><div>12. Weekly WhatsApp picture</div><div>13. Premium ChMeetings pages</div><div>14. Visitor counts</div><div>15. How the automation works</div><div>16. Checking that it works; fixing problems</div><div>17. Costs, limits and accounts</div><div>18. For technical helpers</div><div>19. Quick reference</div></div>
 
-<h2>1. The tools at a glance</h2>
+<h2 style="break-before:page">1. The tools at a glance</h2>
 <table><tr><th>Tool</th><th>Address</th><th>What it does</th><th>Its content comes from</th></tr>
 <tr><td><b>Watch</b></td><td><code>/watch/</code></td><td>Next live service with countdown, latest message, every sermon since 2020, search, preachers, short clips viewer, Continue watching, Saved, English&#8596;Twi switch, sermon notes</td><td>YouTube channel (automatic)</td></tr>
 <tr><td><b>Season</b></td><td><code>/season/</code></td><td>Christmas, then 31st Night with countdown, then New Year. Switches by date on its own</td><td><code>data/season.json</code></td></tr>
@@ -138,10 +147,18 @@ Changes show in the app within 30 minutes.</p>
 <tr><td>D. Show until</td><td>Last day to show it, as <b>YYYY-MM-DD</b>. Empty = keep showing</td><td>2027-01-01</td></tr>
 <tr><td>E. Link</td><td>Optional web address for the button</td><td>{SITE}/watch/</td></tr>
 <tr><td>F. Button</td><td>Optional button words (default "Learn more")</td><td>Watch live</td></tr>
-<tr><td>G. Pinned</td><td><b>yes</b> to keep it at the top</td><td>yes</td></tr></table>
+<tr><td>G. Pinned</td><td><b>yes</b> to keep it at the top</td><td>yes</td></tr>
+<tr><td>H. Picture link</td><td>Optional web address of a picture</td><td></td></tr></table>
 <div class="box warn"><b>Keep dates as YYYY-MM-DD.</b> If Google Sheets turns them into 12/14/2026, set the column's format to
 <i>Format &rarr; Number &rarr; Plain text</i> and type them again. Expired rows disappear by themselves, so you don't need to delete them.</div>
 <p>The sheet must stay shared as <b>"Anyone with the link: Viewer"</b>. If it is made private, the site keeps showing the last copy it read.</p>
+<h3>Job board</h3>
+<p><b>Job Board sheet:</b> <a href="{JOBS}" style="word-break:break-all">{JOBS}</a><br>
+<b>Share a Job Opening form:</b> <a href="{JOBFORM}" style="word-break:break-all">{JOBFORM}</a></p>
+<ol><li>Members send in jobs with the form. Each one becomes a new row in the sheet, on the <b>Form Responses 1</b> tab.</li>
+<li>Read the row. If the job is genuine, tick <b>Approved</b> (column K). It then shows in the app within a few minutes.</li>
+<li>Leave suspicious jobs unticked, such as any that ask for a fee. Approved jobs disappear by themselves after their closing date.</li></ol>
+<div class="box warn"><b>Don't type in the Live tab.</b> It fills itself, and it is what the app shows. Keep the sheet private: it holds the details of the people who send in jobs.</div>
 <h3>Sunday's theme and scriptures (by Saturday)</h3>
 <p>The Sunday page shows the day's theme and the scriptures the preacher will read, in KJV and Twi. Edit <code>data/sunday.json</code> on GitHub
 (same way as <code>config.json</code>, section 4):</p>
@@ -375,7 +392,7 @@ Click a run, then the "build-and-deploy" job, to read its log.</p>
 <table><tr><th>Item</th><th>Cost</th><th>Notes</th></tr>
 <tr><td>GitHub (code, automation, hosting)</td><td>Free</td><td>Public repository. Anyone can read the code and data; nothing private is stored there.</td></tr>
 <tr><td>YouTube feed, bible-api.com, bible.com links</td><td>Free</td><td>No accounts needed.</td></tr>
-<tr><td>Google Sheet</td><td>Free</td><td>Owned by the app editor's Google account.</td></tr>
+<tr><td>Google Sheets and Form</td><td>Free</td><td>Owned by the app editor's Google account.</td></tr>
 <tr><td>GoatCounter (visitor counts)</td><td>Free</td><td>Free plan for non-commercial sites. Account owned by the app editor.</td></tr>
 <tr><td>Bible texts</td><td>Free</td><td>KJV is public domain; Asante Twi Nkwa As&#603;m is CC BY-SA 4.0 (keep the credit line).</td></tr>
 <tr><td>Sermon notes (Claude)</td><td>About $0.30 per sermon</td><td>Roughly $3&ndash;8 a month at 2&ndash;5 sermons a week. Set a spending limit in the Anthropic Console.</td></tr>
@@ -425,6 +442,8 @@ Push to <code>main</code> to publish.</p>
 <tr><td>Live site</td><td>{SITE}/</td></tr>
 <tr><td>Code and automation</td><td>{REPO} (Actions tab for run history)</td></tr>
 <tr><td>Announcements sheet</td><td><a href="{SHEET}">VA Central app &ndash; Announcements (edit me)</a> (Google Sheet)</td></tr>
+<tr><td>Job Board sheet</td><td><a href="{JOBS}">VA Central Job Board</a> (Google Sheet)</td></tr>
+<tr><td>Job form</td><td><a href="{JOBFORM}">Share a Job Opening</a> (Google Form)</td></tr>
 <tr><td>Visitor counts</td><td>vacentral.goatcounter.com</td></tr>
 <tr><td>Form pages</td><td>ChMeetings &rarr; Forms (Prayer 125402, Groups 125428, Contact 135496, Give 125442, I'm New 125406, Pastor 125418)</td></tr>
 <tr><td>App builder</td><td>ChMeetings &rarr; Member Access &rarr; Builder</td></tr>
