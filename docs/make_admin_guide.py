@@ -331,11 +331,11 @@ people fill in) did not change, only their header picture and description.</p>
 <tr><td>Prayer Requests</td><td>125402</td><td>Header, "how we pray" card, prayer line card (tap to call)</td></tr>
 <tr><td>Groups</td><td>125428</td><td>Header, ministries grid, "Want to join a ministry?"</td></tr>
 <tr><td>Contact</td><td>135496</td><td>Header, service times, visit us (Maps), call (two numbers), email, map</td></tr>
-<tr><td>Give</td><td>125442</td><td>Header, Malachi 3:10 card, the giving form itself (card or bank), Cash App card (tap to open), Zelle card</td></tr>
+<tr><td>Give</td><td>125442</td><td>Header, Malachi 3:10 card, Give online card (card or bank; tap to open the form below it), Cash App card (tap to open), Zelle card</td></tr>
 <tr><td>I'm New</td><td>125406</td><td>Header, service times (Maps link), "what to expect"</td></tr>
 <tr><td>Pastor Ampong's page (Welcome Message)</td><td>125418</td><td>"Meet our pastors" header, profile, about, purpose &amp; mission, 15 core values, then the full story text</td></tr></table>
 <h3>Online giving (card or bank)</h3>
-<p>The giving form sits <b>inside the Give page</b>, so members stay in the app. It is an embed of the church's giving page, <code>vaapoc.chmeetings.com/Giving/D19D7B29DFDB7F59</code>, with a backup link below it. Payments go through the church's
+<p>Tapping the <b>Give online</b> card opens the giving form <b>inside the Give page</b>; tapping it again closes it. It is an embed of the church's giving page, <code>vaapoc.chmeetings.com/Giving/D19D7B29DFDB7F59</code>, with a backup link below it. Payments go through the church's
 Stripe account. In ChMeetings:</p>
 <ul><li><b>See gifts:</b> Contributions &rarr; <b>Online Giving</b>.</li>
 <li><b>Choose the funds people can pick, the fees and the receipt email:</b> Online Giving &rarr; <b>Giving Settings</b>, then <b>Save Settings</b>. Funds on now: Tithes, Offerings, Building Fund.</li>
