@@ -339,6 +339,7 @@ people fill in) did not change, only their header picture and description.</p>
 Stripe account. In ChMeetings:</p>
 <ul><li><b>See gifts:</b> Contributions &rarr; <b>Online Giving</b>.</li>
 <li><b>Choose the funds people can pick, the fees and the receipt email:</b> Online Giving &rarr; <b>Giving Settings</b>, then <b>Save Settings</b>. Funds on now: Tithes, Offerings, Building Fund.</li>
+<li><b>Change the amount buttons:</b> Giving Settings &rarr; Amount Setup &rarr; <b>Default values</b> (now $20, $50, $100, $200, $500), then Save Settings. Members can always choose <b>Custom Amount</b> and type their own.</li>
 <li><b>Money to the bank:</b> Giving Settings shows the payout schedule. If it says <b>Manual</b>, gifts stay in Stripe until someone pays them out; choose Automatic in Stripe's payout settings.</li>
 <li><b>Stop online giving:</b> Giving Settings &rarr; <b>Deactivate Online Giving</b>. Remove the card from the Give page too.</li></ul>
 <h3>Changing what they say</h3>
