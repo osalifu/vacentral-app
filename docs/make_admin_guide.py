@@ -335,13 +335,13 @@ people fill in) did not change, only their header picture and description.</p>
 <tr><td>I'm New</td><td>125406</td><td>Header, service times (Maps link), "what to expect"</td></tr>
 <tr><td>Pastor Ampong's page (Welcome Message)</td><td>125418</td><td>"Meet our pastors" header, profile, about, purpose &amp; mission, 15 core values, then the full story text</td></tr></table>
 <h3>Online giving (card or bank)</h3>
-<p>Tapping the <b>Give online</b> card opens the giving form <b>inside the Give page</b>; tapping it again closes it. It is an embed of the church's giving page, <code>vaapoc.chmeetings.com/Giving/D19D7B29DFDB7F59</code>, with a backup link below it. Payments go through the church's
+<p>Home's Give tile opens the app page <b>Give</b> (ChMeetings &rarr; Member Portal &rarr; Builder; page 260215) with three cards. Its <b>Give online</b> card opens the app page <b>Give online</b> (260213), which holds the giving form and has a Back button. The older Give form (125442) still works for links already shared. The form itself is the church's ChMeetings giving page, <code>vaapoc.chmeetings.com/Giving/D19D7B29DFDB7F59</code>, shown inside the app. Payments go through the church's
 Stripe account. In ChMeetings:</p>
 <ul><li><b>See gifts:</b> Contributions &rarr; <b>Online Giving</b>.</li>
 <li><b>Choose the funds people can pick, the fees and the receipt email:</b> Online Giving &rarr; <b>Giving Settings</b>, then <b>Save Settings</b>. Funds on now: Tithes, Offerings, Building Fund.</li>
 <li><b>Change the amount buttons:</b> Giving Settings &rarr; Amount Setup &rarr; <b>Default values</b> (now $20, $50, $100, $200, $500), then Save Settings. Members can always choose <b>Custom Amount</b> and type their own.</li>
 <li><b>Money to the bank:</b> Giving Settings shows the payout schedule. If it says <b>Manual</b>, gifts stay in Stripe until someone pays them out; choose Automatic in Stripe's payout settings.</li>
-<li><b>Stop online giving:</b> Giving Settings &rarr; <b>Deactivate Online Giving</b>. Remove the form from the Give page's description too.</li></ul>
+<li><b>Stop online giving:</b> Giving Settings &rarr; <b>Deactivate Online Giving</b>. Hide the Give online card on both Give pages too.</li></ul>
 <h3>Changing what they say</h3>
 <p>Most of the words are <b>inside pictures</b>, so they look the same on every phone. To change them, the pictures are made again from the
 scripts in the <code>app-images</code> folder (<code>make_pages_v3.py</code>, <code>make_pastor_v3.py</code>) and uploaded in place of the old ones:
