@@ -207,7 +207,7 @@ The card then shows "Day N of 21" and the day's verse.</li>
 <li><code>conventions</code>: the Easter Convention (from 2027-03-26). Off until the <code>sessions</code> are filled in; then it shows Day N of 3,
 today's sessions and a LIVE marker.</li></ul>
 <p>The same file holds the church's links (<code>links</code>): Give, Check in, Prayer form and the Bible link formats.
-<b>Give</b> still points to the app's main page until the correct online-giving page is chosen.</p>
+<b>Give</b> opens the app's Give page (card or bank, Cash App, Zelle).</p>
 
 <h3>New member features (December 14, 2026)</h3>
 <ul><li><b>Home cards</b> (section 2) are Text/HTML cards holding an iframe. Edit them in the card's code view (the &lt;&gt; button).
@@ -331,15 +331,22 @@ people fill in) did not change, only their header picture and description.</p>
 <tr><td>Prayer Requests</td><td>125402</td><td>Header, "how we pray" card, prayer line card (tap to call)</td></tr>
 <tr><td>Groups</td><td>125428</td><td>Header, ministries grid, "Want to join a ministry?"</td></tr>
 <tr><td>Contact</td><td>135496</td><td>Header, service times, visit us (Maps), call (two numbers), email, map</td></tr>
-<tr><td>Give</td><td>125442</td><td>Header, Malachi 3:10 card, Cash App card (tap to open), Zelle card</td></tr>
+<tr><td>Give</td><td>125442</td><td>Header, Malachi 3:10 card, Give online card (card or bank; tap to open), Cash App card (tap to open), Zelle card</td></tr>
 <tr><td>I'm New</td><td>125406</td><td>Header, service times (Maps link), "what to expect"</td></tr>
 <tr><td>Pastor Ampong's page (Welcome Message)</td><td>125418</td><td>"Meet our pastors" header, profile, about, purpose &amp; mission, 15 core values, then the full story text</td></tr></table>
+<h3>Online giving (card or bank)</h3>
+<p>The <b>Give online</b> card opens the church's giving page, <code>vaapoc.chmeetings.com/Giving/D19D7B29DFDB7F59</code>. Payments go through the church's
+Stripe account. In ChMeetings:</p>
+<ul><li><b>See gifts:</b> Contributions &rarr; <b>Online Giving</b>.</li>
+<li><b>Choose the funds people can pick, the fees and the receipt email:</b> Online Giving &rarr; <b>Giving Settings</b>, then <b>Save Settings</b>. Funds on now: Tithes, Offerings, Building Fund.</li>
+<li><b>Money to the bank:</b> Giving Settings shows the payout schedule. If it says <b>Manual</b>, gifts stay in Stripe until someone pays them out; choose Automatic in Stripe's payout settings.</li>
+<li><b>Stop online giving:</b> Giving Settings &rarr; <b>Deactivate Online Giving</b>. Remove the card from the Give page too.</li></ul>
 <h3>Changing what they say</h3>
 <p>Most of the words are <b>inside pictures</b>, so they look the same on every phone. To change them, the pictures are made again from the
 scripts in the <code>app-images</code> folder (<code>make_pages_v3.py</code>, <code>make_pastor_v3.py</code>) and uploaded in place of the old ones:
 ChMeetings &rarr; <b>Forms</b> &rarr; the form &rarr; <b>Edit</b> &rarr; the description field. The header picture is changed in the same editor.
 Ask your technical helper (or Claude) for this.</p>
-<ul><li>Phone numbers, the Cash App link, email and map links are real links under the pictures. Check them after any edit.</li>
+<ul><li>Phone numbers, the Give online and Cash App links, email and map links are real links under the pictures. Check them after any edit.</li>
 <li>Keep the description free of blank lines between paragraphs: the public page shows each one as an extra gap.</li>
 <li>The figures on the pastor's profile (15+ years, 8+ nations, 2 diplomas) come from his biography. The pastor should confirm them.</li>
 <li>The earlier versions of every page are saved, so any page can be switched back.</li></ul>
@@ -456,14 +463,14 @@ Push to <code>main</code> to publish.</p>
 <li>Building Fund goal and amount raised from the treasurer; then add the Building Fund banner to Home.</li>
 <li>Pastor to approve the Christmas, 31st Night and New Year messages.</li>
 <li>21 Days of Fasting &amp; Prayer: start date, times and the 21 verses. Easter Convention sessions.</li>
-<li>Online giving: choose the payment service (the Give page is built but not published), then point the Give button to it.</li>
+<li>Online giving: set Stripe payouts to Automatic and make a small test gift to confirm it reaches the church's bank.</li>
 <li>Decide on the prayer wall, testimonies, full Twi, volunteer sign-up and the personal welcome message.</li>
 <li>ChMeetings' answer on scheduling pushes through blog posts.</li>
 <li>Pastor to confirm the profile figures on his page (15+ years, 8+ nations, 2 diplomas).</li>
 <li>Names of the people who should get form alerts (Prayer, Contact, Groups, First Time Visitor).</li>
 <li>The WhatsApp group invite link, for the WhatsApp card.</li></ul>
 
-<div class="foot">VA Central Assembly &middot; The Apostolic Church International &middot; Custom app tools admin guide &middot; December 2026</div>
+<div class="foot">VA Central Assembly &middot; The Apostolic Church International &middot; Custom app tools admin guide &middot; January 2027</div>
 </body></html>"""
 
 
