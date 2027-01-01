@@ -843,5 +843,70 @@
     "ref": "Romans 5:1"
    }
   ]
+ },
+ "lLLd9HED9kY": {
+  "made": "2027-01-01",
+  "questions": [
+   {
+    "q": "According to the sermon, how is a fruitful life different from a busy life?",
+    "options": [
+     "It always involves more activities",
+     "It leaves lasting spiritual impact and blesses others",
+     "It focuses mainly on personal success",
+     "It avoids serving in church"
+    ],
+    "answer": 1,
+    "why": "The sermon reminded us that fruitfulness is not busyness, but a life that glorifies God, blesses others and keeps bearing fruit even after we are gone.",
+    "ref": ""
+   },
+   {
+    "q": "What did the sermon say is the secret of bearing lasting fruit?",
+    "options": [
+     "Striving harder for results",
+     "Waiting for the perfect season",
+     "Abiding in Jesus through prayer, the Word, worship and obedience",
+     "Working alone without distractions"
+    ],
+    "answer": 2,
+    "why": "We heard that fruit is the result of connection: when we stay connected to Christ, the fruit comes by itself.",
+    "ref": ""
+   },
+   {
+    "q": "Which Bible picture did the sermon use to show that walking with God takes courage and faith?",
+    "options": [
+     "Noah building the ark",
+     "David facing Goliath",
+     "Peter walking on water",
+     "The priests stepping into the flooded Jordan"
+    ],
+    "answer": 3,
+    "why": "Like the priests stepping into the flooded Jordan, we are called to trust God even on unfamiliar paths.",
+    "ref": ""
+   },
+   {
+    "q": "In John 15:4, what does Jesus say a branch cannot do unless it abides in the vine?",
+    "options": [
+     "Bear fruit of itself",
+     "Grow leaves",
+     "Reach the sun",
+     "Stay green"
+    ],
+    "answer": 0,
+    "why": "Jesus said, \"As the branch cannot bear fruit of itself, except it abide in the vine; no more can ye, except ye abide in me.\"",
+    "ref": "John 15:4"
+   },
+   {
+    "q": "In John 15:2, what does the Father do to every branch that bears fruit?",
+    "options": [
+     "He taketh it away",
+     "He purgeth it, that it may bring forth more fruit",
+     "He leaves it alone",
+     "He plants it elsewhere"
+    ],
+    "answer": 1,
+    "why": "The verse says God purges (prunes) fruitful branches so they bring forth more fruit, just as the sermon described God pruning what chokes our growth.",
+    "ref": "John 15:2"
+   }
+  ]
  }
 }
